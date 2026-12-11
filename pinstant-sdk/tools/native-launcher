@@ -1,0 +1,26 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+tool=${1-}
+case "$tool" in pin) reference=pin.py;; pinctl) reference=pinctl/pinctl.py;; pinpub) reference=pinpub/pinpub.py;; *) echo 'Unknown native tool' >&2; exit 2;; esac
+shift
+tools=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
+if [ -z "${PINSTANT_SDK-}" ]; then PINSTANT_SDK=$(CDPATH= cd "$tools/.." && pwd); export PINSTANT_SDK; fi
+if [ "${PIN_PY-}" = 1 ]; then
+    if [ "${PIN_REQUIRE_NATIVE-}" = 1 ]; then echo 'PIN_PY=1 conflicts with PIN_REQUIRE_NATIVE=1' >&2; exit 2; fi
+    exec "${PIN_PYTHON:-python3}" "$tools/$reference" "$@"
+fi
+os=$(uname -s)
+arch=$(uname -m)
+case "$os:$arch" in
+    Linux:x86_64|Linux:amd64) host=linux-x86_64-musl; suffix=;;
+    MINGW*:x86_64|MSYS*:x86_64|CYGWIN*:x86_64) host=windows-x86_64; suffix=.exe;;
+    *) echo "Unsupported native host $os/$arch. Use PIN_PY=1 for the Python reference." >&2; exit 2;;
+esac
+binary="$tools/native/$host/$tool$suffix"
+if [ ! -x "$binary" ]; then
+    echo "Missing executable: $binary" >&2
+    echo 'Install the verified release using tools/install-native-tools.sh or .ps1; see docs/native-launchers.md. PIN_PY=1 selects the Python reference.' >&2
+    exit 2
+fi
+exec "$binary" "$@"

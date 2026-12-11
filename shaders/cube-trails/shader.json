@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.cube-trails",
+  "title": "Cube Trails",
+  "version": 2,
+  "description": "Coloured lights leave slow trails on a sky kept in a cube map, seen around a mirror ball. Written for the shader engine as its cubemap-pass example.",
+  "source": {
+    "author": "The Pinstant SDK authors"
+  },
+  "license": {
+    "spdx": "MIT",
+    "class": "own",
+    "status": "confirmed",
+    "page_label": "",
+    "source_header": "SPDX-License-Identifier: MIT / Copyright (c) 2026 The Pinstant SDK authors",
+    "attribution": "\"Cube Trails\" by The Pinstant SDK authors",
+    "text": "LICENSE.txt",
+    "notes": "Original work written for this project; the engine's cubemap-pass example and test."
+  },
+  "render": {
+    "width": 640,
+    "height": 360,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Common",
+      "type": "common",
+      "file": "src/common.glsl"
+    },
+    {
+      "name": "Cube A",
+      "type": "cubemap",
+      "file": "src/cubemap.glsl",
+      "size": 128,
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Cube A",
+          "filter": "linear",
+          "wrap": "clamp"
+        }
+      ]
+    },
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Cube A",
+          "filter": "linear",
+          "wrap": "clamp"
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "shader",
+    "abstract"
+  ]
+}

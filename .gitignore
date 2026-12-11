@@ -1,0 +1,13 @@
+build/
+dist/
+*.o
+*.a
+*.a.shipped
+*.elf
+*.pyc
+__pycache__/
+host/shader-host
+host/shader-host.exe
+shaders/*/build/
+shaders/*/dist/
+pinstant-sdk/lib/

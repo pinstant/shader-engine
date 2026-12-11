@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.liquid-chrome",
+  "title": "Iridescent Liquid Chrome",
+  "version": 1,
+  "description": "Iridescent Liquid Chrome: 3D SDF silk drapery in a finite two-bounce studio. A heavy single-pass ray-marcher.",
+  "availability": "engine-test",
+  "source": {
+    "author": "zhukovfx",
+    "url": "https://www.shadertoy.com/view/7clyWX",
+    "retrieved": "2026-12-09",
+    "author_name": "Pavlo Zhukov",
+    "author_site": "zhukovfx.com"
+  },
+  "license": {
+    "spdx": "CC-BY-NC-SA-4.0",
+    "class": "C",
+    "status": "confirmed",
+    "page_label": "CC-BY-NC-SA-4.0",
+    "source_header": "None. The header reads: \"By Pavlo Zhukov (zhukovfx.com)\".",
+    "attribution": "\"Iridescent Liquid Chrome\" by Pavlo Zhukov (zhukovfx, zhukovfx.com), https://www.shadertoy.com/view/7clyWX",
+    "text": "LICENSE.txt",
+    "notes": "The source states no licence; the page label is CC-BY-NC-SA-4.0 (Shadertoy's default), read on 2026-12-09. Non-commercial: free only. Found by the site search on 2026-12-09; the local copy is the published source plus one final newline (SHA-256 of the published text 53c95850022b4ad0e147c00076c271502ba34117b76062dea4b5dd053197484f). Kept off the console by the user's decision (estimated under 1 frame per second)."
+  },
+  "render": {
+    "width": 256,
+    "height": 144,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": []
+    }
+  ],
+  "tags": [
+    "shader",
+    "abstract",
+    "raymarching"
+  ]
+}

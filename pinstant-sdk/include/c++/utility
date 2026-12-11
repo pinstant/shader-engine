@@ -1,0 +1,34 @@
+// Pinstant SDK freestanding C++ subset (no exceptions/RTTI). SPDX-License-Identifier: MIT
+#ifndef PIN_CXX_UTILITY
+#define PIN_CXX_UTILITY
+#include <type_traits>
+#include <initializer_list>
+namespace std {
+template <class T> constexpr remove_reference_t<T> &&move(T &&t) noexcept { return static_cast<remove_reference_t<T> &&>(t); }
+template <class T> constexpr T &&forward(remove_reference_t<T> &t) noexcept { return static_cast<T &&>(t); }
+template <class T> constexpr T &&forward(remove_reference_t<T> &&t) noexcept { return static_cast<T &&>(t); }
+template <class T> constexpr void swap(T &a, T &b) noexcept { T t = move(a); a = move(b); b = move(t); }
+template <class T, size_t N> constexpr void swap(T (&a)[N], T (&b)[N]) noexcept { for (size_t i = 0; i < N; i++) swap(a[i], b[i]); }
+template <class T, class U = T> constexpr T exchange(T &o, U &&n) { T old = move(o); o = forward<U>(n); return old; }
+template <class T> constexpr const T &as_const(T &t) noexcept { return t; }
+template <class T1, class T2> struct pair {
+    typedef T1 first_type; typedef T2 second_type;
+    T1 first; T2 second;
+    constexpr pair() : first(), second() {}
+    constexpr pair(const T1 &a, const T2 &b) : first(a), second(b) {}
+    template <class U1, class U2> constexpr pair(U1 &&a, U2 &&b) : first(forward<U1>(a)), second(forward<U2>(b)) {}
+    template <class U1, class U2> constexpr pair(const pair<U1, U2> &p) : first(p.first), second(p.second) {}
+    constexpr void swap(pair &o) { std::swap(first, o.first); std::swap(second, o.second); }
+};
+template <class T1, class T2> pair(T1, T2) -> pair<T1, T2>;
+template <class T1, class T2> constexpr pair<decay_t<T1>, decay_t<T2>> make_pair(T1 &&a, T2 &&b) { return { forward<T1>(a), forward<T2>(b) }; }
+template <class T1, class T2> constexpr bool operator==(const pair<T1, T2> &a, const pair<T1, T2> &b) { return a.first == b.first && a.second == b.second; }
+template <class T1, class T2> constexpr bool operator!=(const pair<T1, T2> &a, const pair<T1, T2> &b) { return !(a == b); }
+template <class T1, class T2> constexpr bool operator<(const pair<T1, T2> &a, const pair<T1, T2> &b) { return a.first < b.first || (!(b.first < a.first) && a.second < b.second); }
+template <class T, T... I> struct integer_sequence { static constexpr size_t size() noexcept { return sizeof...(I); } };
+template <size_t... I> using index_sequence = integer_sequence<size_t, I...>;
+template <class T, T N> using make_integer_sequence = __make_integer_seq<integer_sequence, T, N>;
+template <size_t N> using make_index_sequence = make_integer_sequence<size_t, N>;
+template <class... T> using index_sequence_for = make_index_sequence<sizeof...(T)>;
+}
+#endif

@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.mip-fluid",
+  "title": "Multiscale MIP Fluid",
+  "version": 2,
+  "description": "A mipmap-based approach to multiscale fluid dynamics.",
+  "source": {
+    "author": "cornusammonis",
+    "url": "https://www.shadertoy.com/view/tsKXR3",
+    "retrieved": "2026-12-09",
+    "shadertoy_id": "tsKXR3",
+    "fork_of": null,
+    "ai_disclosure": 0,
+    "author_name": "Cornus Ammonis"
+  },
+  "license": {
+    "spdx": "CC-BY-NC-SA-3.0",
+    "class": "X",
+    "status": "confirmed",
+    "page_label": "MIT",
+    "source_header": "Created by Cornus Ammonis (2019) / Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License.",
+    "attribution": "\"Multiscale MIP Fluid\" by cornusammonis (Cornus Ammonis), https://www.shadertoy.com/view/tsKXR3",
+    "text": "LICENSE.txt",
+    "notes": "The page label (MIT) contradicts the author's header; the header is followed. Accepted for the non-commercial store by the user on 2026-12-09. Embedded MIT snippets: GGX from Noby's Goo shader, integer hash © 2017 Inigo Quilez; \"Shane's bumpmapping section\" carries no licence."
+  },
+  "render": {
+    "width": 256,
+    "height": 144,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 3600,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Buffer A",
+      "type": "buffer",
+      "file": "src/buffer-a.glsl",
+      "slot": "A",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer A",
+          "filter": "linear",
+          "wrap": "repeat",
+          "vflip": true
+        },
+        {
+          "channel": 1,
+          "pass": "Buffer D",
+          "filter": "linear",
+          "wrap": "repeat",
+          "vflip": true
+        },
+        {
+          "channel": 2,
+          "pass": "Buffer C",
+          "filter": "linear",
+          "wrap": "repeat",
+          "vflip": true
+        },
+        {
+          "channel": 3,
+          "pass": "Buffer B",
+          "filter": "linear",
+          "wrap": "repeat",
+          "vflip": true
+        }
+      ]
+    },
+    {
+      "name": "Buffer B",
+      "type": "buffer",
+      "file": "src/buffer-b.glsl",
+      "slot": "B",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer A",
+          "filter": "mipmap",
+          "wrap": "repeat",
+          "vflip": true
+        }
+      ]
+    },
+    {
+      "name": "Buffer C",
+      "type": "buffer",
+      "file": "src/buffer-c.glsl",
+      "slot": "C",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer B",
+          "filter": "mipmap",
+          "wrap": "repeat",
+          "vflip": true
+        }
+      ]
+    },
+    {
+      "name": "Buffer D",
+      "type": "buffer",
+      "file": "src/buffer-d.glsl",
+      "slot": "D",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer A",
+          "filter": "mipmap",
+          "wrap": "repeat",
+          "vflip": true
+        },
+        {
+          "channel": 1,
+          "pass": "Buffer D",
+          "filter": "mipmap",
+          "wrap": "repeat",
+          "vflip": true
+        }
+      ]
+    },
+    {
+      "name": "Common",
+      "type": "common",
+      "file": "src/common.glsl"
+    },
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer A",
+          "filter": "mipmap",
+          "wrap": "repeat",
+          "vflip": true
+        },
+        {
+          "channel": 1,
+          "pass": "Buffer D",
+          "filter": "mipmap",
+          "wrap": "repeat",
+          "vflip": true
+        },
+        {
+          "channel": 2,
+          "pass": "Buffer B",
+          "filter": "linear",
+          "wrap": "repeat",
+          "vflip": true
+        },
+        {
+          "channel": 3,
+          "pass": "Buffer C",
+          "filter": "linear",
+          "wrap": "repeat",
+          "vflip": true
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "shader",
+    "simulation",
+    "fluid"
+  ]
+}

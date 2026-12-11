@@ -1,0 +1,2181 @@
+{
+ "major": 1,
+ "minor": 0,
+ "target": "aarch64-none-elf",
+ "structs": {
+  "pin_elf_note_desc": {
+   "size": 32,
+   "align": 4,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "abi_major"
+    ],
+    [
+     4,
+     "uint32_t",
+     "abi_min_size"
+    ],
+    [
+     8,
+     "uint32_t",
+     "stack_size"
+    ],
+    [
+     12,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     16,
+     "char[16]",
+     "sdk_version"
+    ]
+   ]
+  },
+  "pin_boot": {
+   "size": 128,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "magic"
+    ],
+    [
+     4,
+     "uint32_t",
+     "size"
+    ],
+    [
+     8,
+     "uint32_t",
+     "abi_major_min"
+    ],
+    [
+     12,
+     "uint32_t",
+     "abi_major_max"
+    ],
+    [
+     16,
+     "const struct pin_abi *(*)(uint32_t, uint32_t)",
+     "get_abi"
+    ],
+    [
+     24,
+     "int32_t",
+     "argc"
+    ],
+    [
+     28,
+     "uint32_t",
+     "_pad0"
+    ],
+    [
+     32,
+     "char **",
+     "argv"
+    ],
+    [
+     40,
+     "const char *",
+     "game_id"
+    ],
+    [
+     48,
+     "uint32_t",
+     "game_version"
+    ],
+    [
+     52,
+     "uint32_t",
+     "app_type"
+    ],
+    [
+     56,
+     "uint32_t",
+     "launch_reason"
+    ],
+    [
+     60,
+     "int32_t",
+     "last_exit_code"
+    ],
+    [
+     64,
+     "const char *",
+     "last_app_id"
+    ],
+    [
+     72,
+     "uint64_t",
+     "permissions"
+    ],
+    [
+     80,
+     "const struct pin_engine_launch *",
+     "engine"
+    ],
+    [
+     88,
+     "uint64_t[5]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_sys_info": {
+   "size": 144,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "abi_major"
+    ],
+    [
+     8,
+     "uint32_t",
+     "abi_minor"
+    ],
+    [
+     12,
+     "uint32_t",
+     "cpu_count"
+    ],
+    [
+     16,
+     "uint64_t",
+     "cpu_hz"
+    ],
+    [
+     24,
+     "uint64_t",
+     "ram_bytes"
+    ],
+    [
+     32,
+     "char[32]",
+     "board"
+    ],
+    [
+     64,
+     "char[32]",
+     "kernel_version"
+    ],
+    [
+     96,
+     "char[8]",
+     "language"
+    ],
+    [
+     104,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     108,
+     "uint32_t",
+     "_pad"
+    ],
+    [
+     112,
+     "uint64_t[4]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_mem_region": {
+   "size": 24,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint64_t",
+     "base"
+    ],
+    [
+     8,
+     "uint64_t",
+     "size"
+    ],
+    [
+     16,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     20,
+     "uint32_t",
+     "_pad"
+    ]
+   ]
+  },
+  "pin_bo": {
+   "size": 32,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "handle"
+    ],
+    [
+     4,
+     "uint32_t",
+     "offset"
+    ],
+    [
+     8,
+     "uint64_t",
+     "size"
+    ],
+    [
+     16,
+     "void *",
+     "map"
+    ],
+    [
+     24,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     28,
+     "uint32_t",
+     "_pad"
+    ]
+   ]
+  },
+  "pin_v3d_submit_cl": {
+   "size": 72,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "bcl_start"
+    ],
+    [
+     4,
+     "uint32_t",
+     "bcl_end"
+    ],
+    [
+     8,
+     "uint32_t",
+     "rcl_start"
+    ],
+    [
+     12,
+     "uint32_t",
+     "rcl_end"
+    ],
+    [
+     16,
+     "uint32_t",
+     "in_sync_bcl"
+    ],
+    [
+     20,
+     "uint32_t",
+     "in_sync_rcl"
+    ],
+    [
+     24,
+     "uint32_t",
+     "out_sync"
+    ],
+    [
+     28,
+     "uint32_t",
+     "qma"
+    ],
+    [
+     32,
+     "uint32_t",
+     "qms"
+    ],
+    [
+     36,
+     "uint32_t",
+     "qts"
+    ],
+    [
+     40,
+     "uint64_t",
+     "bo_handles"
+    ],
+    [
+     48,
+     "uint32_t",
+     "bo_handle_count"
+    ],
+    [
+     52,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     56,
+     "uint32_t",
+     "perfmon_id"
+    ],
+    [
+     60,
+     "uint32_t",
+     "pad"
+    ],
+    [
+     64,
+     "uint64_t",
+     "extensions"
+    ]
+   ]
+  },
+  "pin_v3d_submit_tfu": {
+   "size": 80,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "icfg"
+    ],
+    [
+     4,
+     "uint32_t",
+     "iia"
+    ],
+    [
+     8,
+     "uint32_t",
+     "iis"
+    ],
+    [
+     12,
+     "uint32_t",
+     "ica"
+    ],
+    [
+     16,
+     "uint32_t",
+     "iua"
+    ],
+    [
+     20,
+     "uint32_t",
+     "ioa"
+    ],
+    [
+     24,
+     "uint32_t",
+     "ios"
+    ],
+    [
+     28,
+     "uint32_t[4]",
+     "coef"
+    ],
+    [
+     44,
+     "uint32_t[4]",
+     "bo_handles"
+    ],
+    [
+     60,
+     "uint32_t",
+     "in_sync"
+    ],
+    [
+     64,
+     "uint32_t",
+     "out_sync"
+    ],
+    [
+     68,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     72,
+     "uint64_t",
+     "extensions"
+    ]
+   ]
+  },
+  "pin_v3d_submit_csd": {
+   "size": 88,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t[7]",
+     "cfg"
+    ],
+    [
+     28,
+     "uint32_t[4]",
+     "coef"
+    ],
+    [
+     44,
+     "uint32_t",
+     "_pad0"
+    ],
+    [
+     48,
+     "uint64_t",
+     "bo_handles"
+    ],
+    [
+     56,
+     "uint32_t",
+     "bo_handle_count"
+    ],
+    [
+     60,
+     "uint32_t",
+     "in_sync"
+    ],
+    [
+     64,
+     "uint32_t",
+     "out_sync"
+    ],
+    [
+     68,
+     "uint32_t",
+     "perfmon_id"
+    ],
+    [
+     72,
+     "uint64_t",
+     "extensions"
+    ],
+    [
+     80,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     84,
+     "uint32_t",
+     "pad"
+    ]
+   ]
+  },
+  "pin_display_info": {
+   "size": 72,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "width"
+    ],
+    [
+     8,
+     "uint32_t",
+     "height"
+    ],
+    [
+     12,
+     "uint32_t",
+     "refresh_mhz"
+    ],
+    [
+     16,
+     "uint32_t",
+     "max_planes"
+    ],
+    [
+     20,
+     "uint32_t",
+     "formats"
+    ],
+    [
+     24,
+     "uint32_t",
+     "max_src_width"
+    ],
+    [
+     28,
+     "uint32_t",
+     "max_src_height"
+    ],
+    [
+     32,
+     "uint32_t",
+     "pitch_align"
+    ],
+    [
+     36,
+     "uint32_t",
+     "addr_align"
+    ],
+    [
+     40,
+     "uint64_t[4]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_plane": {
+   "size": 56,
+   "align": 4,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "bo_handle"
+    ],
+    [
+     4,
+     "uint32_t",
+     "bo_offset"
+    ],
+    [
+     8,
+     "uint32_t",
+     "format"
+    ],
+    [
+     12,
+     "uint32_t",
+     "pitch"
+    ],
+    [
+     16,
+     "uint32_t",
+     "src_w"
+    ],
+    [
+     20,
+     "uint32_t",
+     "src_h"
+    ],
+    [
+     24,
+     "int32_t",
+     "dst_x"
+    ],
+    [
+     28,
+     "int32_t",
+     "dst_y"
+    ],
+    [
+     32,
+     "uint32_t",
+     "dst_w"
+    ],
+    [
+     36,
+     "uint32_t",
+     "dst_h"
+    ],
+    [
+     40,
+     "uint32_t",
+     "alpha"
+    ],
+    [
+     44,
+     "uint32_t",
+     "filter"
+    ],
+    [
+     48,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     52,
+     "uint32_t",
+     "_pad"
+    ]
+   ]
+  },
+  "pin_event": {
+   "size": 24,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint16_t",
+     "type"
+    ],
+    [
+     2,
+     "uint16_t",
+     "device"
+    ],
+    [
+     4,
+     "uint16_t",
+     "code"
+    ],
+    [
+     6,
+     "uint16_t",
+     "mods"
+    ],
+    [
+     8,
+     "int32_t",
+     "value"
+    ],
+    [
+     12,
+     "int32_t",
+     "value2"
+    ],
+    [
+     16,
+     "uint64_t",
+     "time_us"
+    ]
+   ]
+  },
+  "pin_stat": {
+   "size": 24,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint64_t",
+     "size"
+    ],
+    [
+     8,
+     "int64_t",
+     "mtime_us"
+    ],
+    [
+     16,
+     "uint32_t",
+     "type"
+    ],
+    [
+     20,
+     "uint32_t",
+     "_pad"
+    ]
+   ]
+  },
+  "pin_dirent": {
+   "size": 280,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "char[256]",
+     "name"
+    ],
+    [
+     256,
+     "uint64_t",
+     "size"
+    ],
+    [
+     264,
+     "int64_t",
+     "mtime_us"
+    ],
+    [
+     272,
+     "uint32_t",
+     "type"
+    ],
+    [
+     276,
+     "uint32_t",
+     "_pad"
+    ]
+   ]
+  },
+  "pin_fs_info": {
+   "size": 24,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint64_t",
+     "total_bytes"
+    ],
+    [
+     8,
+     "uint64_t",
+     "free_bytes"
+    ],
+    [
+     16,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     20,
+     "uint32_t",
+     "_pad"
+    ]
+   ]
+  },
+  "pin_audio_config": {
+   "size": 16,
+   "align": 4,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "rate"
+    ],
+    [
+     4,
+     "uint32_t",
+     "channels"
+    ],
+    [
+     8,
+     "uint32_t",
+     "format"
+    ],
+    [
+     12,
+     "uint32_t",
+     "buffer_frames"
+    ]
+   ]
+  },
+  "pin_card_info": {
+   "size": 256,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "state"
+    ],
+    [
+     8,
+     "uint32_t",
+     "fs"
+    ],
+    [
+     12,
+     "uint32_t",
+     "read_only"
+    ],
+    [
+     16,
+     "uint64_t",
+     "size_bytes"
+    ],
+    [
+     24,
+     "uint64_t",
+     "free_bytes"
+    ],
+    [
+     32,
+     "uint32_t",
+     "generation"
+    ],
+    [
+     36,
+     "int32_t",
+     "progress"
+    ],
+    [
+     40,
+     "int32_t",
+     "format"
+    ],
+    [
+     44,
+     "uint32_t",
+     "_pad"
+    ],
+    [
+     48,
+     "char[24]",
+     "label"
+    ],
+    [
+     72,
+     "char[40]",
+     "volume_id"
+    ],
+    [
+     112,
+     "char[64]",
+     "error"
+    ],
+    [
+     176,
+     "char[48]",
+     "busy_text"
+    ],
+    [
+     224,
+     "uint64_t[4]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_app_entry": {
+   "size": 104,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "char[65]",
+     "id"
+    ],
+    [
+     65,
+     "uint8_t",
+     "type"
+    ],
+    [
+     66,
+     "uint8_t",
+     "playable"
+    ],
+    [
+     67,
+     "uint8_t[5]",
+     "_pad"
+    ],
+    [
+     72,
+     "uint32_t",
+     "version"
+    ],
+    [
+     76,
+     "uint32_t",
+     "sdk_api"
+    ],
+    [
+     80,
+     "uint64_t",
+     "permissions"
+    ],
+    [
+     88,
+     "uint64_t[2]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_net_info": {
+   "size": 112,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     8,
+     "uint8_t[4]",
+     "ipv4"
+    ],
+    [
+     12,
+     "uint8_t[4]",
+     "netmask"
+    ],
+    [
+     16,
+     "uint8_t[4]",
+     "gateway"
+    ],
+    [
+     20,
+     "uint8_t[4]",
+     "dns"
+    ],
+    [
+     24,
+     "uint8_t[6]",
+     "mac"
+    ],
+    [
+     30,
+     "uint16_t",
+     "_pad"
+    ],
+    [
+     32,
+     "uint64_t[4]",
+     "_reserved"
+    ],
+    [
+     64,
+     "uint32_t",
+     "iface"
+    ],
+    [
+     68,
+     "uint32_t",
+     "wifi_state"
+    ],
+    [
+     72,
+     "char[33]",
+     "ssid"
+    ],
+    [
+     105,
+     "int8_t",
+     "rssi_dbm"
+    ],
+    [
+     106,
+     "uint8_t",
+     "wifi_channel"
+    ],
+    [
+     107,
+     "uint8_t[5]",
+     "_pad2"
+    ]
+   ]
+  },
+  "pin_engine_launch": {
+   "size": 88,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "format_api"
+    ],
+    [
+     8,
+     "const char *",
+     "format"
+    ],
+    [
+     16,
+     "const char *",
+     "game_id"
+    ],
+    [
+     24,
+     "uint32_t",
+     "game_version"
+    ],
+    [
+     28,
+     "uint32_t",
+     "content_count"
+    ],
+    [
+     32,
+     "const char *const *",
+     "content"
+    ],
+    [
+     40,
+     "const char *",
+     "manifest_json"
+    ],
+    [
+     48,
+     "uint32_t",
+     "manifest_len"
+    ],
+    [
+     52,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     56,
+     "uint64_t[4]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_overlay_item": {
+   "size": 56,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "id"
+    ],
+    [
+     4,
+     "uint16_t",
+     "kind"
+    ],
+    [
+     6,
+     "uint16_t",
+     "flags"
+    ],
+    [
+     8,
+     "int32_t",
+     "value"
+    ],
+    [
+     12,
+     "int32_t",
+     "min"
+    ],
+    [
+     16,
+     "int32_t",
+     "max"
+    ],
+    [
+     20,
+     "int32_t",
+     "step"
+    ],
+    [
+     24,
+     "const char *",
+     "label"
+    ],
+    [
+     32,
+     "const char *",
+     "text"
+    ],
+    [
+     40,
+     "uint64_t[2]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_pad_state": {
+   "size": 32,
+   "align": 4,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "buttons"
+    ],
+    [
+     4,
+     "int16_t[6]",
+     "axis"
+    ],
+    [
+     16,
+     "uint16_t",
+     "kind"
+    ],
+    [
+     18,
+     "uint16_t",
+     "vid"
+    ],
+    [
+     20,
+     "uint16_t",
+     "pid"
+    ],
+    [
+     22,
+     "uint16_t[5]",
+     "_pad"
+    ]
+   ]
+  },
+  "pin_remote_status": {
+   "size": 64,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     8,
+     "uint16_t",
+     "port"
+    ],
+    [
+     10,
+     "uint16_t",
+     "n_paired"
+    ],
+    [
+     12,
+     "int32_t",
+     "code_expires_s"
+    ],
+    [
+     16,
+     "char[8]",
+     "pairing_code"
+    ],
+    [
+     24,
+     "uint8_t[4]",
+     "ipv4"
+    ],
+    [
+     28,
+     "uint32_t",
+     "_pad"
+    ],
+    [
+     32,
+     "uint64_t[4]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_remote_client": {
+   "size": 120,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "char[24]",
+     "id"
+    ],
+    [
+     24,
+     "char[64]",
+     "name"
+    ],
+    [
+     88,
+     "int64_t",
+     "paired_unix_s"
+    ],
+    [
+     96,
+     "int64_t",
+     "last_seen_unix_s"
+    ],
+    [
+     104,
+     "uint64_t[2]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_suspend_info": {
+   "size": 48,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "flags"
+    ],
+    [
+     8,
+     "uint64_t",
+     "blob_bytes"
+    ],
+    [
+     16,
+     "uint32_t",
+     "writer_version"
+    ],
+    [
+     20,
+     "uint32_t",
+     "writer_abi_minor"
+    ],
+    [
+     24,
+     "int64_t",
+     "created_unix_us"
+    ],
+    [
+     32,
+     "uint64_t[2]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_suspend_entry": {
+   "size": 128,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "char[72]",
+     "id"
+    ],
+    [
+     72,
+     "uint32_t",
+     "kind"
+    ],
+    [
+     76,
+     "uint32_t",
+     "valid"
+    ],
+    [
+     80,
+     "uint32_t",
+     "reason"
+    ],
+    [
+     84,
+     "uint32_t",
+     "in_ram"
+    ],
+    [
+     88,
+     "uint64_t",
+     "bytes"
+    ],
+    [
+     96,
+     "int64_t",
+     "created_unix_us"
+    ],
+    [
+     104,
+     "uint64_t[3]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_storage_device": {
+   "size": 96,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "kind"
+    ],
+    [
+     8,
+     "uint32_t",
+     "present"
+    ],
+    [
+     12,
+     "uint32_t",
+     "read_only"
+    ],
+    [
+     16,
+     "uint32_t",
+     "can_install"
+    ],
+    [
+     20,
+     "uint32_t",
+     "_pad"
+    ],
+    [
+     24,
+     "uint64_t",
+     "size_bytes"
+    ],
+    [
+     32,
+     "uint64_t",
+     "free_bytes"
+    ],
+    [
+     40,
+     "char[24]",
+     "label"
+    ],
+    [
+     64,
+     "uint64_t[4]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_app_usage": {
+   "size": 56,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "device"
+    ],
+    [
+     8,
+     "uint64_t",
+     "app_bytes"
+    ],
+    [
+     16,
+     "uint64_t",
+     "save_bytes"
+    ],
+    [
+     24,
+     "uint64_t",
+     "suspend_bytes"
+    ],
+    [
+     32,
+     "uint64_t[3]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_job_status": {
+   "size": 144,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "size"
+    ],
+    [
+     4,
+     "uint32_t",
+     "state"
+    ],
+    [
+     8,
+     "int32_t",
+     "progress"
+    ],
+    [
+     12,
+     "int32_t",
+     "result"
+    ],
+    [
+     16,
+     "char[48]",
+     "text"
+    ],
+    [
+     64,
+     "char[64]",
+     "error"
+    ],
+    [
+     128,
+     "uint64_t[2]",
+     "_reserved"
+    ]
+   ]
+  },
+  "pin_abi": {
+   "size": 800,
+   "align": 8,
+   "fields": [
+    [
+     0,
+     "uint32_t",
+     "abi_major"
+    ],
+    [
+     4,
+     "uint32_t",
+     "abi_minor"
+    ],
+    [
+     8,
+     "uint32_t",
+     "size"
+    ],
+    [
+     12,
+     "uint32_t",
+     "_pad"
+    ],
+    [
+     16,
+     "void (*)(int, const char *, size_t)",
+     "sys_log"
+    ],
+    [
+     24,
+     "void (*)(int) __attribute__((noreturn))",
+     "sys_exit"
+    ],
+    [
+     32,
+     "int (*)(struct pin_sys_info *)",
+     "sys_info"
+    ],
+    [
+     40,
+     "void (*)(void)",
+     "sys_yield"
+    ],
+    [
+     48,
+     "int (*)(uint32_t, struct pin_mem_region *)",
+     "mem_region"
+    ],
+    [
+     56,
+     "void (*)(const void *, size_t)",
+     "mem_cache_clean"
+    ],
+    [
+     64,
+     "void (*)(void *, size_t)",
+     "mem_cache_invalidate"
+    ],
+    [
+     72,
+     "void (*)(const void *, size_t)",
+     "mem_icache_sync"
+    ],
+    [
+     80,
+     "int (*)(uint32_t, uint64_t *)",
+     "gpu_get_param"
+    ],
+    [
+     88,
+     "int (*)(uint64_t, uint32_t, struct pin_bo *)",
+     "gpu_bo_create"
+    ],
+    [
+     96,
+     "int (*)(uint32_t)",
+     "gpu_bo_free"
+    ],
+    [
+     104,
+     "int (*)(uint32_t, struct pin_bo *)",
+     "gpu_bo_info"
+    ],
+    [
+     112,
+     "int64_t (*)(const struct pin_v3d_submit_cl *)",
+     "gpu_submit_cl"
+    ],
+    [
+     120,
+     "int64_t (*)(const struct pin_v3d_submit_tfu *)",
+     "gpu_submit_tfu"
+    ],
+    [
+     128,
+     "int64_t (*)(const struct pin_v3d_submit_csd *)",
+     "gpu_submit_csd"
+    ],
+    [
+     136,
+     "int (*)(int64_t, uint64_t)",
+     "gpu_wait"
+    ],
+    [
+     144,
+     "int (*)(uint32_t, uint64_t)",
+     "gpu_wait_bo"
+    ],
+    [
+     152,
+     "int (*)(struct pin_display_info *)",
+     "display_info"
+    ],
+    [
+     160,
+     "int (*)(const struct pin_plane *, uint32_t, uint32_t)",
+     "display_commit"
+    ],
+    [
+     168,
+     "int (*)(uint64_t *)",
+     "display_wait_vsync"
+    ],
+    [
+     176,
+     "int (*)(struct pin_event *, uint32_t)",
+     "event_poll"
+    ],
+    [
+     184,
+     "int (*)(uint8_t *)",
+     "input_keys"
+    ],
+    [
+     192,
+     "int (*)(uint32_t, const char *, uint32_t)",
+     "fs_open"
+    ],
+    [
+     200,
+     "int64_t (*)(int, void *, uint64_t)",
+     "fs_read"
+    ],
+    [
+     208,
+     "int64_t (*)(int, const void *, uint64_t)",
+     "fs_write"
+    ],
+    [
+     216,
+     "int64_t (*)(int, int64_t, int)",
+     "fs_seek"
+    ],
+    [
+     224,
+     "int (*)(int)",
+     "fs_sync"
+    ],
+    [
+     232,
+     "int (*)(int)",
+     "fs_close"
+    ],
+    [
+     240,
+     "int (*)(int, struct pin_dirent *)",
+     "fs_readdir"
+    ],
+    [
+     248,
+     "int (*)(uint32_t, const char *, struct pin_stat *)",
+     "fs_stat"
+    ],
+    [
+     256,
+     "int (*)(uint32_t, const char *, const char *)",
+     "fs_rename"
+    ],
+    [
+     264,
+     "int (*)(uint32_t, const char *)",
+     "fs_remove"
+    ],
+    [
+     272,
+     "int (*)(uint32_t, const char *)",
+     "fs_mkdir"
+    ],
+    [
+     280,
+     "int (*)(uint32_t, struct pin_fs_info *)",
+     "fs_info"
+    ],
+    [
+     288,
+     "uint64_t (*)(void)",
+     "time_us"
+    ],
+    [
+     296,
+     "int (*)(int64_t *)",
+     "time_utc"
+    ],
+    [
+     304,
+     "void (*)(uint64_t)",
+     "time_sleep_us"
+    ],
+    [
+     312,
+     "int (*)(struct pin_audio_config *)",
+     "audio_open"
+    ],
+    [
+     320,
+     "int (*)(const void *, uint32_t)",
+     "audio_write"
+    ],
+    [
+     328,
+     "int (*)(void)",
+     "audio_queued"
+    ],
+    [
+     336,
+     "int (*)(void)",
+     "audio_close"
+    ],
+    [
+     344,
+     "uint64_t (*)(void)",
+     "sys_permissions"
+    ],
+    [
+     352,
+     "int (*)(struct pin_card_info *)",
+     "card_info"
+    ],
+    [
+     360,
+     "int (*)(uint32_t)",
+     "card_format"
+    ],
+    [
+     368,
+     "int (*)(uint32_t)",
+     "card_adopt"
+    ],
+    [
+     376,
+     "int (*)(struct pin_app_entry *, uint32_t, uint32_t)",
+     "app_scan"
+    ],
+    [
+     384,
+     "int (*)(const char *, const char *, uint32_t)",
+     "app_launch"
+    ],
+    [
+     392,
+     "int (*)(char *)",
+     "app_suspended"
+    ],
+    [
+     400,
+     "int (*)(void)",
+     "app_resume"
+    ],
+    [
+     408,
+     "int (*)(uint32_t)",
+     "app_quit_suspended"
+    ],
+    [
+     416,
+     "int (*)(struct pin_net_info *)",
+     "net_info"
+    ],
+    [
+     424,
+     "int (*)(const char *)",
+     "net_resolve_start"
+    ],
+    [
+     432,
+     "int (*)(int, uint32_t *)",
+     "net_resolve_result"
+    ],
+    [
+     440,
+     "void (*)(int)",
+     "net_resolve_cancel"
+    ],
+    [
+     448,
+     "int (*)(uint32_t, uint16_t)",
+     "net_tcp_connect"
+    ],
+    [
+     456,
+     "int (*)(int)",
+     "net_state"
+    ],
+    [
+     464,
+     "int64_t (*)(int, const void *, uint64_t)",
+     "net_send"
+    ],
+    [
+     472,
+     "int64_t (*)(int)",
+     "net_send_space"
+    ],
+    [
+     480,
+     "int64_t (*)(int, void *, uint64_t)",
+     "net_recv"
+    ],
+    [
+     488,
+     "int64_t (*)(int)",
+     "net_recv_avail"
+    ],
+    [
+     496,
+     "int (*)(int)",
+     "net_close"
+    ],
+    [
+     504,
+     "int (*)(int)",
+     "net_abort"
+    ],
+    [
+     512,
+     "int (*)(uint16_t)",
+     "net_udp_open"
+    ],
+    [
+     520,
+     "int64_t (*)(int, uint32_t, uint16_t, const void *, uint64_t)",
+     "net_udp_sendto"
+    ],
+    [
+     528,
+     "int64_t (*)(int, void *, uint64_t, uint32_t *, uint16_t *)",
+     "net_udp_recvfrom"
+    ],
+    [
+     536,
+     "int (*)(const char *, char *, uint32_t)",
+     "sys_setting_get"
+    ],
+    [
+     544,
+     "int (*)(const char *, const char *)",
+     "sys_setting_set"
+    ],
+    [
+     552,
+     "void (*)(uint32_t) __attribute__((noreturn))",
+     "sys_reboot"
+    ],
+    [
+     560,
+     "int (*)(int64_t, int)",
+     "time_set_utc"
+    ],
+    [
+     568,
+     "int (*)(const char *, const struct pin_overlay_item *, uint32_t)",
+     "overlay_set"
+    ],
+    [
+     576,
+     "int (*)(const struct pin_overlay_item *)",
+     "overlay_update"
+    ],
+    [
+     584,
+     "int (*)(uint32_t, uint32_t, const void *, uint32_t, uint32_t, uint32_t)",
+     "overlay_slot_image"
+    ],
+    [
+     592,
+     "int (*)(uint32_t, struct pin_pad_state *)",
+     "input_pad"
+    ],
+    [
+     600,
+     "int (*)(struct pin_remote_status *)",
+     "remote_status"
+    ],
+    [
+     608,
+     "int (*)(uint32_t)",
+     "remote_set_enabled"
+    ],
+    [
+     616,
+     "int (*)(uint32_t, struct pin_remote_client *)",
+     "remote_client"
+    ],
+    [
+     624,
+     "int (*)(const char *)",
+     "remote_revoke"
+    ],
+    [
+     632,
+     "int (*)(uint32_t)",
+     "sys_open_page"
+    ],
+    [
+     640,
+     "int (*)(uint32_t, uint32_t)",
+     "suspend_mode"
+    ],
+    [
+     648,
+     "int64_t (*)(const void *, uint64_t)",
+     "suspend_write"
+    ],
+    [
+     656,
+     "int (*)(const void *, uint32_t, uint32_t, uint32_t)",
+     "suspend_thumb"
+    ],
+    [
+     664,
+     "int (*)(int)",
+     "suspend_done"
+    ],
+    [
+     672,
+     "int64_t (*)(void *, uint64_t, uint64_t)",
+     "suspend_read"
+    ],
+    [
+     680,
+     "int (*)(struct pin_suspend_info *)",
+     "suspend_info"
+    ],
+    [
+     688,
+     "int (*)(struct pin_suspend_entry *, uint32_t, uint32_t)",
+     "app_suspend_list"
+    ],
+    [
+     696,
+     "int (*)(const char *)",
+     "app_resume_id"
+    ],
+    [
+     704,
+     "int (*)(const char *)",
+     "app_suspend_delete"
+    ],
+    [
+     712,
+     "int (*)(const char *)",
+     "app_suspend_import"
+    ],
+    [
+     720,
+     "int (*)(void *, uint32_t)",
+     "sys_random"
+    ],
+    [
+     728,
+     "int (*)(uint32_t, struct pin_storage_device *)",
+     "storage_device"
+    ],
+    [
+     736,
+     "int (*)(const char *, struct pin_app_usage *)",
+     "app_usage"
+    ],
+    [
+     744,
+     "int (*)(const char *, uint32_t)",
+     "app_uninstall"
+    ],
+    [
+     752,
+     "int (*)(const char *, uint32_t)",
+     "app_move"
+    ],
+    [
+     760,
+     "int (*)(const char *)",
+     "app_clear_saves"
+    ],
+    [
+     768,
+     "int (*)(struct pin_job_status *)",
+     "job_status"
+    ],
+    [
+     776,
+     "int (*)(int32_t *)",
+     "input_last_device"
+    ],
+    [
+     784,
+     "int (*)(const char *)",
+     "screensaver_run"
+    ],
+    [
+     792,
+     "int (*)(uint32_t)",
+     "screensaver_inhibit"
+    ]
+   ]
+  }
+ },
+ "macros": {
+  "PIN_ABI_MAJOR": "1",
+  "PIN_ABI_SIZE_1_0": "(16 + 8 * 98)",
+  "PIN_APP_APP": "3",
+  "PIN_APP_ENGINE": "2",
+  "PIN_APP_GAME": "0",
+  "PIN_APP_SHELL": "1",
+  "PIN_AUDIO_S16": "1",
+  "PIN_BOOT_MAGIC": "0x544F4F42u",
+  "PIN_BO_CACHED": "(1u << 0)",
+  "PIN_BO_SCANOUT": "(1u << 1)",
+  "PIN_BO_VOLATILE": "(1u << 2)",
+  "PIN_CARDFS_EXFAT": "4",
+  "PIN_CARDFS_FAT32": "3",
+  "PIN_CARDFS_NONE": "0",
+  "PIN_CARD_BUSY": "1",
+  "PIN_CARD_ERROR": "6",
+  "PIN_CARD_FOREIGN": "3",
+  "PIN_CARD_NEWER": "5",
+  "PIN_CARD_NONE": "0",
+  "PIN_CARD_READY": "4",
+  "PIN_CARD_UNREADABLE": "2",
+  "PIN_COMMIT_WAIT": "(1u << 0)",
+  "PIN_DEV_CARD": "0",
+  "PIN_DEV_SYSTEM": "1",
+  "PIN_EV_CARD_CHANGED": "48",
+  "PIN_EV_CARD_REMOVED": "33",
+  "PIN_EV_DEVICE_ADDED": "16",
+  "PIN_EV_DEVICE_REMOVED": "17",
+  "PIN_EV_JOB_DONE": "50",
+  "PIN_EV_KEY_DOWN": "1",
+  "PIN_EV_KEY_UP": "2",
+  "PIN_EV_MOUSE_BUTTON": "6",
+  "PIN_EV_MOUSE_MOVE": "5",
+  "PIN_EV_NET_CHANGED": "49",
+  "PIN_EV_NONE": "0",
+  "PIN_EV_OVERLAY_ACTIVATE": "37",
+  "PIN_EV_OVERLAY_CHANGE": "38",
+  "PIN_EV_PAD_AXIS": "4",
+  "PIN_EV_PAD_BUTTON": "3",
+  "PIN_EV_PAUSED": "34",
+  "PIN_EV_QUIT_REQUEST": "32",
+  "PIN_EV_RESTORED": "40",
+  "PIN_EV_RESUMED": "35",
+  "PIN_EV_SESSION_FIRST": "64",
+  "PIN_EV_SESSION_LAST": "79",
+  "PIN_EV_SUSPENDING": "36",
+  "PIN_EV_SUSPEND_SAVE": "39",
+  "PIN_E_ACCES": "(-6)",
+  "PIN_E_AGAIN": "(-17)",
+  "PIN_E_BADF": "(-9)",
+  "PIN_E_BUSY": "(-11)",
+  "PIN_E_EOF": "(-21)",
+  "PIN_E_EXIST": "(-5)",
+  "PIN_E_GONE": "(-16)",
+  "PIN_E_GPU_HUNG": "(-12)",
+  "PIN_E_INVAL": "(-1)",
+  "PIN_E_IO": "(-7)",
+  "PIN_E_ISDIR": "(-14)",
+  "PIN_E_NAMETOOLONG": "(-15)",
+  "PIN_E_NOENT": "(-4)",
+  "PIN_E_NOMEM": "(-3)",
+  "PIN_E_NOSPC": "(-8)",
+  "PIN_E_NOSYS": "(-2)",
+  "PIN_E_NOTCONN": "(-18)",
+  "PIN_E_NOTDIR": "(-13)",
+  "PIN_E_NOTFOUND": "(-22)",
+  "PIN_E_REFUSED": "(-19)",
+  "PIN_E_RESET": "(-20)",
+  "PIN_E_TIMEDOUT": "(-10)",
+  "PIN_FILTER_DEFAULT": "0",
+  "PIN_FILTER_NEAREST": "1",
+  "PIN_FILTER_SMOOTH": "2",
+  "PIN_FMT_ABGR8888": "5",
+  "PIN_FMT_ARGB8888": "2",
+  "PIN_FMT_RGB565": "3",
+  "PIN_FMT_XBGR8888": "4",
+  "PIN_FMT_XRGB8888": "1",
+  "PIN_FS_READONLY": "(1u << 0)",
+  "PIN_FT_DIR": "2",
+  "PIN_FT_FILE": "1",
+  "PIN_INPUT_KEYBOARD": "0",
+  "PIN_INPUT_PAD": "1",
+  "PIN_JOB_DONE": "2",
+  "PIN_JOB_FAILED": "3",
+  "PIN_JOB_IDLE": "0",
+  "PIN_JOB_RUNNING": "1",
+  "PIN_LAUNCH_APP_CRASHED": "2",
+  "PIN_LAUNCH_APP_EXITED": "1",
+  "PIN_LAUNCH_APP_SUSPENDED": "4",
+  "PIN_LAUNCH_F_NONE": "0",
+  "PIN_LAUNCH_NORMAL": "0",
+  "PIN_LAUNCH_RECOVERY": "3",
+  "PIN_LAUNCH_RESUME": "5",
+  "PIN_LAUNCH_SCREENSAVER": "6",
+  "PIN_LOG_DEBUG": "0",
+  "PIN_LOG_ERROR": "3",
+  "PIN_LOG_INFO": "1",
+  "PIN_LOG_WARN": "2",
+  "PIN_MEM_CACHED": "(1u << 0)",
+  "PIN_MEM_HEAP": "0",
+  "PIN_MOD_ALT": "(1u << 2)",
+  "PIN_MOD_CTRL": "(1u << 0)",
+  "PIN_MOD_GUI": "(1u << 3)",
+  "PIN_MOD_SHIFT": "(1u << 1)",
+  "PIN_NET_CONFIGURED": "(1u << 1)",
+  "PIN_NET_IFACE_ETH": "0",
+  "PIN_NET_IFACE_WIFI": "1",
+  "PIN_NET_INFO_SIZE_RC5": "64",
+  "PIN_NET_LINK": "(1u << 0)",
+  "PIN_NET_S_CONNECTING": "1",
+  "PIN_NET_S_OPEN": "2",
+  "PIN_NET_S_PEER_CLOSED": "3",
+  "PIN_NOTE_NAME": "\"Pinstant\"",
+  "PIN_NOTE_TYPE_ABI": "1",
+  "PIN_OK": "0",
+  "PIN_OVERLAY_MAX_ITEMS": "32",
+  "PIN_OVF_CONFIRM": "(1u << 3)",
+  "PIN_OVF_DISABLED": "(1u << 0)",
+  "PIN_OVF_HIDDEN": "(1u << 1)",
+  "PIN_OVF_RESUMES": "(1u << 2)",
+  "PIN_OVI_BUTTON": "1",
+  "PIN_OVI_CHOICE": "3",
+  "PIN_OVI_HEADER": "7",
+  "PIN_OVI_INFO": "5",
+  "PIN_OVI_SLIDER": "4",
+  "PIN_OVI_SLOTS": "6",
+  "PIN_OVI_TOGGLE": "2",
+  "PIN_OVSLOT_DELETE": "3",
+  "PIN_OVSLOT_LOAD": "2",
+  "PIN_OVSLOT_SAVE": "1",
+  "PIN_O_APPEND": "(1u << 5)",
+  "PIN_O_CREATE": "(1u << 2)",
+  "PIN_O_DIRECTORY": "(1u << 6)",
+  "PIN_O_EXCL": "(1u << 4)",
+  "PIN_O_READ": "(1u << 0)",
+  "PIN_O_TRUNC": "(1u << 3)",
+  "PIN_O_WRITE": "(1u << 1)",
+  "PIN_PAD_A": "0",
+  "PIN_PAD_AXES": "6",
+  "PIN_PAD_AXIS_LT": "4",
+  "PIN_PAD_AXIS_LX": "0",
+  "PIN_PAD_AXIS_LY": "1",
+  "PIN_PAD_AXIS_RT": "5",
+  "PIN_PAD_AXIS_RX": "2",
+  "PIN_PAD_AXIS_RY": "3",
+  "PIN_PAD_B": "1",
+  "PIN_PAD_BACK": "6",
+  "PIN_PAD_DOWN": "11",
+  "PIN_PAD_GUIDE": "17",
+  "PIN_PAD_KIND_GENERIC": "1",
+  "PIN_PAD_KIND_NONE": "0",
+  "PIN_PAD_KIND_PS4": "4",
+  "PIN_PAD_KIND_PS5": "5",
+  "PIN_PAD_KIND_SWITCH": "6",
+  "PIN_PAD_KIND_XBOX360": "2",
+  "PIN_PAD_KIND_XBOXONE": "3",
+  "PIN_PAD_LB": "4",
+  "PIN_PAD_LEFT": "12",
+  "PIN_PAD_LS": "8",
+  "PIN_PAD_LT": "14",
+  "PIN_PAD_MISC": "16",
+  "PIN_PAD_RB": "5",
+  "PIN_PAD_RIGHT": "13",
+  "PIN_PAD_RS": "9",
+  "PIN_PAD_RT": "15",
+  "PIN_PAD_SLOTS": "4",
+  "PIN_PAD_START": "7",
+  "PIN_PAD_UP": "10",
+  "PIN_PAD_X": "2",
+  "PIN_PAD_Y": "3",
+  "PIN_PERM_APPS_MANAGE": "(1ull << 1)",
+  "PIN_PERM_NET": "(1ull << 2)",
+  "PIN_PERM_SAVES_ALL": "(1ull << 3)",
+  "PIN_PERM_STORAGE_ALL": "(1ull << 0)",
+  "PIN_PERM_SYSTEM": "(1ull << 4)",
+  "PIN_REBOOT_NORMAL": "0",
+  "PIN_REBOOT_POWEROFF": "1",
+  "PIN_REMOTE_ENABLED": "(1u << 0)",
+  "PIN_REMOTE_LISTENING": "(1u << 1)",
+  "PIN_RESTORE_DEVICES_CHANGED": "(1u << 1)",
+  "PIN_RESTORE_HANDLES_RESET": "(1u << 2)",
+  "PIN_RESTORE_OTHER_CONSOLE": "(1u << 0)",
+  "PIN_RESTORE_SAVES_CHANGED": "(1u << 3)",
+  "PIN_ROOT_APPS": "3",
+  "PIN_ROOT_CARD": "2",
+  "PIN_ROOT_ENGINE": "5",
+  "PIN_ROOT_ENGINE_SAVE": "6",
+  "PIN_ROOT_GAME": "0",
+  "PIN_ROOT_LOCAL": "8",
+  "PIN_ROOT_SAVE": "1",
+  "PIN_ROOT_SAVES": "4",
+  "PIN_ROOT_SYSTEM": "7",
+  "PIN_SEEK_CUR": "1",
+  "PIN_SEEK_END": "2",
+  "PIN_SEEK_SET": "0",
+  "PIN_SUSPEND_BAD_DAMAGED": "3",
+  "PIN_SUSPEND_BAD_GAME": "2",
+  "PIN_SUSPEND_BAD_KERNEL": "1",
+  "PIN_SUSPEND_IMAGE": "0",
+  "PIN_SUSPEND_NONE": "2",
+  "PIN_SUSPEND_STATE": "1",
+  "PIN_SYSPAGE_HOME": "0",
+  "PIN_SYSPAGE_WIFI": "1",
+  "PIN_SYS_DEV": "(1u << 2)",
+  "PIN_SYS_ONLINE": "(1u << 0)",
+  "PIN_SYS_SIGNED_IN": "(1u << 1)",
+  "PIN_TIME_ESTIMATED": "1",
+  "PIN_TIME_SYNCED": "2",
+  "PIN_TIME_UNKNOWN": "0",
+  "PIN_UNINSTALL_KEEP_SAVES": "(1u << 0)",
+  "PIN_V3D_PARAM_MAX_PERF_COUNTERS": "13",
+  "PIN_V3D_PARAM_POOL_SIZE": "0x1000",
+  "PIN_V3D_PARAM_POOL_USED": "0x1001",
+  "PIN_V3D_PARAM_SUPPORTS_CACHE_FLUSH": "9",
+  "PIN_V3D_PARAM_SUPPORTS_CPU_QUEUE": "12",
+  "PIN_V3D_PARAM_SUPPORTS_CSD": "8",
+  "PIN_V3D_PARAM_SUPPORTS_MULTISYNC_EXT": "11",
+  "PIN_V3D_PARAM_SUPPORTS_PERFMON": "10",
+  "PIN_V3D_PARAM_SUPPORTS_TFU": "7",
+  "PIN_V3D_PARAM_UP": "0x1002",
+  "PIN_V3D_PARAM_V3D_CORE0_IDENT0": "4",
+  "PIN_V3D_PARAM_V3D_CORE0_IDENT1": "5",
+  "PIN_V3D_PARAM_V3D_CORE0_IDENT2": "6",
+  "PIN_V3D_PARAM_V3D_HUB_IDENT1": "1",
+  "PIN_V3D_PARAM_V3D_HUB_IDENT2": "2",
+  "PIN_V3D_PARAM_V3D_HUB_IDENT3": "3",
+  "PIN_V3D_PARAM_V3D_UIFCFG": "0",
+  "PIN_V3D_SUBMIT_CL_USE_SYNCOBJ_FOR_OUT": "(1u << 0)",
+  "PIN_V3D_SUBMIT_EXTENSION": "(1u << 1)",
+  "PIN_WIFI_CONNECTED": "5",
+  "PIN_WIFI_FAILED": "6",
+  "PIN_WIFI_IDLE": "2",
+  "PIN_WIFI_JOINING": "4",
+  "PIN_WIFI_NONE": "0",
+  "PIN_WIFI_OFF": "1",
+  "PIN_WIFI_SCANNING": "3"
+ },
+ "name": "1.0-rc7",
+ "frozen": false
+}

@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.deformation-feedback",
+  "title": "Deformation Feedback",
+  "version": 2,
+  "description": "The old-school effect from the PC demos of the 90s [url]http://iquilezles.org/articles/feedbackfx/feedbackfx.htm[/url]",
+  "source": {
+    "author": "iq",
+    "url": "https://www.shadertoy.com/view/Xdd3DB",
+    "retrieved": "2026-12-09",
+    "shadertoy_id": "Xdd3DB",
+    "fork_of": null,
+    "ai_disclosure": 0,
+    "author_name": "Inigo Quilez"
+  },
+  "license": {
+    "spdx": "MIT",
+    "class": "A",
+    "status": "confirmed",
+    "page_label": "MIT",
+    "source_header": "The MIT License / Copyright © 2016 Inigo Quilez",
+    "attribution": "\"Deformation Feedback\" by iq (Inigo Quilez), https://www.shadertoy.com/view/Xdd3DB",
+    "text": "LICENSE.txt"
+  },
+  "render": {
+    "width": 960,
+    "height": 540,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Buffer A",
+      "type": "buffer",
+      "file": "src/buffer-a.glsl",
+      "slot": "A",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer A",
+          "filter": "linear",
+          "wrap": "clamp",
+          "vflip": true
+        },
+        {
+          "channel": 1,
+          "asset": "texture-abstract",
+          "substitutes": "/media/a/1f7dca9c22f324751f2a5a59c9b181dfe3b5564a04b724c657732d0bf09c99db.jpg",
+          "filter": "mipmap",
+          "wrap": "repeat",
+          "vflip": true
+        }
+      ]
+    },
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer A",
+          "filter": "linear",
+          "wrap": "clamp",
+          "vflip": true
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "shader",
+    "retro",
+    "demoscene"
+  ]
+}

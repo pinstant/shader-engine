@@ -1,0 +1,13 @@
+{
+  "repository": "<forgejo>/madninjaskillz/pinstant-sdk",
+  "branch": "main",
+  "source_commit": "3341e7db97f0ca39cb89469f15678eff67b45c3b",
+  "sdk_version": "1.0.0-rc17",
+  "sdk_built": "1.0.0-rc17+309.3341e7d",
+  "copied_with": "python <sdk>/tools/pin.py vendor .",
+  "vulkan": {
+    "version": "0.1.0",
+    "library_sha256": "996d8b9f08254ffdbe3525e512e2e87794c0c1f7b8adfe0694c8db44119bee81",
+    "mesa_commit": "6be233ccd4e4d24ffa8db6530c67729d2027a21c"
+  }
+}

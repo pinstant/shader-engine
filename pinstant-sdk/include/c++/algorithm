@@ -1,0 +1,64 @@
+// Pinstant SDK freestanding C++ subset (no exceptions/RTTI). SPDX-License-Identifier: MIT
+// A subset of <algorithm> on plain iterators/pointers (random access where noted).
+#ifndef PIN_CXX_ALGORITHM
+#define PIN_CXX_ALGORITHM
+#include <utility>
+#include <initializer_list>
+namespace std {
+template <class T> constexpr const T &min(const T &a, const T &b) { return b < a ? b : a; }
+template <class T> constexpr const T &max(const T &a, const T &b) { return a < b ? b : a; }
+template <class T, class C> constexpr const T &min(const T &a, const T &b, C c) { return c(b, a) ? b : a; }
+template <class T, class C> constexpr const T &max(const T &a, const T &b, C c) { return c(a, b) ? b : a; }
+template <class T> constexpr T min(initializer_list<T> l) { const T *m = l.begin(); for (const T *p = l.begin(); p != l.end(); ++p) if (*p < *m) m = p; return *m; }
+template <class T> constexpr T max(initializer_list<T> l) { const T *m = l.begin(); for (const T *p = l.begin(); p != l.end(); ++p) if (*m < *p) m = p; return *m; }
+template <class T> constexpr const T &clamp(const T &v, const T &lo, const T &hi) { return v < lo ? lo : hi < v ? hi : v; }
+template <class I, class T> constexpr void fill(I f, I l, const T &v) { for (; f != l; ++f) *f = v; }
+template <class I, class N, class T> constexpr I fill_n(I f, N n, const T &v) { for (; n > 0; --n, ++f) *f = v; return f; }
+template <class I, class O> constexpr O copy(I f, I l, O d) { for (; f != l; ++f, ++d) *d = *f; return d; }
+template <class I, class N, class O> constexpr O copy_n(I f, N n, O d) { for (; n > 0; --n, ++f, ++d) *d = *f; return d; }
+template <class I, class O> constexpr O copy_backward(I f, I l, O d) { while (l != f) *--d = *--l; return d; }
+template <class I, class O> constexpr O move(I f, I l, O d) { for (; f != l; ++f, ++d) *d = std::move(*f); return d; }
+template <class I, class F> constexpr F for_each(I f, I l, F fn) { for (; f != l; ++f) fn(*f); return fn; }
+template <class I, class T> constexpr I find(I f, I l, const T &v) { for (; f != l; ++f) if (*f == v) break; return f; }
+template <class I, class P> constexpr I find_if(I f, I l, P p) { for (; f != l; ++f) if (p(*f)) break; return f; }
+template <class I, class P> constexpr I find_if_not(I f, I l, P p) { for (; f != l; ++f) if (!p(*f)) break; return f; }
+template <class I, class P> constexpr bool all_of(I f, I l, P p) { return find_if_not(f, l, p) == l; }
+template <class I, class P> constexpr bool any_of(I f, I l, P p) { return find_if(f, l, p) != l; }
+template <class I, class P> constexpr bool none_of(I f, I l, P p) { return find_if(f, l, p) == l; }
+template <class I, class T> constexpr long count(I f, I l, const T &v) { long n = 0; for (; f != l; ++f) if (*f == v) n++; return n; }
+template <class I, class P> constexpr long count_if(I f, I l, P p) { long n = 0; for (; f != l; ++f) if (p(*f)) n++; return n; }
+template <class I1, class I2> constexpr bool equal(I1 f1, I1 l1, I2 f2) { for (; f1 != l1; ++f1, ++f2) if (!(*f1 == *f2)) return false; return true; }
+template <class I> constexpr void reverse(I f, I l) { while (f != l && f != --l) { std::swap(*f, *l); ++f; } }
+template <class I, class C> constexpr I min_element(I f, I l, C c) { I m = f; if (f != l) for (++f; f != l; ++f) if (c(*f, *m)) m = f; return m; }
+template <class I, class C> constexpr I max_element(I f, I l, C c) { I m = f; if (f != l) for (++f; f != l; ++f) if (c(*m, *f)) m = f; return m; }
+template <class I> constexpr I min_element(I f, I l) { return min_element(f, l, [](const auto &a, const auto &b) { return a < b; }); }
+template <class I> constexpr I max_element(I f, I l) { return max_element(f, l, [](const auto &a, const auto &b) { return a < b; }); }
+template <class I, class T, class C> constexpr I lower_bound(I f, I l, const T &v, C c) { auto n = l - f; while (n > 0) { auto h = n / 2; I m = f + h; if (c(*m, v)) { f = m + 1; n -= h + 1; } else n = h; } return f; }
+template <class I, class T, class C> constexpr I upper_bound(I f, I l, const T &v, C c) { auto n = l - f; while (n > 0) { auto h = n / 2; I m = f + h; if (!c(v, *m)) { f = m + 1; n -= h + 1; } else n = h; } return f; }
+template <class I, class T> constexpr I lower_bound(I f, I l, const T &v) { return lower_bound(f, l, v, [](const auto &a, const auto &b) { return a < b; }); }
+template <class I, class T> constexpr I upper_bound(I f, I l, const T &v) { return upper_bound(f, l, v, [](const auto &a, const auto &b) { return a < b; }); }
+template <class I, class T> constexpr bool binary_search(I f, I l, const T &v) { I i = lower_bound(f, l, v); return i != l && !(v < *i); }
+template <class I, class P> constexpr I remove_if(I f, I l, P p) { f = find_if(f, l, p); if (f != l) for (I i = f; ++i != l;) if (!p(*i)) *f++ = std::move(*i); return f; }
+template <class I, class T> constexpr I remove(I f, I l, const T &v) { return remove_if(f, l, [&](const auto &x) { return x == v; }); }
+// random-access iterators: introsort-style (quicksort, median of 3, insertion sort for small runs, heapsort fallback)
+namespace pin_detail {
+template <class I, class C> constexpr void insertion(I f, I l, C &c) { for (I i = f + 1; i < l; ++i) { auto v = std::move(*i); I j = i; for (; j > f && c(v, *(j - 1)); --j) *j = std::move(*(j - 1)); *j = std::move(v); } }
+template <class I, class C> constexpr void sift(I f, long i, long n, C &c) { for (;;) { long ch = 2 * i + 1; if (ch >= n) return; if (ch + 1 < n && c(f[ch], f[ch + 1])) ch++; if (!c(f[i], f[ch])) return; std::swap(f[i], f[ch]); i = ch; } }
+template <class I, class C> constexpr void heapsort(I f, I l, C &c) { long n = l - f; for (long i = n / 2 - 1; i >= 0; --i) sift(f, i, n, c); for (long e = n - 1; e > 0; --e) { std::swap(f[0], f[e]); sift(f, 0, e, c); } }
+template <class I, class C> constexpr void intro(I f, I l, C &c, int depth) {
+    while (l - f > 16) {
+        if (depth-- == 0) { heapsort(f, l, c); return; }
+        I m = f + (l - f) / 2;
+        if (c(*m, *f)) std::swap(*m, *f);
+        if (c(*(l - 1), *m)) { std::swap(*(l - 1), *m); if (c(*m, *f)) std::swap(*m, *f); }
+        auto pv = *m; I i = f, j = l - 1;
+        for (;;) { while (c(*i, pv)) ++i; while (c(pv, *j)) --j; if (i >= j) break; std::swap(*i, *j); ++i; --j; }
+        intro(j + 1, l, c, depth); l = j + 1;
+    }
+    insertion(f, l, c);
+}
+}
+template <class I, class C> constexpr void sort(I f, I l, C c) { if (l - f > 1) { int d = 0; for (long n = l - f; n > 1; n >>= 1) d += 2; pin_detail::intro(f, l, c, d); } }
+template <class I> constexpr void sort(I f, I l) { sort(f, l, [](const auto &a, const auto &b) { return a < b; }); }
+}
+#endif

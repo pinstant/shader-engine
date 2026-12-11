@@ -1,0 +1,4260 @@
+device: V3D 4.2.14.0
+MESA_SHADER_COMPUTE prog 1/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (push[1])
+0x3db032c6bbf40000 nop                           ; mov tmud, r5                ; thrsw; ldunifrf.r0 (push[0])
+0x3db07186bb800000 nop                           ; nop                         ; thrsw; ldunifrf.r1 (ssbo[0])
+0x3c00318d38801000 add tmuau, r1, r0             ; nop (0xfffffffd / -nan)
+0x3c203182bb815000 tmuwt r2                      ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_COMPUTE prog 2/0 QPU:
+0x3d80f186bb800000 nop                           ; nop                         ; ldunifrf.rf3 (push[0])
+0x3c603186bb800000 nop                           ; nop                         ; thrsw; ldunif (ssbo[0])
+0x3c00318d388350c0 add tmuau, r5, rf3            ; nop (0xfffffffd / -nan)
+0x3c003186bb800000 nop                           ; nop
+0x3cd03186bb800000 nop                           ; nop                         ; ldtmu.r0; ldunif (0x000000ff / 0.000000)
+0x3c403181b5828000 and r1, r0, r5                ; nop                         ; ldunif (0x00000080 / 0.000000)
+0x3c407186b5829000 and.pushz -, r1, r5           ; nop                         ; ldunif (0xffffff00 / -nan)
+0x3c0a3181b6829000 or.ifna r1, r1, r5            ; nop
+0x3de07186b7839001 xor.pushz -, r1, 1            ; nop
+0x020000240020d000 bu.allap  32, r:unif (0x00000004 / 0.000000)
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+0x02ffff80ff00d000 bu  -128, r:unif (0xffffffe4 / -nan)
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_COMPUTE prog 3/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (0x0000ffff / 0.000000)
+0x3c403180b582e000 and r0, rf0, r5               ; nop                         ; ldunif (push[1])
+0x3c40318138805000 add r1, r5, r0                ; nop                         ; ldunif (push[0])
+0x3c6031823880d000 add r2, r5, r1                ; nop                         ; thrsw; ldunif (push[2])
+0x3db0f2c6bbf40000 nop                           ; mov tmud, r5                ; thrsw; ldunifrf.r3 (ssbo[0])
+0x3c00318d38813000 add tmuau, r3, r2             ; nop (0xfffffffd / -nan)
+0x3c203184bb815000 tmuwt r4                      ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_COMPUTE prog 4/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (0x0000ffff / 0.000000)
+0x3c403180b582e000 and r0, rf0, r5               ; nop                         ; ldunif (push[1])
+0x3c40318138805000 add r1, r5, r0                ; nop                         ; ldunif (push[0])
+0x3de032c438fcd000 add r4, r5, r1                ; mov tmud, 0
+0x3de031827d839004 shr r2, r1, 4                 ; nop
+0x3de03183b583900f and r3, r1, 15                ; nop
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (ssbo[0])
+0x05e033407c97a00a shl r0, r2, 10                ; add tmuau, r5, r4 (0xfffffffd / -nan)
+0x3de031817c83b002 shl r1, r3, 2                 ; nop
+0x3de032c238fc8000 add r2, r0, r1                ; mov tmud, 0
+0x3c20318c38815000 add tmua, r5, r2              ; nop                         ; thrsw
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c203183bb815000 tmuwt r3                      ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+PGL PIPELINE_BEGIN 0 check_tex
+NIR after vk_pipeline_shader_stage_to_nir: MESA_SHADER_FRAGMENT prog 6 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xe976ae6d, 0x7049fc99, 0xd0da7774, 0x62362aad, 0x18a7ef01, 0x784d8043, 0x2c2f5db7, 0x2dac5456}
+name: 
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+origin_upper_left: true
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec2 v_uv (VARYING_SLOT_VAR0.xy, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec4 v_col (VARYING_SLOT_VAR1.xyzw, 0, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:   // preds:
+    32     %0 = deref_var &tex (uniform sampler2D)
+    32     %1 = deref_var &tex (uniform sampler2D)
+    32     %3 = deref_var &v_uv (shader_in vec2)
+    32x2   %4 = @load_deref (%3) (access=none)
+    32x4   %9 = (float32)tex %0 (texture_deref), %1 (sampler_deref), %4 (coord), 2D
+    32    %10 = deref_var &v_col (shader_in vec4)
+    32x4  %11 = @load_deref (%10) (access=none)
+    32x4  %12 = fmul %9, %11
+    32    %13 = deref_var &o (shader_out vec4)
+                @store_deref (%13, %12) (wrmask=xyzw, access=none)
+                // succs: b1
+    block b1:
+}
+
+Just before v3d_compile: MESA_SHADER_FRAGMENT prog 6 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xe976ae6d, 0x7049fc99, 0xd0da7774, 0x62362aad, 0x18a7ef01, 0x784d8043, 0x2c2f5db7, 0x2dac5456}
+name: 
+num_textures: 1
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:   // preds:
+    32    %28 = deref_var &v_uv (shader_in float)
+    32    %42 = load_const (0x00000000)
+    32    %43 = @load_input (%42 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32    %30 = deref_var &v_uv#0 (shader_in float)
+    32    %44 = load_const (0x00000000)
+    32    %45 = @load_input (%44 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32x2  %32 = vec2 %43, %45
+    32x4   %9 = (float32)tex %32 (coord), 0 (texture), 2 (sampler), 2D
+    32    %33 = deref_var &v_col (shader_in float)
+    32    %46 = load_const (0x00000000)
+    32    %47 = @load_input (%46 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %35 = deref_var &v_col#1 (shader_in float)
+    32    %48 = load_const (0x00000000)
+    32    %49 = @load_input (%48 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %37 = deref_var &v_col#2 (shader_in float)
+    32    %50 = load_const (0x00000000)
+    32    %51 = @load_input (%50 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %39 = deref_var &v_col#3 (shader_in float)
+    32    %52 = load_const (0x00000000)
+    32    %53 = @load_input (%52 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %16 = fmul %9.x, %47
+    32    %17 = fmul %9.y, %49
+    32    %18 = fmul %9.z, %51
+    32    %19 = fmul %9.w, %53
+    32    %15 = deref_var &o (shader_out vec4)
+    32x4  %27 = vec4 %16, %17, %18, %19
+    32    %54 = load_const (0x00000000)
+                @store_output (%27, %54 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 6/0 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xe976ae6d, 0x7049fc99, 0xd0da7774, 0x62362aad, 0x18a7ef01, 0x784d8043, 0x2c2f5db7, 0x2dac5456}
+name: 
+num_textures: 1
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+flrp_lowered: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:   // preds:
+    32     %1 = load_const (0x00000000)
+    32     %2 = @load_input (%1 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32     %5 = @load_input (%1 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32x2   %6 = vec2 %2, %5
+    32x4   %7 = (float32)tex %6 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32    %10 = @load_input (%1 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %13 = @load_input (%1 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %16 = @load_input (%1 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %19 = @load_input (%1 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %20 = fmul %7.x, %10
+    32    %21 = fmul %7.y, %13
+    32    %22 = fmul %7.z, %16
+    32    %23 = fmul %7.w, %19
+    32x4  %25 = vec4 %20, %21, %22, %23
+                @store_output (%25, %1 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 6/0 pre-opt VIR:
+BLOCK 0:
+msf t0
+mov t1, rf0
+mov t2, rf1
+mov t3, rf2
+nop t4; ldvary.rf0
+mov t5, r5
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+mov t9, r5
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+mov t13, r5
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+mov t17, r5
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+mov t21, r5
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+mov t25, r5
+fmul t26, t24, t1
+fadd t27, t26, r5
+nop t28; ldunif (0x00000000 / 0.000000)
+mov t29, t7
+mov t30, t11
+mov t31, t29
+mov t32, t30
+mov tmut, t32
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t31
+mov t33, t15
+mov t34, t19
+mov t35, t23
+mov t36, t27
+nop null; thrsw
+nop t37; ldtmu.rf0
+mov t38, t37
+nop t39; ldtmu.rf0
+mov t40, t39
+nop t41; ldtmu.rf0
+mov t42, t41
+nop t43; ldtmu.rf0
+mov t44, t43
+fmul t45, t38, t33
+fmul t46, t40, t34
+fmul t47, t42, t35
+fmul t48, t44, t36
+mov t49, t45
+mov t50, t46
+mov t51, t47
+mov t52, t48
+mov t53, t49
+mov t54, t50
+mov t55, t51
+mov t56, t52
+nop null; thrsw
+vfpack tlb, t53, t54
+vfpack tlb, t55, t56
+
+MESA_SHADER_FRAGMENT prog 6/0 VIR:
+BLOCK 0:
+mov t1, rf0
+nop t4; ldvary.rf0
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+fmul t26, t24, t1
+fadd t27, t26, r5
+mov tmut, t11
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t7
+nop null; thrsw
+nop t37; ldtmu.rf0
+nop t39; ldtmu.rf0
+nop t41; ldtmu.rf0
+nop t43; ldtmu.rf0
+fmul t45, t37, t15
+fmul t46, t39, t19
+fmul t47, t41, t23
+fmul t48, t43, t27
+nop null; thrsw
+vfpack tlb, t45, t46
+vfpack tlb, t47, t48
+
+MESA_SHADER_FRAGMENT prog 6/0 QPU:
+0x3e903186bb800000 nop                           ; nop                         ; ldvary.r0; wrtmuc (tex[0].p0 | 0xf)
+0x5690f046bbc00000 nop                           ; fmul r1, r0, rf0            ; ldvary.r3; wrtmuc (tex[2].p1 | 0x5)
+0x5510710205ce9000 fadd r2, r1, r5               ; fmul r4, r3, rf0            ; ldvary.r1
+0x551130c005c6c000 fadd r0, r4, r5               ; fmul r3, r1, rf0            ; ldvary.r4
+0x5510e04305d2b000 fadd rf3, r3, r5              ; fmul r1, r4, rf0            ; ldvary.r3
+0x5510610405ce9000 fadd rf4, r1, r5              ; fmul r4, r3, rf0            ; ldvary.r1
+0x3c20288505e2c000 fadd rf5, r4, r5              ; mov tmut, r0                ; thrsw
+0x542030c6bbc40000 nop                           ; fmul r3, r1, rf0            ; thrsw
+0x3c00284605eab000 fadd rf6, r3, r5              ; mov tmus, r2
+0x3c913186bb800000 nop                           ; nop                         ; ldtmu.r4
+0x549011c6bbd000c0 nop                           ; fmul rf7, r4, rf3           ; ldtmu.r0
+0x54905206bbc00100 nop                           ; fmul rf8, r0, rf4           ; ldtmu.r1
+0x54909246bbc40140 nop                           ; fmul rf9, r1, rf5           ; ldtmu.r2
+0x54001286bbc80180 nop                           ; fmul rf10, r2, rf6
+0x3c2031873583e1c8 vfpack tlb, rf7, rf8          ; nop                         ; thrsw
+0x3c0031873583e24a vfpack tlb, rf9, rf10         ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX prog 5/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (0x00000000 / 0.000000)
+0x3c402183bc805000 ldvpmv_in rf3, r5             ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c402184bc805000 ldvpmv_in rf4, r5             ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402185bc805000 ldvpmv_in rf5, r5             ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c402186bc805000 ldvpmv_in rf6, r5             ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x3d902187bc805000 ldvpmv_in rf7, r5             ; nop                         ; ldunifrf.r0 (0x00000005 / 0.000000)
+0x3d906188bc800000 ldvpmv_in rf8, r0             ; nop                         ; ldunifrf.r1 (0x00000006 / 0.000000)
+0x3d90a189bc801000 ldvpmv_in rf9, r1             ; nop                         ; ldunifrf.r2 (0x00000007 / 0.000000)
+0x3d90e18abc802000 ldvpmv_in rf10, r2            ; nop                         ; ldunifrf.r3 (0x00000008 / 0.000000)
+0x3d91218bbc803000 ldvpmv_in rf11, r3            ; nop                         ; ldunifrf.r4 (0x00000009 / 0.000000)
+0x3c00218cbc804000 ldvpmv_in rf12, r4            ; nop
+0x3c402180f88351c0 stvpmv r5, rf7                ; nop                         ; ldunif (vp_x_scale)
+0x3c00218dba82e180 recip rf13, rf6               ; nop
+0x54402000f8bb80c8 stvpmv r0, rf8                ; fmul r0, rf3, r5            ; ldunif (vp_y_scale)
+0x54002040f8e3124d stvpmv r1, rf9                ; fmul r1, r0, rf13
+0x54402000f8bba10a stvpmv r2, rf10               ; fmul r0, rf4, r5            ; ldunif (vp_z_scale)
+0x54002080f8e332cd stvpmv r3, rf11               ; fmul r2, r0, rf13
+0x544030c1f6b81140 ffloor r1, r1                 ; fmul r3, rf5, r5            ; ldunif (vp_z_offset)
+0x3d912180f8834300 stvpmv r4, rf12               ; nop                         ; ldunifrf.r4 (0x00000000 / 0.000000)
+0x3c003180f5839000 ftoiz r0, r1                  ; nop
+0x54003081f6cc2340 ffloor r1, r2                 ; fmul r2, r3, rf13
+0x3c002180f8804000 stvpmv r4, r0                 ; nop
+0x3c4031800582a000 fadd r0, r2, r5               ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c003183f5839000 ftoiz r3, r1                  ; nop
+0x3c402180f881d000 stvpmv r5, r3                 ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402180f8805000 stvpmv r5, r0                 ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c002180f8835340 stvpmv r5, rf13               ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX_BIN prog 5/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (vp_x_scale)
+0x3d903186bb800000 nop                           ; nop                         ; ldunifrf.r0 (0x00000000 / 0.000000)
+0x3d906183bc800000 ldvpmv_in rf3, r0             ; nop                         ; ldunifrf.r1 (0x00000001 / 0.000000)
+0x559081c4bcb810c0 ldvpmv_in rf4, r1             ; fmul rf7, rf3, r5           ; ldunifrf.r2 (0x00000002 / 0.000000)
+0x3d90e185bc802000 ldvpmv_in rf5, r2             ; nop                         ; ldunifrf.r3 (0x00000003 / 0.000000)
+0x3d912186bc803000 ldvpmv_in rf6, r3             ; nop                         ; ldunifrf.r4 (vp_y_scale)
+0x3c402188ba82e180 recip rf8, rf6                ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x54002000f89f00c4 stvpmv r0, rf3                ; fmul r0, rf4, r4
+0x54003106bbf801c8 nop                           ; fmul r4, rf7, rf8
+0x54002000f8e31108 stvpmv r1, rf4                ; fmul r0, r0, rf8
+0x3c003181f6804000 ffloor r1, r4                 ; nop
+0x3c002180f8832140 stvpmv r2, rf5                ; nop
+0x3c003184f5839000 ftoiz r4, r1                  ; nop
+0x3c002180f8833180 stvpmv r3, rf6                ; nop
+0x3c003182f6800000 ffloor r2, r0                 ; nop
+0x3c402180f8825000 stvpmv r5, r4                 ; nop                         ; ldunif (0x00000005 / 0.000000)
+0x3c003180f583a000 ftoiz r0, r2                  ; nop
+0x3c002180f8805000 stvpmv r5, r0                 ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+PGL PIPELINE_END 0 check_tex
+PGL PIPELINE_BEGIN 1 portal
+NIR after vk_pipeline_shader_stage_to_nir: MESA_SHADER_FRAGMENT prog 8 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0x06370edb, 0xf1435b67, 0x5d878d26, 0xc94a722a, 0xb8b35fbd, 0x18965278, 0xecf3ca59, 0x1058e503}
+name: 
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+origin_upper_left: true
+uniforms: 128
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec2 v_uv (VARYING_SLOT_VAR0.xy, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec4 v_col (VARYING_SLOT_VAR1.xyzw, 0, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    decl_var  INTERP_MODE_NONE none float u
+    decl_var  INTERP_MODE_NONE none float d
+    decl_var  INTERP_MODE_NONE none float dd
+    decl_var  INTERP_MODE_NONE none float reachN
+    decl_var  INTERP_MODE_NONE none vec2 warp
+    decl_var  INTERP_MODE_NONE none float shear
+    decl_var  INTERP_MODE_NONE none float f1
+    decl_var  INTERP_MODE_NONE none float f2
+    decl_var  INTERP_MODE_NONE none float smoke
+    decl_var  INTERP_MODE_NONE none float strand
+    decl_var  INTERP_MODE_NONE none float pulse
+    decl_var  INTERP_MODE_NONE none float reach
+    decl_var  INTERP_MODE_NONE none float env
+    decl_var  INTERP_MODE_NONE none float x
+    decl_var  INTERP_MODE_NONE none float dens
+    decl_var  INTERP_MODE_NONE none float core
+    decl_var  INTERP_MODE_NONE none float halo
+    decl_var  INTERP_MODE_NONE none float body
+    decl_var  INTERP_MODE_NONE none vec3 col
+    decl_var  INTERP_MODE_NONE none float alpha
+    decl_var  INTERP_MODE_NONE none float edge
+    block b0:    // preds:
+    32      %0 = deref_var &v_uv (shader_in vec2)
+    32x2    %3 = @load_deref (%0) (access=none)
+    32      %4 = mov %3.x
+    32      %5 = deref_var &u (function_temp float)
+                 @store_deref (%5, %4) (wrmask=x, access=none)
+    32      %6 = deref_var &v_uv (shader_in vec2)
+    32x2    %9 = @load_deref (%6) (access=none)
+    32     %10 = mov %9.y
+    32     %11 = deref_var &d (function_temp float)
+                 @store_deref (%11, %10) (wrmask=x, access=none)
+    32     %12 = deref_var &d (function_temp float)
+    32     %13 = @load_deref (%12) (access=none)
+    32     %14 = load_const (0x00000000 = 0.000000)
+    32     %15 = fmax %13, %14 (0.000000) // preserve:inf
+    32     %16 = deref_var &dd (function_temp float)
+                 @store_deref (%16, %15) (wrmask=x, access=none)
+    32     %17 = deref_var &tex (uniform sampler2D)
+    32     %18 = deref_var &tex (uniform sampler2D)
+    32     %20 = deref_var &u (function_temp float)
+    32     %21 = @load_deref (%20) (access=none)
+    32     %22 = deref_var &p (push_const P)
+    32     %23 = deref_struct &%22->a (push_const vec4)  // &p.a
+    32     %24 = load_const (0x00000000 = 0.000000)
+    32     %25 = deref_array &(*%23)[0] (push_const float)  // &p.a[0]
+    32     %26 = @load_deref (%25) (access=none)
+    32     %27 = fmul %21, %26
+    32     %28 = deref_var &p (push_const P)
+    32     %29 = deref_struct &%28->b (push_const vec4)  // &p.b
+    32     %30 = load_const (0x00000000 = 0.000000)
+    32     %31 = deref_array &(*%29)[0] (push_const float)  // &p.b[0]
+    32     %32 = @load_deref (%31) (access=none)
+    32     %33 = fadd %27, %32
+    32     %34 = deref_var &p (push_const P)
+    32     %35 = deref_struct &%34->b (push_const vec4)  // &p.b
+    32     %36 = load_const (0x00000001 = 0.000000)
+    32     %37 = deref_array &(*%35)[1] (push_const float)  // &p.b[1]
+    32     %38 = @load_deref (%37) (access=none)
+    32x2   %39 = vec2 %33, %38
+    32x4   %44 = (float32)tex %17 (texture_deref), %18 (sampler_deref), %39 (coord), 2D
+    32     %45 = mov %44.x
+    32     %46 = deref_var &reachN (function_temp float)
+                 @store_deref (%46, %45) (wrmask=x, access=none)
+    32     %47 = deref_var &tex (uniform sampler2D)
+    32     %48 = deref_var &tex (uniform sampler2D)
+    32     %50 = deref_var &u (function_temp float)
+    32     %51 = @load_deref (%50) (access=none)
+    32     %52 = deref_var &p (push_const P)
+    32     %53 = deref_struct &%52->a (push_const vec4)  // &p.a
+    32     %54 = load_const (0x00000001 = 0.000000)
+    32     %55 = deref_array &(*%53)[1] (push_const float)  // &p.a[1]
+    32     %56 = @load_deref (%55) (access=none)
+    32     %57 = fmul %51, %56
+    32     %58 = deref_var &p (push_const P)
+    32     %59 = deref_struct &%58->b (push_const vec4)  // &p.b
+    32     %60 = load_const (0x00000002 = 0.000000)
+    32     %61 = deref_array &(*%59)[2] (push_const float)  // &p.b[2]
+    32     %62 = @load_deref (%61) (access=none)
+    32     %63 = fadd %57, %62
+    32     %64 = deref_var &dd (function_temp float)
+    32     %65 = @load_deref (%64) (access=none)
+    32     %66 = deref_var &p (push_const P)
+    32     %67 = deref_struct &%66->a (push_const vec4)  // &p.a
+    32     %68 = load_const (0x00000003 = 0.000000)
+    32     %69 = deref_array &(*%67)[3] (push_const float)  // &p.a[3]
+    32     %70 = @load_deref (%69) (access=none)
+    32     %71 = fmul %65, %70
+    32     %72 = deref_var &p (push_const P)
+    32     %73 = deref_struct &%72->b (push_const vec4)  // &p.b
+    32     %74 = load_const (0x00000003 = 0.000000)
+    32     %75 = deref_array &(*%73)[3] (push_const float)  // &p.b[3]
+    32     %76 = @load_deref (%75) (access=none)
+    32     %77 = fadd %71, %76
+    32x2   %78 = vec2 %63, %77
+    32x4   %83 = (float32)tex %47 (texture_deref), %48 (sampler_deref), %78 (coord), 2D
+    32x2  %518 = load_const (0x3f000000, 0x3f000000) = (0.500000, 0.500000)
+    32x2   %88 = fsub %83.yz, %518 (0.500000, 0.500000)
+    32     %89 = deref_var &warp (function_temp vec2)
+                 @store_deref (%89, %88) (wrmask=xy, access=none)
+    32     %90 = deref_var &dd (function_temp float)
+    32     %91 = @load_deref (%90) (access=none)
+    32     %92 = deref_var &p (push_const P)
+    32     %93 = deref_struct &%92->d (push_const vec4)  // &p.d
+    32     %94 = load_const (0x00000000 = 0.000000)
+    32     %95 = deref_array &(*%93)[0] (push_const float)  // &p.d[0]
+    32     %96 = @load_deref (%95) (access=none)
+    32     %97 = fmul %91, %96
+    32     %98 = deref_var &shear (function_temp float)
+                 @store_deref (%98, %97) (wrmask=x, access=none)
+    32     %99 = deref_var &tex (uniform sampler2D)
+    32    %100 = deref_var &tex (uniform sampler2D)
+    32    %102 = deref_var &u (function_temp float)
+    32    %103 = @load_deref (%102) (access=none)
+    32    %104 = deref_var &p (push_const P)
+    32    %105 = deref_struct &%104->a (push_const vec4)  // &p.a
+    32    %106 = load_const (0x00000001 = 0.000000)
+    32    %107 = deref_array &(*%105)[1] (push_const float)  // &p.a[1]
+    32    %108 = @load_deref (%107) (access=none)
+    32    %109 = fmul %103, %108
+    32    %110 = deref_var &shear (function_temp float)
+    32    %111 = @load_deref (%110) (access=none)
+    32    %112 = load_const (0x3f0ccccd = 0.550000)
+    32    %113 = fmul %111, %112 (0.550000)
+    32    %114 = fadd %109, %113
+    32    %115 = deref_var &warp (function_temp vec2)
+    32x2  %118 = @load_deref (%115) (access=none)
+    32    %120 = load_const (0x3e99999a = 0.300000)
+    32    %121 = fmul %118.x, %120 (0.300000)
+    32    %122 = fadd %114, %121
+    32    %123 = deref_var &p (push_const P)
+    32    %124 = deref_struct &%123->c (push_const vec4)  // &p.c
+    32    %125 = load_const (0x00000000 = 0.000000)
+    32    %126 = deref_array &(*%124)[0] (push_const float)  // &p.c[0]
+    32    %127 = @load_deref (%126) (access=none)
+    32    %128 = fadd %122, %127
+    32    %129 = deref_var &dd (function_temp float)
+    32    %130 = @load_deref (%129) (access=none)
+    32    %131 = deref_var &p (push_const P)
+    32    %132 = deref_struct &%131->d (push_const vec4)  // &p.d
+    32    %133 = load_const (0x00000001 = 0.000000)
+    32    %134 = deref_array &(*%132)[1] (push_const float)  // &p.d[1]
+    32    %135 = @load_deref (%134) (access=none)
+    32    %136 = fmul %130, %135
+    32    %137 = deref_var &warp (function_temp vec2)
+    32x2  %140 = @load_deref (%137) (access=none)
+    32    %142 = load_const (0x3eb33333 = 0.350000)
+    32    %143 = fmul %140.y, %142 (0.350000)
+    32    %144 = fadd %136, %143
+    32    %145 = deref_var &p (push_const P)
+    32    %146 = deref_struct &%145->c (push_const vec4)  // &p.c
+    32    %147 = load_const (0x00000001 = 0.000000)
+    32    %148 = deref_array &(*%146)[1] (push_const float)  // &p.c[1]
+    32    %149 = @load_deref (%148) (access=none)
+    32    %150 = fadd %144, %149
+    32x2  %151 = vec2 %128, %150
+    32x4  %156 = (float32)tex %99 (texture_deref), %100 (sampler_deref), %151 (coord), 2D
+    32    %157 = mov %156.x
+    32    %158 = deref_var &f1 (function_temp float)
+                 @store_deref (%158, %157) (wrmask=x, access=none)
+    32    %159 = deref_var &tex (uniform sampler2D)
+    32    %160 = deref_var &tex (uniform sampler2D)
+    32    %162 = deref_var &u (function_temp float)
+    32    %163 = @load_deref (%162) (access=none)
+    32    %164 = deref_var &p (push_const P)
+    32    %165 = deref_struct &%164->a (push_const vec4)  // &p.a
+    32    %166 = load_const (0x00000002 = 0.000000)
+    32    %167 = deref_array &(*%165)[2] (push_const float)  // &p.a[2]
+    32    %168 = @load_deref (%167) (access=none)
+    32    %169 = fmul %163, %168
+    32    %170 = deref_var &shear (function_temp float)
+    32    %171 = @load_deref (%170) (access=none)
+    32    %172 = load_const (0x3eb33333 = 0.350000)
+    32    %173 = fmul %171, %172 (0.350000)
+    32    %174 = fsub %169, %173
+    32    %175 = deref_var &warp (function_temp vec2)
+    32x2  %178 = @load_deref (%175) (access=none)
+    32    %180 = load_const (0x3ecccccd = 0.400000)
+    32    %181 = fmul %178.y, %180 (0.400000)
+    32    %182 = fadd %174, %181
+    32    %183 = deref_var &p (push_const P)
+    32    %184 = deref_struct &%183->c (push_const vec4)  // &p.c
+    32    %185 = load_const (0x00000002 = 0.000000)
+    32    %186 = deref_array &(*%184)[2] (push_const float)  // &p.c[2]
+    32    %187 = @load_deref (%186) (access=none)
+    32    %188 = fadd %182, %187
+    32    %189 = deref_var &dd (function_temp float)
+    32    %190 = @load_deref (%189) (access=none)
+    32    %191 = deref_var &p (push_const P)
+    32    %192 = deref_struct &%191->d (push_const vec4)  // &p.d
+    32    %193 = load_const (0x00000002 = 0.000000)
+    32    %194 = deref_array &(*%192)[2] (push_const float)  // &p.d[2]
+    32    %195 = @load_deref (%194) (access=none)
+    32    %196 = fmul %190, %195
+    32    %197 = deref_var &warp (function_temp vec2)
+    32x2  %200 = @load_deref (%197) (access=none)
+    32    %202 = load_const (0x3e99999a = 0.300000)
+    32    %203 = fmul %200.x, %202 (0.300000)
+    32    %204 = fsub %196, %203
+    32    %205 = deref_var &p (push_const P)
+    32    %206 = deref_struct &%205->c (push_const vec4)  // &p.c
+    32    %207 = load_const (0x00000003 = 0.000000)
+    32    %208 = deref_array &(*%206)[3] (push_const float)  // &p.c[3]
+    32    %209 = @load_deref (%208) (access=none)
+    32    %210 = fadd %204, %209
+    32x2  %211 = vec2 %188, %210
+    32x4  %216 = (float32)tex %159 (texture_deref), %160 (sampler_deref), %211 (coord), 2D
+    32    %217 = mov %216.w
+    32    %218 = deref_var &f2 (function_temp float)
+                 @store_deref (%218, %217) (wrmask=x, access=none)
+    32    %219 = deref_var &f1 (function_temp float)
+    32    %220 = @load_deref (%219) (access=none)
+    32    %221 = load_const (0x3f19999a = 0.600000)
+    32    %222 = fmul %220, %221 (0.600000)
+    32    %223 = deref_var &f2 (function_temp float)
+    32    %224 = @load_deref (%223) (access=none)
+    32    %225 = load_const (0x3ecccccd = 0.400000)
+    32    %226 = fmul %224, %225 (0.400000)
+    32    %227 = fadd %222, %226
+    32    %228 = deref_var &smoke (function_temp float)
+                 @store_deref (%228, %227) (wrmask=x, access=none)
+    32    %229 = deref_var &f1 (function_temp float)
+    32    %230 = @load_deref (%229) (access=none)
+    32    %231 = deref_var &f2 (function_temp float)
+    32    %232 = @load_deref (%231) (access=none)
+    32    %233 = fsub %230, %232
+    32    %234 = fabs %233
+    32    %235 = load_const (0x404ccccd = 3.200000)
+    32    %236 = fmul %234, %235 (3.200000)
+    32    %237 = load_const (0x3f800000 = 1.000000)
+    32    %238 = fsub %237 (1.000000), %236
+    32    %239 = load_const (0x00000000 = 0.000000)
+    32    %240 = load_const (0x3f800000 = 1.000000)
+    32    %241 = fmax %238, %239 (0.000000) // preserve:inf
+    32    %242 = fmin %241, %240 (1.000000) // preserve:inf
+    32    %243 = deref_var &strand (function_temp float)
+                 @store_deref (%243, %242) (wrmask=x, access=none)
+    32    %244 = deref_var &strand (function_temp float)
+    32    %245 = @load_deref (%244) (access=none)
+    32    %246 = deref_var &strand (function_temp float)
+    32    %247 = @load_deref (%246) (access=none)
+    32    %248 = fmul %247, %245
+    32    %249 = deref_var &strand (function_temp float)
+                 @store_deref (%249, %248) (wrmask=x, access=none)
+    32    %250 = deref_var &u (function_temp float)
+    32    %251 = @load_deref (%250) (access=none)
+    32    %252 = deref_var &p (push_const P)
+    32    %253 = deref_struct &%252->d (push_const vec4)  // &p.d
+    32    %254 = load_const (0x00000003 = 0.000000)
+    32    %255 = deref_array &(*%253)[3] (push_const float)  // &p.d[3]
+    32    %256 = @load_deref (%255) (access=none)
+    32    %257 = fsub %251, %256
+    32    %258 = load_const (0x40c90fdb = 6.283185)
+    32    %259 = fmul %258 (6.283185), %257
+    32    %260 = fcos %259
+    32    %261 = load_const (0x3f000000 = 0.500000)
+    32    %262 = fmul %261 (0.500000), %260
+    32    %263 = load_const (0x3f000000 = 0.500000)
+    32    %264 = fadd %263 (0.500000), %262
+    32    %265 = deref_var &pulse (function_temp float)
+                 @store_deref (%265, %264) (wrmask=x, access=none)
+    32    %266 = deref_var &pulse (function_temp float)
+    32    %267 = @load_deref (%266) (access=none)
+    32    %268 = deref_var &pulse (function_temp float)
+    32    %269 = @load_deref (%268) (access=none)
+    32    %270 = fmul %267, %269
+    32    %271 = deref_var &pulse (function_temp float)
+    32    %272 = @load_deref (%271) (access=none)
+    32    %273 = fmul %270, %272
+    32    %274 = deref_var &pulse (function_temp float)
+                 @store_deref (%274, %273) (wrmask=x, access=none)
+    32    %275 = deref_var &p (push_const P)
+    32    %276 = deref_struct &%275->e (push_const vec4)  // &p.e
+    32    %277 = load_const (0x00000000 = 0.000000)
+    32    %278 = deref_array &(*%276)[0] (push_const float)  // &p.e[0]
+    32    %279 = @load_deref (%278) (access=none)
+    32    %280 = deref_var &reachN (function_temp float)
+    32    %281 = @load_deref (%280) (access=none)
+    32    %282 = load_const (0x40066666 = 2.100000)
+    32    %283 = fmul %282 (2.100000), %281
+    32    %284 = deref_var &reachN (function_temp float)
+    32    %285 = @load_deref (%284) (access=none)
+    32    %286 = fmul %283, %285
+    32    %287 = load_const (0x3e99999a = 0.300000)
+    32    %288 = fadd %287 (0.300000), %286
+    32    %289 = deref_var &pulse (function_temp float)
+    32    %290 = @load_deref (%289) (access=none)
+    32    %291 = load_const (0x3ee66666 = 0.450000)
+    32    %292 = fmul %291 (0.450000), %290
+    32    %293 = fadd %288, %292
+    32    %294 = deref_var &v_col (shader_in vec4)
+    32x4  %297 = @load_deref (%294) (access=none)
+    32    %299 = load_const (0x40200000 = 2.500000)
+    32    %300 = fmul %299 (2.500000), %297.x
+    32    %301 = fadd %293, %300
+    32    %302 = deref_var &p (push_const P)
+    32    %303 = deref_struct &%302->e (push_const vec4)  // &p.e
+    32    %304 = load_const (0x00000002 = 0.000000)
+    32    %305 = deref_array &(*%303)[2] (push_const float)  // &p.e[2]
+    32    %306 = @load_deref (%305) (access=none)
+    32    %307 = fadd %301, %306
+    32    %308 = fmul %279, %307
+    32    %309 = deref_var &reach (function_temp float)
+                 @store_deref (%309, %308) (wrmask=x, access=none)
+    32    %310 = deref_var &dd (function_temp float)
+    32    %311 = @load_deref (%310) (access=none)
+    32    %312 = fneg %311
+    32    %313 = deref_var &reach (function_temp float)
+    32    %314 = @load_deref (%313) (access=none)
+    32    %315 = fdiv %312, %314
+    32    %316 = load_const (0x3fb8aa3b = 1.442695)
+    32    %317 = fmul %315, %316 (1.442695)
+    32    %318 = fexp2 %317
+    32    %319 = deref_var &env (function_temp float)
+                 @store_deref (%319, %318) (wrmask=x, access=none)
+    32    %320 = deref_var &env (function_temp float)
+    32    %321 = @load_deref (%320) (access=none)
+    32    %322 = deref_var &smoke (function_temp float)
+    32    %323 = @load_deref (%322) (access=none)
+    32    %324 = load_const (0x3f800000 = 1.000000)
+    32    %325 = fsub %324 (1.000000), %323
+    32    %326 = deref_var &p (push_const P)
+    32    %327 = deref_struct &%326->e (push_const vec4)  // &p.e
+    32    %328 = load_const (0x00000001 = 0.000000)
+    32    %329 = deref_array &(*%327)[1] (push_const float)  // &p.e[1]
+    32    %330 = @load_deref (%329) (access=none)
+    32    %331 = load_const (0x3f1eb852 = 0.620000)
+    32    %332 = fadd %331 (0.620000), %330
+    32    %333 = fmul %325, %332
+    32    %334 = deref_var &env (function_temp float)
+    32    %335 = @load_deref (%334) (access=none)
+    32    %336 = load_const (0x3f000000 = 0.500000)
+    32    %337 = fmul %335, %336 (0.500000)
+    32    %338 = load_const (0x3f800000 = 1.000000)
+    32    %339 = fsub %338 (1.000000), %337
+    32    %340 = fmul %333, %339
+    32    %341 = fsub %321, %340
+    32    %342 = load_const (0x3fe8ba2f = 1.818182)
+    32    %343 = fmul %341, %342 (1.818182)
+    32    %344 = deref_var &x (function_temp float)
+                 @store_deref (%344, %343) (wrmask=x, access=none)
+    32    %345 = deref_var &x (function_temp float)
+    32    %346 = @load_deref (%345) (access=none)
+    32    %347 = load_const (0x00000000 = 0.000000)
+    32    %348 = load_const (0x3f800000 = 1.000000)
+    32    %349 = fmax %346, %347 (0.000000) // preserve:inf
+    32    %350 = fmin %349, %348 (1.000000) // preserve:inf
+    32    %351 = deref_var &x (function_temp float)
+                 @store_deref (%351, %350) (wrmask=x, access=none)
+    32    %352 = deref_var &x (function_temp float)
+    32    %353 = @load_deref (%352) (access=none)
+    32    %354 = deref_var &x (function_temp float)
+    32    %355 = @load_deref (%354) (access=none)
+    32    %356 = fmul %353, %355
+    32    %357 = deref_var &x (function_temp float)
+    32    %358 = @load_deref (%357) (access=none)
+    32    %359 = load_const (0x40000000 = 2.000000)
+    32    %360 = fmul %359 (2.000000), %358
+    32    %361 = load_const (0x40400000 = 3.000000)
+    32    %362 = fsub %361 (3.000000), %360
+    32    %363 = fmul %356, %362
+    32    %364 = deref_var &dens (function_temp float)
+                 @store_deref (%364, %363) (wrmask=x, access=none)
+    32    %365 = deref_var &strand (function_temp float)
+    32    %366 = @load_deref (%365) (access=none)
+    32    %367 = load_const (0x3f0ccccd = 0.550000)
+    32    %368 = fmul %367 (0.550000), %366
+    32    %369 = deref_var &env (function_temp float)
+    32    %370 = @load_deref (%369) (access=none)
+    32    %371 = load_const (0x3f19999a = 0.600000)
+    32    %372 = fmul %370, %371 (0.600000)
+    32    %373 = load_const (0x3f800000 = 1.000000)
+    32    %374 = fsub %373 (1.000000), %372
+    32    %375 = fmul %368, %374
+    32    %376 = load_const (0x3f1eb852 = 0.620000)
+    32    %377 = fadd %376 (0.620000), %375
+    32    %378 = deref_var &pulse (function_temp float)
+    32    %379 = @load_deref (%378) (access=none)
+    32    %380 = load_const (0x3e4ccccd = 0.200000)
+    32    %381 = fmul %380 (0.200000), %379
+    32    %382 = fadd %377, %381
+    32    %383 = deref_var &v_col (shader_in vec4)
+    32x4  %386 = @load_deref (%383) (access=none)
+    32    %388 = fmul %382, %386.z
+    32    %389 = deref_var &dens (function_temp float)
+    32    %390 = @load_deref (%389) (access=none)
+    32    %391 = fmul %390, %388
+    32    %392 = deref_var &dens (function_temp float)
+                 @store_deref (%392, %391) (wrmask=x, access=none)
+    32    %393 = deref_var &d (function_temp float)
+    32    %394 = @load_deref (%393) (access=none)
+    32    %395 = load_const (0x3f99999a = 1.200000)
+    32    %396 = fsub %394, %395 (1.200000)
+    32    %397 = fabs %396
+    32    %398 = fneg %397
+    32    %399 = load_const (0x3f8e38e4 = 1.111111)
+    32    %400 = fmul %398, %399 (1.111111)
+    32    %401 = load_const (0x3fb8aa3b = 1.442695)
+    32    %402 = fmul %400, %401 (1.442695)
+    32    %403 = fexp2 %402
+    32    %404 = deref_var &p (push_const P)
+    32    %405 = deref_struct &%404->g (push_const vec4)  // &p.g
+    32    %406 = load_const (0x00000003 = 0.000000)
+    32    %407 = deref_array &(*%405)[3] (push_const float)  // &p.g[3]
+    32    %408 = @load_deref (%407) (access=none)
+    32    %409 = fmul %403, %408
+    32    %410 = deref_var &core (function_temp float)
+                 @store_deref (%410, %409) (wrmask=x, access=none)
+    32    %411 = deref_var &dd (function_temp float)
+    32    %412 = @load_deref (%411) (access=none)
+    32    %413 = fneg %412
+    32    %414 = deref_var &p (push_const P)
+    32    %415 = deref_struct &%414->e (push_const vec4)  // &p.e
+    32    %416 = load_const (0x00000003 = 0.000000)
+    32    %417 = deref_array &(*%415)[3] (push_const float)  // &p.e[3]
+    32    %418 = @load_deref (%417) (access=none)
+    32    %419 = fmul %413, %418
+    32    %420 = load_const (0x3fb8aa3b = 1.442695)
+    32    %421 = fmul %419, %420 (1.442695)
+    32    %422 = fexp2 %421
+    32    %423 = deref_var &p (push_const P)
+    32    %424 = deref_struct &%423->h (push_const vec4)  // &p.h
+    32    %425 = load_const (0x00000003 = 0.000000)
+    32    %426 = deref_array &(*%424)[3] (push_const float)  // &p.h[3]
+    32    %427 = @load_deref (%426) (access=none)
+    32    %428 = fmul %422, %427
+    32    %429 = deref_var &halo (function_temp float)
+                 @store_deref (%429, %428) (wrmask=x, access=none)
+    32    %430 = deref_var &dens (function_temp float)
+    32    %431 = @load_deref (%430) (access=none)
+    32    %432 = deref_var &halo (function_temp float)
+    32    %433 = @load_deref (%432) (access=none)
+    32    %434 = fadd %431, %433
+    32    %435 = deref_var &body (function_temp float)
+                 @store_deref (%435, %434) (wrmask=x, access=none)
+    32    %436 = deref_var &p (push_const P)
+    32    %437 = deref_struct &%436->g (push_const vec4)  // &p.g
+    32x4  %438 = @load_deref (%437) (access=none)
+    32    %440 = deref_var &p (push_const P)
+    32    %441 = deref_struct &%440->f (push_const vec4)  // &p.f
+    32x4  %442 = @load_deref (%441) (access=none)
+    32    %444 = deref_var &env (function_temp float)
+    32    %445 = @load_deref (%444) (access=none)
+    32    %446 = load_const (0x3fa66666 = 1.300000)
+    32    %447 = fmul %445, %446 (1.300000)
+    32    %448 = load_const (0x3d4ccccd = 0.050000)
+    32    %449 = fsub %447, %448 (0.050000)
+    32    %450 = load_const (0x00000000 = 0.000000)
+    32    %451 = load_const (0x3f800000 = 1.000000)
+    32    %452 = fmax %449, %450 (0.000000) // preserve:inf
+    32    %453 = fmin %452, %451 (1.000000) // preserve:inf
+    32x3  %455 = flrp %438.xyz, %442.xyz, %453.xxx
+    32    %456 = deref_var &body (function_temp float)
+    32    %457 = @load_deref (%456) (access=none)
+    32x3  %458 = fmul %455, %457.xxx
+    32    %459 = deref_var &p (push_const P)
+    32    %460 = deref_struct &%459->h (push_const vec4)  // &p.h
+    32x4  %461 = @load_deref (%460) (access=none)
+    32    %463 = deref_var &core (function_temp float)
+    32    %464 = @load_deref (%463) (access=none)
+    32x3  %465 = fmul %461.xyz, %464.xxx
+    32x3  %466 = fadd %458, %465
+    32    %467 = deref_var &col (function_temp vec3)
+                 @store_deref (%467, %466) (wrmask=xyz, access=none)
+    32    %468 = deref_var &body (function_temp float)
+    32    %469 = @load_deref (%468) (access=none)
+    32    %470 = deref_var &p (push_const P)
+    32    %471 = deref_struct &%470->f (push_const vec4)  // &p.f
+    32    %472 = load_const (0x00000003 = 0.000000)
+    32    %473 = deref_array &(*%471)[3] (push_const float)  // &p.f[3]
+    32    %474 = @load_deref (%473) (access=none)
+    32    %475 = fmul %469, %474
+    32    %476 = deref_var &core (function_temp float)
+    32    %477 = @load_deref (%476) (access=none)
+    32    %478 = load_const (0x3f666666 = 0.900000)
+    32    %479 = fmul %477, %478 (0.900000)
+    32    %480 = fadd %475, %479
+    32    %481 = load_const (0x3f6b851f = 0.920000)
+    32    %482 = fmin %480, %481 (0.920000) // preserve:inf
+    32    %483 = deref_var &alpha (function_temp float)
+                 @store_deref (%483, %482) (wrmask=x, access=none)
+    32    %484 = deref_var &d (function_temp float)
+    32    %485 = @load_deref (%484) (access=none)
+    32    %486 = load_const (0x00000000 = 0.000000)
+    32    %487 = fmin %485, %486 (0.000000) // preserve:inf
+    32    %488 = load_const (0x3f200000 = 0.625000)
+    32    %489 = fmul %487, %488 (0.625000)
+    32    %490 = load_const (0x3fb8aa3b = 1.442695)
+    32    %491 = fmul %489, %490 (1.442695)
+    32    %492 = fexp2 %491
+    32    %493 = deref_var &v_col (shader_in vec4)
+    32x4  %496 = @load_deref (%493) (access=none)
+    32    %498 = fmul %492, %496.y
+    32    %499 = deref_var &v_col (shader_in vec4)
+    32x4  %502 = @load_deref (%499) (access=none)
+    32    %504 = fmul %498, %502.w
+    32    %505 = deref_var &edge (function_temp float)
+                 @store_deref (%505, %504) (wrmask=x, access=none)
+    32    %506 = deref_var &col (function_temp vec3)
+    32x3  %507 = @load_deref (%506) (access=none)
+    32    %508 = deref_var &alpha (function_temp float)
+    32    %509 = @load_deref (%508) (access=none)
+    32x4  %513 = vec4 %507.x, %507.y, %507.z, %509
+    32    %514 = deref_var &edge (function_temp float)
+    32    %515 = @load_deref (%514) (access=none)
+    32x4  %516 = fmul %513, %515.xxxx
+    32    %517 = deref_var &o (shader_out vec4)
+                 @store_deref (%517, %516) (wrmask=xyzw, access=none)
+                 // succs: b1
+    block b1:
+}
+
+Just before v3d_compile: MESA_SHADER_FRAGMENT prog 8 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0x06370edb, 0xf1435b67, 0x5d878d26, 0xc94a722a, 0xb8b35fbd, 0x18965278, 0xecf3ca59, 0x1058e503}
+name: 
+num_textures: 1
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+uniforms: 128
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:    // preds:
+    32    %801 = deref_var &v_uv (shader_in float)
+    32    %840 = load_const (0x00000000)
+    32    %841 = @load_input (%840 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32    %803 = deref_var &v_uv#0 (shader_in float)
+    32    %842 = load_const (0x00000000)
+    32    %843 = @load_input (%842 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32     %14 = load_const (0x00000000 = 0.000000)
+    32     %15 = fmax %843, %14 (0.000000) // preserve:inf
+    32    %815 = @load_uniform (%14 (0x0)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %27 = fmul %841, %815
+    32    %774 = load_const (0x00000010 = 16)
+    32    %816 = @load_uniform (%774 (0x10)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %33 = fadd %27, %816
+    32    %784 = load_const (0x00000004)
+    32    %785 = load_const (0x00000014 = 20)
+    32    %817 = @load_uniform (%785 (0x14)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32x2   %39 = vec2 %33, %817
+    32x4   %44 = (float32)tex %39 (coord), 0 (texture), 2 (sampler), 2D
+    32    %818 = @load_uniform (%784 (0x4)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %57 = fmul %841, %818
+    32    %786 = load_const (0x00000008)
+    32    %787 = load_const (0x00000018 = 24)
+    32    %819 = @load_uniform (%787 (0x18)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %63 = fadd %57, %819
+    32    %788 = load_const (0x0000000c = 12)
+    32    %820 = @load_uniform (%788 (0xc)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %71 = fmul %15, %820
+    32    %789 = load_const (0x0000001c = 28)
+    32    %821 = @load_uniform (%789 (0x1c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %77 = fadd %71, %821
+    32x2   %78 = vec2 %63, %77
+    32x4   %83 = (float32)tex %78 (coord), 0 (texture), 2 (sampler), 2D
+    32    %661 = load_const (0xbf000000 = -0.500000)
+    32    %662 = fadd %83.y, %661 (-0.500000)
+    32    %660 = fadd %83.z, %661 (-0.500000)
+    32    %748 = load_const (0x00000030 = 48)
+    32    %822 = @load_uniform (%748 (0x30)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %97 = fmul %15, %822
+    32    %112 = load_const (0x3f0ccccd = 0.550000)
+    32    %113 = fmul %97, %112 (0.550000)
+    32    %114 = fadd %57, %113
+    32    %120 = load_const (0x3e99999a = 0.300000)
+    32    %121 = fmul %662, %120 (0.300000)
+    32    %122 = fadd %114, %121
+    32    %742 = load_const (0x00000020 = 32)
+    32    %823 = @load_uniform (%742 (0x20)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %128 = fadd %122, %823
+    32    %790 = load_const (0x00000034 = 52)
+    32    %824 = @load_uniform (%790 (0x34)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %136 = fmul %15, %824
+    32    %142 = load_const (0x3eb33333 = 0.350000)
+    32    %143 = fmul %660, %142 (0.350000)
+    32    %791 = load_const (0x00000024 = 36)
+    32    %825 = @load_uniform (%791 (0x24)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %657 = fadd %136, %825
+    32    %658 = fadd %657, %143
+    32x2  %151 = vec2 %128, %658
+    32x4  %156 = (float32)tex %151 (coord), 0 (texture), 2 (sampler), 2D
+    32    %826 = @load_uniform (%786 (0x8)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %169 = fmul %841, %826
+    32    %173 = fmul %97, %142 (0.350000)
+    32    %655 = fneg %173
+    32    %656 = fadd %169, %655
+    32    %180 = load_const (0x3ecccccd = 0.400000)
+    32    %181 = fmul %660, %180 (0.400000)
+    32    %182 = fadd %656, %181
+    32    %792 = load_const (0x00000028 = 40)
+    32    %827 = @load_uniform (%792 (0x28)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %188 = fadd %182, %827
+    32    %793 = load_const (0x00000038 = 56)
+    32    %828 = @load_uniform (%793 (0x38)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %196 = fmul %15, %828
+    32    %653 = fneg %121
+    32    %794 = load_const (0x0000002c = 44)
+    32    %829 = @load_uniform (%794 (0x2c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %665 = fadd %196, %829
+    32    %666 = fadd %665, %653
+    32x2  %211 = vec2 %188, %666
+    32x4  %216 = (float32)tex %211 (coord), 0 (texture), 2 (sampler), 2D
+    32    %221 = load_const (0x3f19999a = 0.600000)
+    32    %222 = fmul %156.x, %221 (0.600000)
+    32    %226 = fmul %216.w, %180 (0.400000)
+    32    %227 = fadd %222, %226
+    32    %651 = fneg %216.w
+    32    %652 = fadd %156.x, %651
+    32    %234 = fabs %652
+    32    %235 = load_const (0x404ccccd = 3.200000)
+    32    %236 = fmul %234, %235 (3.200000)
+    32    %237 = load_const (0x3f800000 = 1.000000)
+    32    %649 = fneg %236
+    32    %650 = fadd %237 (1.000000), %649
+    32    %241 = fmax %650, %14 (0.000000) // preserve:inf
+    32    %242 = fmin %241, %237 (1.000000) // preserve:inf
+    32    %795 = load_const (0x0000003c = 60)
+    32    %830 = @load_uniform (%795 (0x3c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %647 = fneg %830
+    32    %648 = fadd %841, %647
+    32    %258 = load_const (0x40c90fdb = 6.283185)
+    32    %259 = fmul %258 (6.283185), %648
+    32    %260 = fcos %259
+    32    %261 = load_const (0x3f000000 = 0.500000)
+    32    %262 = fmul %261 (0.500000), %260
+    32    %264 = fadd %261 (0.500000), %262
+    32    %270 = fmul %264, %264
+    32    %273 = fmul %270, %264
+    32    %708 = load_const (0x00000040 = 64)
+    32    %831 = @load_uniform (%708 (0x40)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %282 = load_const (0x40066666 = 2.100000)
+    32    %283 = fmul %282 (2.100000), %44.x
+    32    %286 = fmul %283, %44.x
+    32    %288 = fadd %120 (0.300000), %286
+    32    %291 = load_const (0x3ee66666 = 0.450000)
+    32    %292 = fmul %291 (0.450000), %273
+    32    %293 = fadd %288, %292
+    32    %806 = deref_var &v_col (shader_in float)
+    32    %844 = load_const (0x00000000)
+    32    %845 = @load_input (%844 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %808 = deref_var &v_col#1 (shader_in float)
+    32    %846 = load_const (0x00000000)
+    32    %847 = @load_input (%846 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %810 = deref_var &v_col#2 (shader_in float)
+    32    %848 = load_const (0x00000000)
+    32    %849 = @load_input (%848 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %812 = deref_var &v_col#3 (shader_in float)
+    32    %850 = load_const (0x00000000)
+    32    %851 = @load_input (%850 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %299 = load_const (0x40200000 = 2.500000)
+    32    %300 = fmul %299 (2.500000), %845
+    32    %301 = fadd %293, %300
+    32    %796 = load_const (0x00000048 = 72)
+    32    %832 = @load_uniform (%796 (0x48)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %307 = fadd %301, %832
+    32    %308 = fmul %831, %307
+    32    %645 = frcp %308
+    32    %316 = load_const (0x3fb8aa3b = 1.442695)
+    32    %669 = fmul %15, %316 (1.442695)
+    32    %671 = fmul %669, %645
+    32    %672 = fneg %671
+    32    %318 = fexp2 %672
+    32    %643 = fneg %227
+    32    %644 = fadd %237 (1.000000), %643
+    32    %797 = load_const (0x00000044 = 68)
+    32    %833 = @load_uniform (%797 (0x44)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %331 = load_const (0x3f1eb852 = 0.620000)
+    32    %332 = fadd %331 (0.620000), %833
+    32    %333 = fmul %644, %332
+    32    %337 = fmul %318, %261 (0.500000)
+    32    %641 = fneg %337
+    32    %642 = fadd %237 (1.000000), %641
+    32    %340 = fmul %333, %642
+    32    %639 = fneg %340
+    32    %640 = fadd %318, %639
+    32    %342 = load_const (0x3fe8ba2f = 1.818182)
+    32    %343 = fmul %640, %342 (1.818182)
+    32    %349 = fmax %343, %14 (0.000000) // preserve:inf
+    32    %350 = fmin %349, %237 (1.000000) // preserve:inf
+    32    %356 = fmul %350, %350
+    32    %359 = load_const (0x40000000 = 2.000000)
+    32    %360 = fmul %359 (2.000000), %350
+    32    %361 = load_const (0x40400000 = 3.000000)
+    32    %637 = fneg %360
+    32    %638 = fadd %361 (3.000000), %637
+    32    %363 = fmul %356, %638
+    32    %635 = fmul %242, %112 (0.550000)
+    32    %636 = fmul %635, %242
+    32    %372 = fmul %318, %221 (0.600000)
+    32    %633 = fneg %372
+    32    %634 = fadd %237 (1.000000), %633
+    32    %375 = fmul %636, %634
+    32    %377 = fadd %331 (0.620000), %375
+    32    %380 = load_const (0x3e4ccccd = 0.200000)
+    32    %381 = fmul %380 (0.200000), %273
+    32    %382 = fadd %377, %381
+    32    %388 = fmul %382, %849
+    32    %391 = fmul %363, %388
+    32    %631 = load_const (0xbf99999a = -1.200000)
+    32    %632 = fadd %843, %631 (-1.200000)
+    32    %397 = fabs %632
+    32    %629 = load_const (0x3fcd2eed = 1.602995)
+    32    %667 = fmul %397, %629 (1.602995)
+    32    %668 = fneg %667
+    32    %403 = fexp2 %668
+    32    %694 = load_const (0x00000060 = 96)
+    32    %798 = load_const (0x0000006c = 108)
+    32    %834 = @load_uniform (%798 (0x6c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %409 = fmul %403, %834
+    32    %799 = load_const (0x0000004c = 76)
+    32    %835 = @load_uniform (%799 (0x4c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %673 = fmul %669, %835
+    32    %674 = fneg %673
+    32    %422 = fexp2 %674
+    32    %684 = load_const (0x00000070 = 112)
+    32    %800 = load_const (0x0000007c = 124)
+    32    %836 = @load_uniform (%800 (0x7c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %428 = fmul %422, %836
+    32    %434 = fadd %391, %428
+    32x4  %837 = @load_uniform (%694 (0x60)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %677 = load_const (0x00000050 = 80)
+    32x4  %838 = @load_uniform (%677 (0x50)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %446 = load_const (0x3fa66666 = 1.300000)
+    32    %447 = fmul %318, %446 (1.300000)
+    32    %625 = load_const (0xbd4ccccd = -0.050000)
+    32    %626 = fadd %447, %625 (-0.050000)
+    32    %452 = fmax %626, %14 (0.000000) // preserve:inf
+    32    %453 = fmin %452, %237 (1.000000) // preserve:inf
+    32    %524 = flrp %837.x, %838.x, %453
+    32    %525 = flrp %837.y, %838.y, %453
+    32    %526 = flrp %837.z, %838.z, %453
+    32    %528 = fmul %524, %434
+    32    %529 = fmul %525, %434
+    32    %530 = fmul %526, %434
+    32x4  %839 = @load_uniform (%684 (0x70)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %532 = fmul %839.x, %409
+    32    %533 = fmul %839.y, %409
+    32    %534 = fmul %839.z, %409
+    32    %536 = fadd %528, %532
+    32    %537 = fadd %529, %533
+    32    %538 = fadd %530, %534
+    32    %475 = fmul %434, %838.w
+    32    %478 = load_const (0x3f666666 = 0.900000)
+    32    %479 = fmul %409, %478 (0.900000)
+    32    %480 = fadd %475, %479
+    32    %481 = load_const (0x3f6b851f = 0.920000)
+    32    %482 = fmin %480, %481 (0.920000) // preserve:inf
+    32    %487 = fmin %843, %14 (0.000000) // preserve:inf
+    32    %623 = load_const (0x3f66d4ca = 0.901684)
+    32    %624 = fmul %623 (0.901684), %487
+    32    %492 = fexp2 %624
+    32    %498 = fmul %492, %847
+    32    %504 = fmul %498, %851
+    32    %540 = fmul %536, %504
+    32    %541 = fmul %537, %504
+    32    %542 = fmul %538, %504
+    32    %543 = fmul %482, %504
+    32    %520 = deref_var &o (shader_out vec4)
+    32x4  %622 = vec4 %540, %541, %542, %543
+    32    %852 = load_const (0x00000000)
+                 @store_output (%622, %852 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                 // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 8/0 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0x06370edb, 0xf1435b67, 0x5d878d26, 0xc94a722a, 0xb8b35fbd, 0x18965278, 0xecf3ca59, 0x1058e503}
+name: 
+num_textures: 1
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+flrp_lowered: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+uniforms: 128
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:    // preds:
+    32      %1 = load_const (0x00000000 = 0.000000)
+    32      %5 = @load_input (%1 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32      %2 = @load_input (%1 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32      %7 = fmax %5, %1 (0.000000) // preserve:inf
+    32     %13 = load_const (0x00000004)
+    32     %18 = @load_uniform (%13 (0x4)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %19 = fmul %2, %18
+    32     %24 = load_const (0x0000000c = 12)
+    32     %25 = @load_uniform (%24 (0xc)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %26 = fmul %7, %25
+    32      %8 = @load_uniform (%1 (0x0)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32      %9 = fmul %2, %8
+    32     %21 = load_const (0x00000018 = 24)
+    32     %22 = @load_uniform (%21 (0x18)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %23 = fadd %19, %22
+    32     %27 = load_const (0x0000001c = 28)
+    32     %28 = @load_uniform (%27 (0x1c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %29 = fadd %26, %28
+    32     %10 = load_const (0x00000010 = 16)
+    32     %11 = @load_uniform (%10 (0x10)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %12 = fadd %9, %11
+    32x2   %30 = vec2 %23, %29
+    32     %14 = load_const (0x00000014 = 20)
+    32     %15 = @load_uniform (%14 (0x14)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32x2   %16 = vec2 %12, %15
+    32x4   %31 = (float32)tex %30 (coord), 0 (texture), 2 (sampler), 2D
+    32     %93 = load_const (0x0000003c = 60)
+    32     %94 = @load_uniform (%93 (0x3c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %263 = fsub %2, %94
+    32x4   %17 = (float32)tex %16 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32     %97 = load_const (0x40c90fdb = 6.283185)
+    32     %98 = fmul %97 (6.283185), %263
+    32     %99 = fcos %98
+    32     %35 = load_const (0x00000030 = 48)
+    32     %36 = @load_uniform (%35 (0x30)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %37 = fmul %7, %36
+    32    %100 = load_const (0x3f000000 = 0.500000)
+    32    %101 = fmul %100 (0.500000), %99
+    32     %20 = load_const (0x00000008)
+    32     %58 = @load_uniform (%20 (0x8)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %59 = fmul %2, %58
+    32    %224 = fmin %5, %1 (0.000000) // preserve:inf
+    32     %47 = load_const (0x00000034 = 52)
+    32     %48 = @load_uniform (%47 (0x34)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %49 = fmul %7, %48
+    32     %69 = load_const (0x00000038 = 56)
+    32     %70 = @load_uniform (%69 (0x38)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %71 = fmul %7, %70
+    32    %102 = fadd %100 (0.500000), %101
+    32     %52 = load_const (0x00000024 = 36)
+    32     %53 = @load_uniform (%52 (0x24)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %54 = fadd %49, %53
+    32     %73 = load_const (0x0000002c = 44)
+    32     %74 = @load_uniform (%73 (0x2c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %75 = fadd %71, %74
+    32    %107 = load_const (0x40066666 = 2.100000)
+    32    %108 = fmul %107 (2.100000), %17.x
+    32    %109 = fmul %108, %17.x
+    32     %32 = load_const (0xbf000000 = -0.500000)
+    32     %33 = fadd %31.y, %32 (-0.500000)
+    32     %34 = fadd %31.z, %32 (-0.500000)
+    32     %38 = load_const (0x3f0ccccd = 0.550000)
+    32     %39 = fmul %37, %38 (0.550000)
+    32     %50 = load_const (0x3eb33333 = 0.350000)
+    32     %60 = fmul %37, %50 (0.350000)
+    32    %103 = fmul %102, %102
+    32     %41 = load_const (0x3e99999a = 0.300000)
+    32     %42 = fmul %33, %41 (0.300000)
+    32     %63 = load_const (0x3ecccccd = 0.400000)
+    32     %64 = fmul %34, %63 (0.400000)
+    32     %40 = fadd %19, %39
+    32    %267 = fsub %59, %60
+    32     %51 = fmul %34, %50 (0.350000)
+    32    %104 = fmul %103, %102
+    32     %43 = fadd %40, %42
+    32     %65 = fadd %267, %64
+    32    %116 = @load_input (%1 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %110 = fadd %41 (0.300000), %109
+    32    %266 = fsub %75, %42
+    32     %55 = fadd %54, %51
+    32    %111 = load_const (0x3ee66666 = 0.450000)
+    32    %112 = fmul %111 (0.450000), %104
+    32     %44 = load_const (0x00000020 = 32)
+    32     %45 = @load_uniform (%44 (0x20)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %46 = fadd %43, %45
+    32     %66 = load_const (0x00000028 = 40)
+    32     %67 = @load_uniform (%66 (0x28)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32     %68 = fadd %65, %67
+    32    %126 = load_const (0x40200000 = 2.500000)
+    32    %127 = fmul %126 (2.500000), %116
+    32    %113 = fadd %110, %112
+    32x2   %56 = vec2 %46, %55
+    32x2   %77 = vec2 %68, %266
+    32    %128 = fadd %113, %127
+    32x4   %57 = (float32)tex %56 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x4   %78 = (float32)tex %77 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32    %129 = load_const (0x00000048 = 72)
+    32    %130 = @load_uniform (%129 (0x48)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %131 = fadd %128, %130
+    32    %105 = load_const (0x00000040 = 64)
+    32    %106 = @load_uniform (%105 (0x40)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %132 = fmul %106, %131
+    32    %134 = load_const (0x3fb8aa3b = 1.442695)
+    32    %135 = fmul %7, %134 (1.442695)
+    32    %133 = frcp %132
+    32    %136 = fmul %135, %133
+    32     %81 = fmul %78.w, %63 (0.400000)
+    32    %265 = fsub %57.x, %78.w
+    32     %79 = load_const (0x3f19999a = 0.600000)
+    32     %80 = fmul %57.x, %79 (0.600000)
+    32    %137 = fneg %136
+    32     %85 = fabs %265
+    32     %82 = fadd %80, %81
+    32    %138 = fexp2 %137
+    32    %141 = load_const (0x00000044 = 68)
+    32    %143 = load_const (0x3f1eb852 = 0.620000)
+    32    %142 = @load_uniform (%141 (0x44)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %144 = fadd %143 (0.620000), %142
+    32     %86 = load_const (0x404ccccd = 3.200000)
+    32     %87 = fmul %85, %86 (3.200000)
+    32     %88 = load_const (0x3f800000 = 1.000000)
+    32    %262 = fsub %88 (1.000000), %82
+    32    %146 = fmul %138, %100 (0.500000)
+    32    %264 = fsub %88 (1.000000), %87
+    32    %145 = fmul %262, %144
+    32    %261 = fsub %88 (1.000000), %146
+    32     %91 = fmax %264, %1 (0.000000) // preserve:inf
+    32    %149 = fmul %145, %261
+    32     %92 = fmin %91, %88 (1.000000) // preserve:inf
+    32    %260 = fsub %138, %149
+    32    %165 = fmul %138, %79 (0.600000)
+    32    %163 = fmul %92, %38 (0.550000)
+    32    %152 = load_const (0x3fe8ba2f = 1.818182)
+    32    %153 = fmul %260, %152 (1.818182)
+    32    %258 = fsub %88 (1.000000), %165
+    32    %164 = fmul %163, %92
+    32    %154 = fmax %153, %1 (0.000000) // preserve:inf
+    32    %175 = load_const (0xbf99999a = -1.200000)
+    32    %176 = fadd %5, %175 (-1.200000)
+    32    %168 = fmul %164, %258
+    32    %155 = fmin %154, %88 (1.000000) // preserve:inf
+    32    %170 = load_const (0x3e4ccccd = 0.200000)
+    32    %171 = fmul %170 (0.200000), %104
+    32    %199 = load_const (0x3fa66666 = 1.300000)
+    32    %200 = fmul %138, %199 (1.300000)
+    32    %177 = fabs %176
+    32    %186 = load_const (0x0000004c = 76)
+    32    %187 = @load_uniform (%186 (0x4c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %188 = fmul %135, %187
+    32    %169 = fadd %143 (0.620000), %168
+    32    %157 = load_const (0x40000000 = 2.000000)
+    32    %158 = fmul %157 (2.000000), %155
+    32    %122 = @load_input (%1 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %156 = fmul %155, %155
+    32    %201 = load_const (0xbd4ccccd = -0.050000)
+    32    %202 = fadd %200, %201 (-0.050000)
+    32    %178 = load_const (0x3fcd2eed = 1.602995)
+    32    %179 = fmul %177, %178 (1.602995)
+    32    %189 = fneg %188
+    32    %172 = fadd %169, %171
+    32    %159 = load_const (0x40400000 = 3.000000)
+    32    %259 = fsub %159 (3.000000), %158
+    32    %203 = fmax %202, %1 (0.000000) // preserve:inf
+    32    %180 = fneg %179
+    32    %190 = fexp2 %189
+    32    %173 = fmul %172, %122
+    32    %162 = fmul %156, %259
+    32    %182 = load_const (0x00000060 = 96)
+    32    %197 = load_const (0x00000050 = 80)
+    32x4  %196 = @load_uniform (%182 (0x60)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32x4  %198 = @load_uniform (%197 (0x50)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %257 = fsub %198.x, %196.x
+    32    %256 = fsub %198.y, %196.y
+    32    %255 = fsub %198.z, %196.z
+    32    %204 = fmin %203, %88 (1.000000) // preserve:inf
+    32    %181 = fexp2 %180
+    32    %192 = load_const (0x0000007c = 124)
+    32    %193 = @load_uniform (%192 (0x7c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %194 = fmul %190, %193
+    32    %174 = fmul %162, %173
+    32    %225 = load_const (0x3f66d4ca = 0.901684)
+    32    %226 = fmul %225 (0.901684), %224
+    32    %241 = fmul %204, %257
+    32    %247 = fmul %204, %256
+    32    %253 = fmul %204, %255
+    32    %183 = load_const (0x0000006c = 108)
+    32    %184 = @load_uniform (%183 (0x6c)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %185 = fmul %181, %184
+    32    %195 = fadd %174, %194
+    32    %119 = @load_input (%1 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %227 = fexp2 %226
+    32    %242 = fadd %196.x, %241
+    32    %248 = fadd %196.y, %247
+    32    %254 = fadd %196.z, %253
+    32    %219 = load_const (0x3f666666 = 0.900000)
+    32    %220 = fmul %185, %219 (0.900000)
+    32    %218 = fmul %195, %198.w
+    32    %125 = @load_input (%1 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %191 = load_const (0x00000070 = 112)
+    32x4  %211 = @load_uniform (%191 (0x70)) (access=none, base=0, range=128, dest_type=uint32)  // tex
+    32    %212 = fmul %211.x, %185
+    32    %213 = fmul %211.y, %185
+    32    %214 = fmul %211.z, %185
+    32    %228 = fmul %227, %119
+    32    %208 = fmul %242, %195
+    32    %209 = fmul %248, %195
+    32    %210 = fmul %254, %195
+    32    %221 = fadd %218, %220
+    32    %229 = fmul %228, %125
+    32    %215 = fadd %208, %212
+    32    %216 = fadd %209, %213
+    32    %217 = fadd %210, %214
+    32    %222 = load_const (0x3f6b851f = 0.920000)
+    32    %223 = fmin %221, %222 (0.920000) // preserve:inf
+    32    %230 = fmul %215, %229
+    32    %231 = fmul %216, %229
+    32    %232 = fmul %217, %229
+    32    %233 = fmul %223, %229
+    32x4  %235 = vec4 %230, %231, %232, %233
+                 @store_output (%235, %1 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                 // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 8/0 pre-opt VIR:
+BLOCK 0:
+msf t0
+mov t1, rf0
+mov t2, rf1
+mov t3, rf2
+nop t4; ldvary.rf0
+mov t5, r5
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+mov t9, r5
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+mov t13, r5
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+mov t17, r5
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+mov t21, r5
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+mov t25, r5
+fmul t26, t24, t1
+fadd t27, t26, r5
+nop t28; ldunif (0x00000000 / 0.000000)
+mov t29, t11
+mov t30, t7
+fmax t31, t29, t28
+nop t32; ldunif (0x00000004 / 0.000000)
+nop t33; ldunif (push[1])
+fmul t34, t30, t33
+nop t35; ldunif (0x0000000c / 0.000000)
+nop t36; ldunif (push[3])
+fmul t37, t31, t36
+nop t38; ldunif (push[0])
+fmul t39, t30, t38
+nop t40; ldunif (0x00000018 / 0.000000)
+nop t41; ldunif (push[6])
+fadd t42, t34, t41
+nop t43; ldunif (0x0000001c / 0.000000)
+nop t44; ldunif (push[7])
+fadd t45, t37, t44
+nop t46; ldunif (0x00000010 / 0.000000)
+nop t47; ldunif (push[4])
+fadd t48, t39, t47
+mov t49, t42
+mov t50, t45
+nop t51; ldunif (0x00000014 / 0.000000)
+nop t52; ldunif (push[5])
+mov t53, t48
+mov t54, t52
+mov tmut, t50
+nop null; wrtmuc (tex[0].p0 | 0x6)
+nop null; wrtmuc (tex[2].p1 | 0x1)
+mov tmus, t49
+nop t55; ldunif (0x0000003c / 0.000000)
+nop t56; ldunif (push[15])
+fsub t57, t30, t56
+mov tmut, t54
+nop null; wrtmuc (tex[0].p0 | 0x1)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t53
+nop t58; ldunif (0x40c90fdb / 6.283185)
+fmul t59, t58, t57
+nop t60; ldunif (0x3ea2f983 / 0.318310)
+fmul t61, t59, t60
+nop t62; ldunif (0x3f000000 / 0.500000)
+fadd t63, t61, t62
+fround t64, t63
+fsub t65, t63, t64
+sin t66, t65
+nop t67; ldunif (0xffffffff / -nan)
+ftoin t68, t64
+shl t69, t68, t67
+xor t70, t66, t69
+nop t71; ldunif (0x00000030 / 0.000000)
+nop t72; ldunif (push[12])
+fmul t73, t31, t72
+fmul t74, t62, t70
+nop t75; ldunif (0x00000008 / 0.000000)
+nop t76; ldunif (push[2])
+fmul t77, t30, t76
+fmin t78, t29, t28
+nop t79; ldunif (0x00000034 / 0.000000)
+nop t80; ldunif (push[13])
+fmul t81, t31, t80
+nop t82; ldunif (0x00000038 / 0.000000)
+nop t83; ldunif (push[14])
+fmul t84, t31, t83
+fadd t85, t62, t74
+nop t86; ldunif (0x00000024 / 0.000000)
+nop t87; ldunif (push[9])
+fadd t88, t81, t87
+nop t89; ldunif (0x0000002c / 0.000000)
+nop t90; ldunif (push[11])
+fadd t91, t84, t90
+nop t92; ldunif (0x40066666 / 2.100000)
+nop null; thrsw
+nop t93; ldtmu.rf0
+mov t94, t93
+nop t95; ldtmu.rf0
+mov t96, t95
+nop t97; ldtmu.rf0
+mov t98, t97
+fmul t99, t92, t98
+fmul t100, t99, t98
+nop t101; ldunif (0xbf000000 / -0.500000)
+fadd t102, t94, t101
+fadd t103, t96, t101
+nop t104; ldunif (0x3f0ccccd / 0.550000)
+fmul t105, t73, t104
+nop t106; ldunif (0x3eb33333 / 0.350000)
+fmul t107, t73, t106
+fmul t108, t85, t85
+nop t109; ldunif (0x3e99999a / 0.300000)
+fmul t110, t102, t109
+nop t111; ldunif (0x3ecccccd / 0.400000)
+fmul t112, t103, t111
+fadd t113, t34, t105
+fsub t114, t77, t107
+fmul t115, t103, t106
+fmul t116, t108, t85
+fadd t117, t113, t110
+fadd t118, t114, t112
+mov t119, t15
+fadd t120, t109, t100
+fsub t121, t91, t110
+fadd t122, t88, t115
+nop t123; ldunif (0x3ee66666 / 0.450000)
+fmul t124, t123, t116
+nop t125; ldunif (0x00000020 / 0.000000)
+nop t126; ldunif (push[8])
+fadd t127, t117, t126
+nop t128; ldunif (0x00000028 / 0.000000)
+nop t129; ldunif (push[10])
+fadd t130, t118, t129
+nop t131; ldunif (0x40200000 / 2.500000)
+fmul t132, t131, t119
+fadd t133, t120, t124
+mov t134, t127
+mov t135, t122
+mov t136, t130
+mov t137, t121
+fadd t138, t133, t132
+mov tmut, t135
+nop null; wrtmuc (tex[0].p0 | 0x1)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t134
+mov tmut, t137
+nop null; wrtmuc (tex[0].p0 | 0x8)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t136
+nop t139; ldunif (0x00000048 / 0.000000)
+nop t140; ldunif (push[18])
+fadd t141, t138, t140
+nop t142; ldunif (0x00000040 / 0.000000)
+nop t143; ldunif (push[16])
+fmul t144, t143, t141
+nop t145; ldunif (0x3fb8aa3b / 1.442695)
+fmul t146, t31, t145
+recip t147, t144
+fmul t148, t146, t147
+nop null; thrsw
+nop t149; ldtmu.rf0
+mov t150, t149
+nop t151; ldtmu.rf0
+mov t152, t151
+fmul t153, t152, t111
+fsub t154, t150, t152
+nop t155; ldunif (0x3f19999a / 0.600000)
+fmul t156, t150, t155
+nop t157; ldunif (0x80000000 / -0.000000)
+xor t158, t148, t157
+fmov t159, t154.abs
+fadd t160, t156, t153
+exp t161, t158
+nop t162; ldunif (0x00000044 / 0.000000)
+nop t163; ldunif (0x3f1eb852 / 0.620000)
+nop t164; ldunif (push[17])
+fadd t165, t163, t164
+nop t166; ldunif (0x404ccccd / 3.200000)
+fmul t167, t159, t166
+nop t168; ldunif (0x3f800000 / 1.000000)
+fsub t169, t168, t160
+fmul t170, t161, t62
+fsub t171, t168, t167
+fmul t172, t169, t165
+fsub t173, t168, t170
+fmax t174, t171, t28
+fmul t175, t172, t173
+fmin t176, t174, t168
+fsub t177, t161, t175
+fmul t178, t161, t155
+fmul t179, t176, t104
+nop t180; ldunif (0x3fe8ba2f / 1.818182)
+fmul t181, t177, t180
+fsub t182, t168, t178
+fmul t183, t179, t176
+fmax t184, t181, t28
+nop t185; ldunif (0xbf99999a / -1.200000)
+fadd t186, t29, t185
+fmul t187, t183, t182
+fmin t188, t184, t168
+nop t189; ldunif (0x3e4ccccd / 0.200000)
+fmul t190, t189, t116
+nop t191; ldunif (0x3fa66666 / 1.300000)
+fmul t192, t161, t191
+fmov t193, t186.abs
+nop t194; ldunif (0x0000004c / 0.000000)
+nop t195; ldunif (push[19])
+fmul t196, t146, t195
+fadd t197, t163, t187
+nop t198; ldunif (0x40000000 / 2.000000)
+fmul t199, t198, t188
+mov t200, t23
+fmul t201, t188, t188
+nop t202; ldunif (0xbd4ccccd / -0.050000)
+fadd t203, t192, t202
+nop t204; ldunif (0x3fcd2eed / 1.602995)
+fmul t205, t193, t204
+nop t206; ldunif (0x80000000 / -0.000000)
+xor t207, t196, t206
+fadd t208, t197, t190
+nop t209; ldunif (0x40400000 / 3.000000)
+fsub t210, t209, t199
+fmax t211, t203, t28
+xor t212, t205, t206
+exp t213, t207
+fmul t214, t208, t200
+fmul t215, t201, t210
+nop t216; ldunif (0x00000060 / 0.000000)
+nop t217; ldunif (0x00000050 / 0.000000)
+nop t218; ldunif (push[24])
+nop t219; ldunif (push[25])
+nop t220; ldunif (push[26])
+nop t221; ldunif (push[27])
+nop t222; ldunif (push[20])
+nop t223; ldunif (push[21])
+nop t224; ldunif (push[22])
+nop t225; ldunif (push[23])
+fsub t226, t222, t218
+fsub t227, t223, t219
+fsub t228, t224, t220
+fmin t229, t211, t168
+exp t230, t212
+nop t231; ldunif (0x0000007c / 0.000000)
+nop t232; ldunif (push[31])
+fmul t233, t213, t232
+fmul t234, t215, t214
+nop t235; ldunif (0x3f66d4ca / 0.901684)
+fmul t236, t235, t78
+fmul t237, t229, t226
+fmul t238, t229, t227
+fmul t239, t229, t228
+nop t240; ldunif (0x0000006c / 0.000000)
+fmul t241, t230, t221
+fadd t242, t234, t233
+mov t243, t19
+exp t244, t236
+fadd t245, t218, t237
+fadd t246, t219, t238
+fadd t247, t220, t239
+nop t248; ldunif (0x3f666666 / 0.900000)
+fmul t249, t241, t248
+fmul t250, t242, t225
+mov t251, t27
+nop t252; ldunif (0x00000070 / 0.000000)
+nop t253; ldunif (push[28])
+nop t254; ldunif (push[29])
+nop t255; ldunif (push[30])
+nop t256; ldunif (push[31])
+fmul t257, t253, t241
+fmul t258, t254, t241
+fmul t259, t255, t241
+fmul t260, t244, t243
+fmul t261, t245, t242
+fmul t262, t246, t242
+fmul t263, t247, t242
+fadd t264, t250, t249
+fmul t265, t260, t251
+fadd t266, t261, t257
+fadd t267, t262, t258
+fadd t268, t263, t259
+nop t269; ldunif (0x3f6b851f / 0.920000)
+fmin t270, t264, t269
+fmul t271, t266, t265
+fmul t272, t267, t265
+fmul t273, t268, t265
+fmul t274, t270, t265
+mov t275, t271
+mov t276, t272
+mov t277, t273
+mov t278, t274
+mov t279, t275
+mov t280, t276
+mov t281, t277
+mov t282, t278
+nop null; thrsw
+vfpack tlb, t279, t280
+vfpack tlb, t281, t282
+
+MESA_SHADER_FRAGMENT prog 8/0 VIR:
+BLOCK 0:
+mov t1, rf0
+nop t4; ldvary.rf0
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+fmul t26, t24, t1
+fadd t27, t26, r5
+fmax t31, t11, 0
+nop t33; ldunif (push[1])
+fmul t34, t7, t33
+nop t36; ldunif (push[3])
+fmul t37, t31, t36
+nop t38; ldunif (push[0])
+fmul t39, t7, t38
+nop t41; ldunif (push[6])
+fadd t42, t34, t41
+nop t44; ldunif (push[7])
+fadd t45, t37, t44
+nop t47; ldunif (push[4])
+fadd t48, t39, t47
+nop t52; ldunif (push[5])
+mov tmut, t45
+nop null; wrtmuc (tex[0].p0 | 0x6)
+nop null; wrtmuc (tex[2].p1 | 0x1)
+mov tmus, t42
+nop t56; ldunif (push[15])
+fsub t57, t7, t56
+mov tmut, t52
+nop null; wrtmuc (tex[0].p0 | 0x1)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t48
+nop t58; ldunif (0x40c90fdb / 6.283185)
+fmul t59, t58, t57
+nop t60; ldunif (0x3ea2f983 / 0.318310)
+fmul t61, t59, t60
+fadd t63, t61, 0.500000
+fround t64, t63
+fsub t65, t63, t64
+sin t66, t65
+ftoin t68, t64
+shl t69, t68, -nan
+xor t70, t66, t69
+nop t72; ldunif (push[12])
+fmul t73, t31, t72
+fmul t74, 0.500000, t70
+nop t76; ldunif (push[2])
+fmul t77, t7, t76
+fmin t78, t11, 0
+nop t80; ldunif (push[13])
+fmul t81, t31, t80
+nop t83; ldunif (push[14])
+fmul t84, t31, t83
+fadd t85, 0.500000, t74
+nop t87; ldunif (push[9])
+fadd t88, t81, t87
+nop t90; ldunif (push[11])
+fadd t91, t84, t90
+nop t92; ldunif (0x40066666 / 2.100000)
+nop null; thrsw
+nop t93; ldtmu.rf0
+nop t95; ldtmu.rf0
+nop t97; ldtmu.rf0
+fmul t99, t92, t97
+fmul t100, t99, t97
+nop t101; ldunif (0xbf000000 / -0.500000)
+fadd t102, t93, t101
+fadd t103, t95, t101
+nop t104; ldunif (0x3f0ccccd / 0.550000)
+fmul t105, t73, t104
+nop t106; ldunif (0x3eb33333 / 0.350000)
+fmul t107, t73, t106
+fmul t108, t85, t85
+nop t109; ldunif (0x3e99999a / 0.300000)
+fmul t110, t102, t109
+nop t111; ldunif (0x3ecccccd / 0.400000)
+fmul t112, t103, t111
+fadd t113, t34, t105
+fsub t114, t77, t107
+fmul t115, t103, t106
+fmul t116, t108, t85
+fadd t117, t113, t110
+fadd t118, t114, t112
+fadd t120, t109, t100
+fsub t121, t91, t110
+fadd t122, t88, t115
+nop t123; ldunif (0x3ee66666 / 0.450000)
+fmul t124, t123, t116
+nop t126; ldunif (push[8])
+fadd t127, t117, t126
+nop t129; ldunif (push[10])
+fadd t130, t118, t129
+nop t131; ldunif (0x40200000 / 2.500000)
+fmul t132, t131, t15
+fadd t133, t120, t124
+fadd t138, t133, t132
+mov tmut, t122
+nop null; wrtmuc (tex[0].p0 | 0x1)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t127
+mov tmut, t121
+nop null; wrtmuc (tex[0].p0 | 0x8)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t130
+nop t140; ldunif (push[18])
+fadd t141, t138, t140
+nop t143; ldunif (push[16])
+fmul t144, t143, t141
+nop t145; ldunif (0x3fb8aa3b / 1.442695)
+fmul t146, t31, t145
+recip t147, t144
+fmul t148, t146, t147
+nop null; thrsw
+nop t149; ldtmu.rf0
+nop t151; ldtmu.rf0
+fmul t153, t151, t111
+fsub t154, t149, t151
+nop t155; ldunif (0x3f19999a / 0.600000)
+fmul t156, t149, t155
+nop t157; ldunif (0x80000000 / -0.000000)
+xor t158, t148, t157
+fadd t160, t156, t153
+exp t161, t158
+nop t163; ldunif (0x3f1eb852 / 0.620000)
+nop t164; ldunif (push[17])
+fadd t165, t163, t164
+nop t166; ldunif (0x404ccccd / 3.200000)
+fmul t167, t154.abs, t166
+fsub t169, 1.000000, t160
+fmul t170, t161, 0.500000
+fsub t171, 1.000000, t167
+fmul t172, t169, t165
+fsub t173, 1.000000, t170
+fmax t174, t171, 0
+fmul t175, t172, t173
+fmin t176, t174, 1.000000
+fsub t177, t161, t175
+fmul t178, t161, t155
+fmul t179, t176, t104
+nop t180; ldunif (0x3fe8ba2f / 1.818182)
+fmul t181, t177, t180
+fsub t182, 1.000000, t178
+fmul t183, t179, t176
+fmax t184, t181, 0
+nop t185; ldunif (0xbf99999a / -1.200000)
+fadd t186, t11, t185
+fmul t187, t183, t182
+fmin t188, t184, 1.000000
+nop t189; ldunif (0x3e4ccccd / 0.200000)
+fmul t190, t189, t116
+nop t191; ldunif (0x3fa66666 / 1.300000)
+fmul t192, t161, t191
+nop t195; ldunif (push[19])
+fmul t196, t146, t195
+fadd t197, t163, t187
+fmul t199, 2.000000, t188
+fmul t201, t188, t188
+nop t202; ldunif (0xbd4ccccd / -0.050000)
+fadd t203, t192, t202
+nop t204; ldunif (0x3fcd2eed / 1.602995)
+fmul t205, t186.abs, t204
+nop t206; ldunif (0x80000000 / -0.000000)
+xor t207, t196, t206
+fadd t208, t197, t190
+nop t209; ldunif (0x40400000 / 3.000000)
+fsub t210, t209, t199
+fmax t211, t203, 0
+xor t212, t205, t206
+exp t213, t207
+fmul t214, t208, t23
+fmul t215, t201, t210
+nop t218; ldunif (push[24])
+nop t219; ldunif (push[25])
+nop t220; ldunif (push[26])
+nop t221; ldunif (push[27])
+nop t222; ldunif (push[20])
+nop t223; ldunif (push[21])
+nop t224; ldunif (push[22])
+nop t225; ldunif (push[23])
+fsub t226, t222, t218
+fsub t227, t223, t219
+fsub t228, t224, t220
+fmin t229, t211, 1.000000
+exp t230, t212
+nop t232; ldunif (push[31])
+fmul t233, t213, t232
+fmul t234, t215, t214
+nop t235; ldunif (0x3f66d4ca / 0.901684)
+fmul t236, t235, t78
+fmul t237, t229, t226
+fmul t238, t229, t227
+fmul t239, t229, t228
+fmul t241, t230, t221
+fadd t242, t234, t233
+exp t244, t236
+fadd t245, t218, t237
+fadd t246, t219, t238
+fadd t247, t220, t239
+nop t248; ldunif (0x3f666666 / 0.900000)
+fmul t249, t241, t248
+fmul t250, t242, t225
+nop t253; ldunif (push[28])
+nop t254; ldunif (push[29])
+nop t255; ldunif (push[30])
+fmul t257, t253, t241
+fmul t258, t254, t241
+fmul t259, t255, t241
+fmul t260, t244, t19
+fmul t261, t245, t242
+fmul t262, t246, t242
+fmul t263, t247, t242
+fadd t264, t250, t249
+fmul t265, t260, t27
+fadd t266, t261, t257
+fadd t267, t262, t258
+fadd t268, t263, t259
+nop t269; ldunif (0x3f6b851f / 0.920000)
+fmin t270, t264, t269
+fmul t271, t266, t265
+fmul t272, t267, t265
+fmul t273, t268, t265
+fmul t274, t270, t265
+nop null; thrsw
+vfpack tlb, t271, t272
+vfpack tlb, t273, t274
+
+MESA_SHADER_FRAGMENT prog 8/0 QPU:
+0x3d103186bb800000 nop                           ; nop                         ; ldvary.r0
+0x5510b046bbc00000 nop                           ; fmul r1, r0, rf0            ; ldvary.r2
+0x551120c305ca9000 fadd rf3, r1, r5              ; fmul r3, r2, rf0            ; ldvary.r4
+0x5510600405d2b000 fadd rf4, r3, r5              ; fmul r0, r4, rf0            ; ldvary.r1
+0x5510e08505c68000 fadd rf5, r0, r5              ; fmul r2, r1, rf0            ; ldvary.r3
+0x5510210605cea000 fadd rf6, r2, r5              ; fmul r4, r3, rf0            ; ldvary.r0
+0x5590a04705c2c000 fadd rf7, r4, r5              ; fmul r1, r0, rf0            ; ldunifrf.r2 (push[1])
+0x54400288055a90c0 fadd rf8, r1, r5              ; fmul rf10, rf3, r2          ; ldunif (push[3])
+0x3de0218985837100 fmax rf9, 0, rf4              ; nop
+0x544030c6bbb80240 nop                           ; fmul r3, rf9, r5            ; ldunif (push[0])
+0x54403106bbb800c0 nop                           ; fmul r4, rf3, r5            ; ldunif (push[6])
+0x3c40318005835280 fadd r0, r5, rf10             ; nop                         ; ldunif (push[7])
+0x3c4031810582b000 fadd r1, r3, r5               ; nop                         ; ldunif (push[4])
+0x3c40388205e6c000 fadd r2, r4, r5               ; mov tmut, r1                ; ldunif (push[5])
+0x3e403186bb800000 nop                           ; nop                         ; wrtmuc (tex[0].p0 | 0x6)
+0x3e403846bbe00000 nop                           ; mov tmus, r0                ; wrtmuc (tex[2].p1 | 0x1)
+0x3d90f886bbf40000 nop                           ; mov tmut, r5                ; ldunifrf.r3 (push[15])
+0x3e4031844581e0c0 fsub r4, rf3, r3              ; nop                         ; wrtmuc (tex[0].p0 | 0x1)
+0x3e403846bbe80000 nop                           ; mov tmus, r2                ; wrtmuc (tex[2].p1 | 0x5)
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (0x40c90fdb / 6.283185)
+0x54403006bb940000 nop                           ; fmul r0, r5, r4             ; ldunif (0x3ea2f983 / 0.318310)
+0x54403046bba00000 nop                           ; fmul r1, r0, r5             ; ldunif (push[12])
+0x55e0130205bb9267 fadd r2, r1, 0x3f000000       ; fmul rf12, rf9, r5
+0x3c403183f5802000 fround r3, r2                 ; nop                         ; ldunif (push[2])
+0x5440134445b9a0c0 fsub r4, r2, r3               ; fmul rf13, rf3, r5          ; ldunif (push[13])
+0x5440210bbcbb4240 sin rf11, r4                  ; fmul r4, rf9, r5            ; ldunif (push[14])
+0x3c003180f581b000 ftoin r0, r3                  ; nop
+0x55e030017cbb825f shl r1, r0, -1                ; fmul r0, rf9, r5
+0x3c403182b780e2c0 xor r2, rf11, r1              ; nop                         ; ldunif (push[9])
+0x55e020d0055ec027 fadd rf16, r4, r5             ; fmul r3, 0x3f000000, r2
+0x3c603186bb800000 nop                           ; nop                         ; thrsw; ldunif (push[11])
+0x3de0218f0583b027 fadd rf15, r3, 0x3f000000     ; nop
+0x5584851105da83c0 fadd rf17, r0, r5             ; fmul rf20, rf15, rf15       ; ldunifrf.rf18 (0x40066666 / 2.100000)
+0x54d05606bbdc03d4 nop                           ; fmul rf24, rf20, rf15       ; ldtmu.r1; ldunif (0xbf000000 / -0.500000)
+0x3c90b18105829000 fadd r1, r1, r5               ; nop                         ; ldtmu.r2
+0x3d84f1820582a000 fadd r2, r2, r5               ; nop                         ; ldunifrf.rf19 (0x3f0ccccd / 0.550000)
+0x3cd0f186bb800000 nop                           ; nop                         ; ldtmu.r3; ldunif (0x3eb33333 / 0.350000)
+0x55857106bb780480 nop                           ; fmul r4, rf18, r3           ; ldunifrf.rf21 (0x3e99999a / 0.300000)
+0x5585b006bb700000 nop                           ; fmul r0, r4, r3             ; ldunifrf.rf22 (0x3ecccccd / 0.400000)
+0x540015c005eb0556 fadd r0, r0, rf21             ; fmul rf23, r2, rf22
+0x54003106bbb80300 nop                           ; fmul r4, rf12, r5
+0x5440308445aa6340 fsub r4, rf13, r4             ; fmul r2, r2, r5             ; ldunif (0x3ee66666 / 0.450000)
+0x540030c6bbf80313 nop                           ; fmul r3, rf12, rf19
+0x5400304305e73295 fadd r3, r3, rf10             ; fmul r1, r1, rf21
+0x5440164305d59600 fadd r3, r1, r3               ; fmul rf25, r5, rf24         ; ldunif (push[8])
+0x3c4031830582b000 fadd r3, r3, r5               ; nop                         ; ldunif (push[10])
+0x3c003184058345c0 fadd r4, r4, rf23             ; nop
+0x3c4031840582c000 fadd r4, r4, r5               ; nop                         ; ldunif (0x40200000 / 2.500000)
+0x5640168205d7a150 fadd r2, r2, rf16             ; fmul rf26, r5, rf5          ; wrtmuc (tex[0].p0 | 0x1)
+0x3e403886bbe80000 nop                           ; mov tmut, r2                ; wrtmuc (tex[2].p1 | 0x5)
+0x3c00384145ece440 fsub r1, rf17, r1             ; mov tmus, r3
+0x3e40388005e70640 fadd r0, r0, rf25             ; mov tmut, r1                ; wrtmuc (tex[0].p0 | 0x8)
+0x3e40384005f30680 fadd r0, r0, rf26             ; mov tmus, r4                ; wrtmuc (tex[2].p1 | 0x5)
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (push[18])
+0x3c60318105828000 fadd r1, r0, r5               ; nop                         ; thrsw; ldunif (push[16])
+0x54603086bb340000 nop                           ; fmul r2, r5, r1             ; thrsw; ldunif (0x3fb8aa3b / 1.442695)
+0x540006dcbabaa240 recip rf28, r2                ; fmul rf27, rf9, r5
+0x3cd0f186bb800000 nop                           ; nop                         ; ldtmu.r3; ldunif (0x3f19999a / 0.600000)
+0x57f1208e85afe100 fmin rf14, rf4, 0             ; fmul r2, r3, r5             ; ldtmu.r4
+0x5590d74145fa36dc fsub r1, r3, r4               ; fmul rf29, rf27, rf28       ; ldunifrf.r3 (0x80000000 / -0.000000)
+0x5587f004b7d1f59d xor r4, rf29, r3              ; fmul r0, r4, rf22           ; ldunifrf.rf31 (0x3f1eb852 / 0.620000)
+0x3d90b18005810000 fadd r0, r0, r2               ; nop                         ; ldunifrf.r2 (push[17])
+0x3d91219ebc824000 exp rf30, r4                  ; nop                         ; ldunifrf.r4 (0x404ccccd / 3.200000)
+0x44003043058727c0 fadd r3, r2, rf31             ; fmul r1, r1.abs, r4
+0x3de0318245807028 fsub r2, 0x3f800000, r0       ; nop
+0x55e030404568f028 fsub r0, 0x3f800000, r1       ; fmul r1, r2, r3
+0x55e03106bbf807a7 nop                           ; fmul r4, rf30, 0x3f000000
+0x3de0318245827028 fsub r2, 0x3f800000, r4       ; nop
+0x55e0310385447000 fmax r3, 0, r0                ; fmul r4, r1, r2
+0x5440308145ba6780 fsub r1, rf30, r4             ; fmul r2, rf30, r5           ; ldunif (0x3fe8ba2f / 1.818182)
+0x55e0310085a7b028 fmin r0, r3, 0x3f800000       ; fmul r4, r1, r5
+0x55e030c145c174e8 fsub r1, 0x3f800000, r2       ; fmul r3, r0, rf19
+0x54403086bb0c0000 nop                           ; fmul r2, r3, r0             ; ldunif (0xbf99999a / -1.200000)
+0x55e03003852a7000 fmax r3, 0, r4                ; fmul r0, r2, r1
+0x3c40318405835100 fadd r4, r5, rf4              ; nop                         ; ldunif (0x3e4ccccd / 0.200000)
+0x55e0308185d7b628 fmin r1, r3, 0x3f800000       ; fmul r2, r5, rf24
+0x3c403180058307c0 fadd r0, r0, rf31             ; nop                         ; ldunif (0x3fa66666 / 1.300000)
+0x544030c005b90780 fadd r0, r0, r2               ; fmul r3, rf30, r5           ; ldunif (push[19])
+0x54401006bbb806c0 nop                           ; fmul rf0, rf27, r5          ; ldunif (0xbd4ccccd / -0.050000)
+0x5440300305c2b1c0 fadd r3, r3, r5               ; fmul r0, r0, rf7            ; ldunif (0x3fcd2eed / 1.602995)
+0x44403106bbb00000 nop                           ; fmul r4, r4.abs, r5         ; ldunif (0x80000000 / -0.000000)
+0x3d90a182b782e000 xor rf2, rf0, r5              ; nop                         ; ldunifrf.r2 (0x40400000 / 3.000000)
+0x3d813184b782c000 xor r4, r4, r5                ; nop                         ; ldunifrf.rf4 (push[24])
+0x55e0004fbc3e4029 exp rf15, r4                  ; fmul rf1, 0x40000000, r1
+0x5581704245272040 fsub r2, r2, rf1              ; fmul r1, r1, r1             ; ldunifrf.rf5 (push[25])
+0x5581e043bc466080 exp rf3, rf2                  ; fmul r1, r1, r2             ; ldunifrf.rf7 (push[26])
+0x54403006bb040000 nop                           ; fmul r0, r1, r0             ; ldunif (push[27])
+0x55909446bbb803c0 nop                           ; fmul rf17, rf15, r5         ; ldunifrf.r2 (push[20])
+0x3d82718245832100 fsub r2, r2, rf4              ; nop                         ; ldunifrf.rf9 (push[21])
+0x3d82a18c45837149 fsub rf12, rf9, rf5           ; nop                         ; ldunifrf.rf10 (push[22])
+0x3d82e18d458371ca fsub rf13, rf10, rf7          ; nop                         ; ldunifrf.rf11 (push[23])
+0x3de031838581f000 fmax r3, 0, r3                ; nop
+0x3d913186bb800000 nop                           ; nop                         ; ldunifrf.r4 (push[31])
+0x55e03103859bb0e8 fmin r3, r3, 0x3f800000       ; fmul r4, rf3, r4
+0x55907084054e0000 fadd r4, r0, r4               ; fmul r2, r3, r2             ; ldunifrf.r1 (0x3f66d4ca / 0.901684)
+0x5440140005ef210c fadd r0, r2, rf4              ; fmul rf16, r3, rf12         ; ldunif (0x3f666666 / 0.900000)
+0x540030c6bbcc0340 nop                           ; fmul r3, r3, rf13
+0x5400304205e731ce fadd r2, r3, rf7              ; fmul r1, r1, rf14
+0x544020d2bcba1440 exp rf18, r1                  ; fmul r3, rf17, r5           ; ldunif (push[28])
+0x558530010583e150 fadd r1, rf5, rf16            ; fmul r0, r0, r4             ; ldunifrf.rf20 (push[29])
+0x558554c6bbd002c0 nop                           ; fmul rf19, r4, rf11         ; ldunifrf.rf21 (push[30])
+0x54003083058b34c0 fadd r3, r3, rf19             ; fmul r2, r2, r4
+0x54001646bbf80486 nop                           ; fmul rf25, rf18, rf6
+0x54401586bbd40440 nop                           ; fmul rf22, r5, rf17         ; ldunif (0x3f6b851f / 0.920000)
+0x5400304005870580 fadd r0, r0, rf22             ; fmul r1, r1, r4
+0x540015c385deb454 fmin r3, r3, r5               ; fmul rf23, rf20, rf17
+0x54001606bbf80551 nop                           ; fmul rf24, rf21, rf17
+0x54003106bbf80648 nop                           ; fmul r4, rf25, rf8
+0x54001681058315c0 fadd r1, r1, rf23             ; fmul rf26, r0, r4
+0x540016c205872600 fadd r2, r2, rf24             ; fmul rf27, r1, r4
+0x54001747358fe69b vfpack tlb, rf26, rf27        ; fmul rf29, r3, r4
+0x54001706bb880000 nop                           ; fmul rf28, r2, r4
+0x3c2031873583e71d vfpack tlb, rf28, rf29        ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX prog 7/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (0x00000000 / 0.000000)
+0x3c402183bc805000 ldvpmv_in rf3, r5             ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c402184bc805000 ldvpmv_in rf4, r5             ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402185bc805000 ldvpmv_in rf5, r5             ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c402186bc805000 ldvpmv_in rf6, r5             ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x3d902187bc805000 ldvpmv_in rf7, r5             ; nop                         ; ldunifrf.r0 (0x00000005 / 0.000000)
+0x3d906188bc800000 ldvpmv_in rf8, r0             ; nop                         ; ldunifrf.r1 (0x00000006 / 0.000000)
+0x3d90a189bc801000 ldvpmv_in rf9, r1             ; nop                         ; ldunifrf.r2 (0x00000007 / 0.000000)
+0x3d90e18abc802000 ldvpmv_in rf10, r2            ; nop                         ; ldunifrf.r3 (0x00000008 / 0.000000)
+0x3d91218bbc803000 ldvpmv_in rf11, r3            ; nop                         ; ldunifrf.r4 (0x00000009 / 0.000000)
+0x3c00218cbc804000 ldvpmv_in rf12, r4            ; nop
+0x3c402180f88351c0 stvpmv r5, rf7                ; nop                         ; ldunif (vp_x_scale)
+0x3c00218dba82e180 recip rf13, rf6               ; nop
+0x54402000f8bb80c8 stvpmv r0, rf8                ; fmul r0, rf3, r5            ; ldunif (vp_y_scale)
+0x54002040f8e3124d stvpmv r1, rf9                ; fmul r1, r0, rf13
+0x54402000f8bba10a stvpmv r2, rf10               ; fmul r0, rf4, r5            ; ldunif (vp_z_scale)
+0x54002080f8e332cd stvpmv r3, rf11               ; fmul r2, r0, rf13
+0x544030c1f6b81140 ffloor r1, r1                 ; fmul r3, rf5, r5            ; ldunif (vp_z_offset)
+0x3d912180f8834300 stvpmv r4, rf12               ; nop                         ; ldunifrf.r4 (0x00000000 / 0.000000)
+0x3c003180f5839000 ftoiz r0, r1                  ; nop
+0x54003081f6cc2340 ffloor r1, r2                 ; fmul r2, r3, rf13
+0x3c002180f8804000 stvpmv r4, r0                 ; nop
+0x3c4031800582a000 fadd r0, r2, r5               ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c003183f5839000 ftoiz r3, r1                  ; nop
+0x3c402180f881d000 stvpmv r5, r3                 ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402180f8805000 stvpmv r5, r0                 ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c002180f8835340 stvpmv r5, rf13               ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX_BIN prog 7/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (vp_x_scale)
+0x3d903186bb800000 nop                           ; nop                         ; ldunifrf.r0 (0x00000000 / 0.000000)
+0x3d906183bc800000 ldvpmv_in rf3, r0             ; nop                         ; ldunifrf.r1 (0x00000001 / 0.000000)
+0x559081c4bcb810c0 ldvpmv_in rf4, r1             ; fmul rf7, rf3, r5           ; ldunifrf.r2 (0x00000002 / 0.000000)
+0x3d90e185bc802000 ldvpmv_in rf5, r2             ; nop                         ; ldunifrf.r3 (0x00000003 / 0.000000)
+0x3d912186bc803000 ldvpmv_in rf6, r3             ; nop                         ; ldunifrf.r4 (vp_y_scale)
+0x3c402188ba82e180 recip rf8, rf6                ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x54002000f89f00c4 stvpmv r0, rf3                ; fmul r0, rf4, r4
+0x54003106bbf801c8 nop                           ; fmul r4, rf7, rf8
+0x54002000f8e31108 stvpmv r1, rf4                ; fmul r0, r0, rf8
+0x3c003181f6804000 ffloor r1, r4                 ; nop
+0x3c002180f8832140 stvpmv r2, rf5                ; nop
+0x3c003184f5839000 ftoiz r4, r1                  ; nop
+0x3c002180f8833180 stvpmv r3, rf6                ; nop
+0x3c003182f6800000 ffloor r2, r0                 ; nop
+0x3c402180f8825000 stvpmv r5, r4                 ; nop                         ; ldunif (0x00000005 / 0.000000)
+0x3c003180f583a000 ftoiz r0, r2                  ; nop
+0x3c002180f8805000 stvpmv r5, r0                 ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+PGL PIPELINE_END 1 portal
+PGL PIPELINE_BEGIN 2 glass
+NIR after vk_pipeline_shader_stage_to_nir: MESA_SHADER_FRAGMENT prog 10 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xe83d0bfa, 0x41641112, 0x6bc3b74e, 0x0d283a71, 0xdb2bec6b, 0xac42cf54, 0xa2acbca2, 0x2929e7b2}
+name: 
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+origin_upper_left: true
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex2 (~0, 0, 1)
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec2 v_uv (VARYING_SLOT_VAR0.xy, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec4 v_col (VARYING_SLOT_VAR1.xyzw, 0, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    decl_var  INTERP_MODE_NONE none vec3 c
+    block b0:   // preds:
+    32     %0 = deref_var &tex2 (uniform sampler2D)
+    32     %1 = deref_var &tex2 (uniform sampler2D)
+    32     %3 = deref_var &v_col (shader_in vec4)
+    32x4   %4 = @load_deref (%3) (access=none)
+    32x2   %5 = vec2 %4.x, %4.y
+    32x4  %10 = (float32)tex %0 (texture_deref), %1 (sampler_deref), %5 (coord), 2D
+    32    %12 = deref_var &p (push_const P)
+    32    %13 = deref_struct &%12->a (push_const vec4)  // &p.a
+    32    %14 = load_const (0x00000003 = 0.000000)
+    32    %15 = deref_array &(*%13)[3] (push_const float)  // &p.a[3]
+    32    %16 = @load_deref (%15) (access=none)
+    32x3  %17 = fmul %10.xyz, %16.xxx
+    32    %18 = deref_var &p (push_const P)
+    32    %19 = deref_struct &%18->a (push_const vec4)  // &p.a
+    32x4  %20 = @load_deref (%19) (access=none)
+    32x3  %22 = fadd %17, %20.xyz
+    32    %23 = deref_var &v_col (shader_in vec4)
+    32x4  %26 = @load_deref (%23) (access=none)
+    32x3  %29 = fadd %22, %26.www
+    32    %30 = deref_var &c (function_temp vec3)
+                @store_deref (%30, %29) (wrmask=xyz, access=none)
+    32    %31 = deref_var &c (function_temp vec3)
+    32x3  %32 = @load_deref (%31) (access=none)
+    32    %36 = load_const (0x3f800000 = 1.000000)
+    32x4  %37 = vec4 %32.x, %32.y, %32.z, %36 (0x3f800000)
+    32    %38 = deref_var &tex (uniform sampler2D)
+    32    %39 = deref_var &tex (uniform sampler2D)
+    32    %41 = deref_var &v_uv (shader_in vec2)
+    32x2  %42 = @load_deref (%41) (access=none)
+    32x4  %47 = (float32)tex %38 (texture_deref), %39 (sampler_deref), %42 (coord), 2D
+    32    %49 = deref_var &v_col (shader_in vec4)
+    32x4  %52 = @load_deref (%49) (access=none)
+    32    %54 = fmul %47.w, %52.z
+    32x4  %55 = fmul %37, %54.xxxx
+    32    %56 = deref_var &o (shader_out vec4)
+                @store_deref (%56, %55) (wrmask=xyzw, access=none)
+                // succs: b1
+    block b1:
+}
+
+Just before v3d_compile: MESA_SHADER_FRAGMENT prog 10 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xe83d0bfa, 0x41641112, 0x6bc3b74e, 0x0d283a71, 0xdb2bec6b, 0xac42cf54, 0xa2acbca2, 0x2929e7b2}
+name: 
+num_textures: 2
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex2 (~0, 0, 1)
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:    // preds:
+    32     %98 = deref_var &v_col (shader_in float)
+    32    %114 = load_const (0x00000000)
+    32    %115 = @load_input (%114 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %100 = deref_var &v_col#1 (shader_in float)
+    32    %116 = load_const (0x00000000)
+    32    %117 = @load_input (%116 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %102 = deref_var &v_col#2 (shader_in float)
+    32    %118 = load_const (0x00000000)
+    32    %119 = @load_input (%118 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %104 = deref_var &v_col#3 (shader_in float)
+    32    %120 = load_const (0x00000000)
+    32    %121 = @load_input (%120 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32x2    %5 = vec2 %115, %117
+    32x4   %10 = (float32)tex %5 (coord), 0 (texture), 2 (sampler), 2D
+    32     %96 = load_const (0x00000000)
+    32     %97 = load_const (0x0000000c = 12)
+    32    %112 = @load_uniform (%97 (0xc)) (access=none, base=0, range=16, dest_type=uint32)  // tex2
+    32     %59 = fmul %10.x, %112
+    32     %60 = fmul %10.y, %112
+    32     %61 = fmul %10.z, %112
+    32x4  %113 = @load_uniform (%96 (0x0)) (access=none, base=0, range=16, dest_type=uint32)  // tex2
+    32     %63 = fadd %59, %113.x
+    32     %64 = fadd %60, %113.y
+    32     %65 = fadd %61, %113.z
+    32     %67 = fadd %63, %121
+    32     %68 = fadd %64, %121
+    32     %69 = fadd %65, %121
+    32    %107 = deref_var &v_uv (shader_in float)
+    32    %122 = load_const (0x00000000)
+    32    %123 = @load_input (%122 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32    %109 = deref_var &v_uv#0 (shader_in float)
+    32    %124 = load_const (0x00000000)
+    32    %125 = @load_input (%124 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32x2  %111 = vec2 %123, %125
+    32x4   %47 = (float32)tex %111 (coord), 1 (texture), 3 (sampler), 2D
+    32     %54 = fmul %47.w, %119
+    32     %71 = fmul %67, %54
+    32     %72 = fmul %68, %54
+    32     %73 = fmul %69, %54
+    32     %58 = deref_var &o (shader_out vec4)
+    32x4   %87 = vec4 %71, %72, %73, %54
+    32    %126 = load_const (0x00000000)
+                 @store_output (%87, %126 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                 // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 10/0 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xe83d0bfa, 0x41641112, 0x6bc3b74e, 0x0d283a71, 0xdb2bec6b, 0xac42cf54, 0xa2acbca2, 0x2929e7b2}
+name: 
+num_textures: 2
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+flrp_lowered: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex2 (~0, 0, 1)
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:   // preds:
+    32     %1 = load_const (0x00000000)
+    32     %2 = @load_input (%1 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32     %5 = @load_input (%1 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32x2  %12 = vec2 %2, %5
+    32    %29 = @load_input (%1 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32    %32 = @load_input (%1 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32x4  %13 = (float32)tex %12 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x2  %33 = vec2 %29, %32
+    32x4  %34 = (float32)tex %33 (coord), 1 (texture), 3 (sampler), skip_helpers, 2D
+    32    %15 = load_const (0x0000000c = 12)
+    32    %16 = @load_uniform (%15 (0xc)) (access=none, base=0, range=16, dest_type=uint32)  // tex2
+    32    %17 = fmul %13.x, %16
+    32    %18 = fmul %13.y, %16
+    32    %19 = fmul %13.z, %16
+    32     %8 = @load_input (%1 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %11 = @load_input (%1 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32x4  %20 = @load_uniform (%1 (0x0)) (access=none, base=0, range=16, dest_type=uint32)  // tex2
+    32    %21 = fadd %17, %20.x
+    32    %22 = fadd %18, %20.y
+    32    %23 = fadd %19, %20.z
+    32    %35 = fmul %34.w, %8
+    32    %24 = fadd %21, %11
+    32    %25 = fadd %22, %11
+    32    %26 = fadd %23, %11
+    32    %36 = fmul %24, %35
+    32    %37 = fmul %25, %35
+    32    %38 = fmul %26, %35
+    32x4  %40 = vec4 %36, %37, %38, %35
+                @store_output (%40, %1 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 10/0 pre-opt VIR:
+BLOCK 0:
+msf t0
+mov t1, rf0
+mov t2, rf1
+mov t3, rf2
+nop t4; ldvary.rf0
+mov t5, r5
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+mov t9, r5
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+mov t13, r5
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+mov t17, r5
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+mov t21, r5
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+mov t25, r5
+fmul t26, t24, t1
+fadd t27, t26, r5
+nop t28; ldunif (0x00000000 / 0.000000)
+mov t29, t15
+mov t30, t19
+mov t31, t29
+mov t32, t30
+mov t33, t7
+mov t34, t11
+mov tmut, t32
+nop null; wrtmuc (tex[0].p0 | 0x7)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t31
+mov t35, t33
+mov t36, t34
+mov tmut, t36
+nop null; wrtmuc (tex[1].p0 | 0x8)
+nop null; wrtmuc (tex[3].p1 | 0x5)
+mov tmus, t35
+nop t37; ldunif (0x0000000c / 0.000000)
+nop t38; ldunif (push[3])
+nop null; thrsw
+nop t39; ldtmu.rf0
+mov t40, t39
+nop t41; ldtmu.rf0
+mov t42, t41
+nop t43; ldtmu.rf0
+mov t44, t43
+nop t45; ldtmu.rf0
+mov t46, t45
+fmul t47, t40, t38
+fmul t48, t42, t38
+fmul t49, t44, t38
+mov t50, t23
+mov t51, t27
+nop t52; ldunif (push[0])
+nop t53; ldunif (push[1])
+nop t54; ldunif (push[2])
+fadd t55, t47, t52
+fadd t56, t48, t53
+fadd t57, t49, t54
+fmul t58, t46, t50
+fadd t59, t55, t51
+fadd t60, t56, t51
+fadd t61, t57, t51
+fmul t62, t59, t58
+fmul t63, t60, t58
+fmul t64, t61, t58
+mov t65, t62
+mov t66, t63
+mov t67, t64
+mov t68, t58
+mov t69, t65
+mov t70, t66
+mov t71, t67
+mov t72, t68
+nop null; thrsw
+vfpack tlb, t69, t70
+vfpack tlb, t71, t72
+
+MESA_SHADER_FRAGMENT prog 10/0 VIR:
+BLOCK 0:
+mov t1, rf0
+nop t4; ldvary.rf0
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+fmul t26, t24, t1
+fadd t27, t26, r5
+mov tmut, t19
+nop null; wrtmuc (tex[0].p0 | 0x7)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t15
+mov tmut, t11
+nop null; wrtmuc (tex[1].p0 | 0x8)
+nop null; wrtmuc (tex[3].p1 | 0x5)
+mov tmus, t7
+nop t38; ldunif (push[3])
+nop null; thrsw
+nop t39; ldtmu.rf0
+nop t41; ldtmu.rf0
+nop t43; ldtmu.rf0
+nop t45; ldtmu.rf0
+fmul t47, t39, t38
+fmul t48, t41, t38
+fmul t49, t43, t38
+nop t52; ldunif (push[0])
+nop t53; ldunif (push[1])
+nop t54; ldunif (push[2])
+fadd t55, t47, t52
+fadd t56, t48, t53
+fadd t57, t49, t54
+fmul t58, t45, t23
+fadd t59, t55, t27
+fadd t60, t56, t27
+fadd t61, t57, t27
+fmul t62, t59, t58
+fmul t63, t60, t58
+fmul t64, t61, t58
+nop null; thrsw
+vfpack tlb, t62, t63
+vfpack tlb, t64, t58
+
+MESA_SHADER_FRAGMENT prog 10/0 QPU:
+0x3e903186bb800000 nop                           ; nop                         ; ldvary.r0; wrtmuc (tex[0].p0 | 0x7)
+0x5690b046bbc00000 nop                           ; fmul r1, r0, rf0            ; ldvary.r2; wrtmuc (tex[2].p1 | 0x5)
+0x551020c305ca9000 fadd rf3, r1, r5              ; fmul r3, r2, rf0            ; ldvary.r0
+0x5510f04405c2b000 fadd r4, r3, r5               ; fmul r1, r0, rf0            ; ldvary.r3
+0x5510f00205ce9000 fadd r2, r1, r5               ; fmul r0, r3, rf0            ; ldvary.r3
+0x5510f00105ce8000 fadd r1, r0, r5               ; fmul r0, r3, rf0            ; ldvary.r3
+0x3c00288405e68000 fadd rf4, r0, r5              ; mov tmut, r1
+0x3c003846bbe80000 nop                           ; mov tmus, r2
+0x56603006bbcc0000 nop                           ; fmul r0, r3, rf0            ; thrsw; wrtmuc (tex[1].p0 | 0x8)
+0x3e603886bbf00000 nop                           ; mov tmut, r4                ; thrsw; wrtmuc (tex[3].p1 | 0x5)
+0x3d81a84505fa80c0 fadd rf5, r0, r5              ; mov tmus, rf3               ; ldunifrf.rf6 (push[3])
+0x3cd07186bb800000 nop                           ; nop                         ; ldtmu.r1; ldunif (push[0])
+0x5490b006bbc40180 nop                           ; fmul r0, r1, rf6            ; ldtmu.r2
+0x5490f04005ca8180 fadd r0, r0, r5               ; fmul r1, r2, rf6            ; ldtmu.r3
+0x54913086bbcc0180 nop                           ; fmul r2, r3, rf6            ; ldtmu.r4
+0x5590d206bbd00100 nop                           ; fmul rf8, r4, rf4           ; ldunifrf.r3 (push[1])
+0x3d81f18105819000 fadd r1, r1, r3               ; nop                         ; ldunifrf.rf7 (push[2])
+0x3c00318305830140 fadd r3, r0, rf5              ; nop
+0x5400124205ef21c8 fadd r2, r2, rf7              ; fmul rf9, r3, rf8
+0x3c00318405831140 fadd r4, r1, rf5              ; nop
+0x5400128005f32148 fadd r0, r2, rf5              ; fmul rf10, r4, rf8
+0x540012c6bbc00200 nop                           ; fmul rf11, r0, rf8
+0x3c2031873583e24a vfpack tlb, rf9, rf10         ; nop                         ; thrsw
+0x3c0031873583e2c8 vfpack tlb, rf11, rf8         ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX prog 9/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (0x00000000 / 0.000000)
+0x3c402183bc805000 ldvpmv_in rf3, r5             ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c402184bc805000 ldvpmv_in rf4, r5             ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402185bc805000 ldvpmv_in rf5, r5             ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c402186bc805000 ldvpmv_in rf6, r5             ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x3d902187bc805000 ldvpmv_in rf7, r5             ; nop                         ; ldunifrf.r0 (0x00000005 / 0.000000)
+0x3d906188bc800000 ldvpmv_in rf8, r0             ; nop                         ; ldunifrf.r1 (0x00000006 / 0.000000)
+0x3d90a189bc801000 ldvpmv_in rf9, r1             ; nop                         ; ldunifrf.r2 (0x00000007 / 0.000000)
+0x3d90e18abc802000 ldvpmv_in rf10, r2            ; nop                         ; ldunifrf.r3 (0x00000008 / 0.000000)
+0x3d91218bbc803000 ldvpmv_in rf11, r3            ; nop                         ; ldunifrf.r4 (0x00000009 / 0.000000)
+0x3c00218cbc804000 ldvpmv_in rf12, r4            ; nop
+0x3c402180f88351c0 stvpmv r5, rf7                ; nop                         ; ldunif (vp_x_scale)
+0x3c00218dba82e180 recip rf13, rf6               ; nop
+0x54402000f8bb80c8 stvpmv r0, rf8                ; fmul r0, rf3, r5            ; ldunif (vp_y_scale)
+0x54002040f8e3124d stvpmv r1, rf9                ; fmul r1, r0, rf13
+0x54402000f8bba10a stvpmv r2, rf10               ; fmul r0, rf4, r5            ; ldunif (vp_z_scale)
+0x54002080f8e332cd stvpmv r3, rf11               ; fmul r2, r0, rf13
+0x544030c1f6b81140 ffloor r1, r1                 ; fmul r3, rf5, r5            ; ldunif (vp_z_offset)
+0x3d912180f8834300 stvpmv r4, rf12               ; nop                         ; ldunifrf.r4 (0x00000000 / 0.000000)
+0x3c003180f5839000 ftoiz r0, r1                  ; nop
+0x54003081f6cc2340 ffloor r1, r2                 ; fmul r2, r3, rf13
+0x3c002180f8804000 stvpmv r4, r0                 ; nop
+0x3c4031800582a000 fadd r0, r2, r5               ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c003183f5839000 ftoiz r3, r1                  ; nop
+0x3c402180f881d000 stvpmv r5, r3                 ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402180f8805000 stvpmv r5, r0                 ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c002180f8835340 stvpmv r5, rf13               ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX_BIN prog 9/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (vp_x_scale)
+0x3d903186bb800000 nop                           ; nop                         ; ldunifrf.r0 (0x00000000 / 0.000000)
+0x3d906183bc800000 ldvpmv_in rf3, r0             ; nop                         ; ldunifrf.r1 (0x00000001 / 0.000000)
+0x559081c4bcb810c0 ldvpmv_in rf4, r1             ; fmul rf7, rf3, r5           ; ldunifrf.r2 (0x00000002 / 0.000000)
+0x3d90e185bc802000 ldvpmv_in rf5, r2             ; nop                         ; ldunifrf.r3 (0x00000003 / 0.000000)
+0x3d912186bc803000 ldvpmv_in rf6, r3             ; nop                         ; ldunifrf.r4 (vp_y_scale)
+0x3c402188ba82e180 recip rf8, rf6                ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x54002000f89f00c4 stvpmv r0, rf3                ; fmul r0, rf4, r4
+0x54003106bbf801c8 nop                           ; fmul r4, rf7, rf8
+0x54002000f8e31108 stvpmv r1, rf4                ; fmul r0, r0, rf8
+0x3c003181f6804000 ffloor r1, r4                 ; nop
+0x3c002180f8832140 stvpmv r2, rf5                ; nop
+0x3c003184f5839000 ftoiz r4, r1                  ; nop
+0x3c002180f8833180 stvpmv r3, rf6                ; nop
+0x3c003182f6800000 ffloor r2, r0                 ; nop
+0x3c402180f8825000 stvpmv r5, r4                 ; nop                         ; ldunif (0x00000005 / 0.000000)
+0x3c003180f583a000 ftoiz r0, r2                  ; nop
+0x3c002180f8805000 stvpmv r5, r0                 ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+PGL PIPELINE_END 2 glass
+PGL PIPELINE_BEGIN 3 blur_down
+NIR after vk_pipeline_shader_stage_to_nir: MESA_SHADER_FRAGMENT prog 12 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xd2c6cab7, 0x225da2f0, 0x5598b54a, 0xe7540d80, 0xf7526abc, 0x280cd913, 0x92ca2f9a, 0x5fdf8c30}
+name: 
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+origin_upper_left: true
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec2 v_uv (VARYING_SLOT_VAR0.xy, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec4 v_col (VARYING_SLOT_VAR1.xyzw, 0, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    decl_var  INTERP_MODE_NONE none vec4 s
+    block b0:    // preds:
+    32      %0 = deref_var &tex (uniform sampler2D)
+    32      %1 = deref_var &tex (uniform sampler2D)
+    32      %3 = deref_var &v_uv (shader_in vec2)
+    32x2    %4 = @load_deref (%3) (access=none)
+    32x4    %9 = (float32)tex %0 (texture_deref), %1 (sampler_deref), %4 (coord), 2D
+    32     %10 = load_const (0x40800000 = 4.000000)
+    32x4   %11 = fmul %9, %10 (4.000000).xxxx
+    32     %12 = deref_var &s (function_temp vec4)
+                 @store_deref (%12, %11) (wrmask=xyzw, access=none)
+    32     %13 = deref_var &tex (uniform sampler2D)
+    32     %14 = deref_var &tex (uniform sampler2D)
+    32     %16 = deref_var &v_uv (shader_in vec2)
+    32x2   %17 = @load_deref (%16) (access=none)
+    32     %18 = deref_var &p (push_const P)
+    32     %19 = deref_struct &%18->a (push_const vec4)  // &p.a
+    32x4   %20 = @load_deref (%19) (access=none)
+    32x2   %22 = fadd %17, %20.xy
+    32x4   %27 = (float32)tex %13 (texture_deref), %14 (sampler_deref), %22 (coord), 2D
+    32     %28 = deref_var &s (function_temp vec4)
+    32x4   %29 = @load_deref (%28) (access=none)
+    32x4   %30 = fadd %29, %27
+    32     %31 = deref_var &s (function_temp vec4)
+                 @store_deref (%31, %30) (wrmask=xyzw, access=none)
+    32     %32 = deref_var &tex (uniform sampler2D)
+    32     %33 = deref_var &tex (uniform sampler2D)
+    32     %35 = deref_var &v_uv (shader_in vec2)
+    32x2   %36 = @load_deref (%35) (access=none)
+    32     %37 = deref_var &p (push_const P)
+    32     %38 = deref_struct &%37->a (push_const vec4)  // &p.a
+    32x4   %39 = @load_deref (%38) (access=none)
+    32x2   %41 = fsub %36, %39.xy
+    32x4   %46 = (float32)tex %32 (texture_deref), %33 (sampler_deref), %41 (coord), 2D
+    32     %47 = deref_var &s (function_temp vec4)
+    32x4   %48 = @load_deref (%47) (access=none)
+    32x4   %49 = fadd %48, %46
+    32     %50 = deref_var &s (function_temp vec4)
+                 @store_deref (%50, %49) (wrmask=xyzw, access=none)
+    32     %51 = deref_var &tex (uniform sampler2D)
+    32     %52 = deref_var &tex (uniform sampler2D)
+    32     %54 = deref_var &v_uv (shader_in vec2)
+    32x2   %55 = @load_deref (%54) (access=none)
+    32     %56 = deref_var &p (push_const P)
+    32     %57 = deref_struct &%56->a (push_const vec4)  // &p.a
+    32     %58 = load_const (0x00000000 = 0.000000)
+    32     %59 = deref_array &(*%57)[0] (push_const float)  // &p.a[0]
+    32     %60 = @load_deref (%59) (access=none)
+    32     %61 = deref_var &p (push_const P)
+    32     %62 = deref_struct &%61->a (push_const vec4)  // &p.a
+    32     %63 = load_const (0x00000001 = 0.000000)
+    32     %64 = deref_array &(*%62)[1] (push_const float)  // &p.a[1]
+    32     %65 = @load_deref (%64) (access=none)
+    32     %66 = fneg %65
+    32x2   %67 = vec2 %60, %66
+    32x2   %68 = fadd %55, %67
+    32x4   %73 = (float32)tex %51 (texture_deref), %52 (sampler_deref), %68 (coord), 2D
+    32     %74 = deref_var &s (function_temp vec4)
+    32x4   %75 = @load_deref (%74) (access=none)
+    32x4   %76 = fadd %75, %73
+    32     %77 = deref_var &s (function_temp vec4)
+                 @store_deref (%77, %76) (wrmask=xyzw, access=none)
+    32     %78 = deref_var &tex (uniform sampler2D)
+    32     %79 = deref_var &tex (uniform sampler2D)
+    32     %81 = deref_var &v_uv (shader_in vec2)
+    32x2   %82 = @load_deref (%81) (access=none)
+    32     %83 = deref_var &p (push_const P)
+    32     %84 = deref_struct &%83->a (push_const vec4)  // &p.a
+    32     %85 = load_const (0x00000000 = 0.000000)
+    32     %86 = deref_array &(*%84)[0] (push_const float)  // &p.a[0]
+    32     %87 = @load_deref (%86) (access=none)
+    32     %88 = deref_var &p (push_const P)
+    32     %89 = deref_struct &%88->a (push_const vec4)  // &p.a
+    32     %90 = load_const (0x00000001 = 0.000000)
+    32     %91 = deref_array &(*%89)[1] (push_const float)  // &p.a[1]
+    32     %92 = @load_deref (%91) (access=none)
+    32     %93 = fneg %92
+    32x2   %94 = vec2 %87, %93
+    32x2   %95 = fsub %82, %94
+    32x4  %100 = (float32)tex %78 (texture_deref), %79 (sampler_deref), %95 (coord), 2D
+    32    %101 = deref_var &s (function_temp vec4)
+    32x4  %102 = @load_deref (%101) (access=none)
+    32x4  %103 = fadd %102, %100
+    32    %104 = deref_var &s (function_temp vec4)
+                 @store_deref (%104, %103) (wrmask=xyzw, access=none)
+    32    %105 = deref_var &s (function_temp vec4)
+    32x4  %106 = @load_deref (%105) (access=none)
+    32    %107 = load_const (0x3e000000 = 0.125000)
+    32x4  %108 = fmul %106, %107 (0.125000).xxxx
+    32    %109 = deref_var &v_col (shader_in vec4)
+    32x4  %110 = @load_deref (%109) (access=none)
+    32x4  %111 = fmul %108, %110
+    32    %112 = deref_var &o (shader_out vec4)
+                 @store_deref (%112, %111) (wrmask=xyzw, access=none)
+                 // succs: b1
+    block b1:
+}
+
+Just before v3d_compile: MESA_SHADER_FRAGMENT prog 12 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xd2c6cab7, 0x225da2f0, 0x5598b54a, 0xe7540d80, 0xf7526abc, 0x280cd913, 0x92ca2f9a, 0x5fdf8c30}
+name: 
+num_textures: 1
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:    // preds:
+    32    %212 = deref_var &v_uv (shader_in float)
+    32    %227 = load_const (0x00000000)
+    32    %228 = @load_input (%227 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32    %214 = deref_var &v_uv#0 (shader_in float)
+    32    %229 = load_const (0x00000000)
+    32    %230 = @load_input (%229 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32x2  %216 = vec2 %228, %230
+    32x4    %9 = (float32)tex %216 (coord), 0 (texture), 2 (sampler), 2D
+    32     %10 = load_const (0x40800000 = 4.000000)
+    32    %115 = fmul %9.x, %10 (4.000000)
+    32    %116 = fmul %9.y, %10 (4.000000)
+    32    %117 = fmul %9.z, %10 (4.000000)
+    32    %118 = fmul %9.w, %10 (4.000000)
+    32    %211 = load_const (0x00000000)
+    32x4  %226 = @load_uniform (%211 (0x0)) (access=none, base=0, range=16, dest_type=uint32)  // tex
+    32    %120 = fadd %228, %226.x
+    32    %121 = fadd %230, %226.y
+    32x2  %122 = vec2 %120, %121
+    32x4   %27 = (float32)tex %122 (coord), 0 (texture), 2 (sampler), 2D
+    32    %123 = fadd %115, %27.x
+    32    %124 = fadd %116, %27.y
+    32    %125 = fadd %117, %27.z
+    32    %126 = fadd %118, %27.w
+    32    %205 = fneg %226.x
+    32    %206 = fadd %228, %205
+    32    %203 = fneg %226.y
+    32    %204 = fadd %230, %203
+    32x2  %130 = vec2 %206, %204
+    32x4   %46 = (float32)tex %130 (coord), 0 (texture), 2 (sampler), 2D
+    32    %131 = fadd %123, %46.x
+    32    %132 = fadd %124, %46.y
+    32    %133 = fadd %125, %46.z
+    32    %134 = fadd %126, %46.w
+    32x2  %138 = vec2 %120, %204
+    32x4   %73 = (float32)tex %138 (coord), 0 (texture), 2 (sampler), 2D
+    32    %139 = fadd %131, %73.x
+    32    %140 = fadd %132, %73.y
+    32    %141 = fadd %133, %73.z
+    32    %142 = fadd %134, %73.w
+    32x2  %146 = vec2 %206, %121
+    32x4  %100 = (float32)tex %146 (coord), 0 (texture), 2 (sampler), 2D
+    32    %147 = fadd %139, %100.x
+    32    %148 = fadd %140, %100.y
+    32    %149 = fadd %141, %100.z
+    32    %150 = fadd %142, %100.w
+    32    %107 = load_const (0x3e000000 = 0.125000)
+    32    %152 = fmul %147, %107 (0.125000)
+    32    %153 = fmul %148, %107 (0.125000)
+    32    %154 = fmul %149, %107 (0.125000)
+    32    %155 = fmul %150, %107 (0.125000)
+    32    %217 = deref_var &v_col (shader_in float)
+    32    %231 = load_const (0x00000000)
+    32    %232 = @load_input (%231 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %219 = deref_var &v_col#1 (shader_in float)
+    32    %233 = load_const (0x00000000)
+    32    %234 = @load_input (%233 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %221 = deref_var &v_col#2 (shader_in float)
+    32    %235 = load_const (0x00000000)
+    32    %236 = @load_input (%235 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %223 = deref_var &v_col#3 (shader_in float)
+    32    %237 = load_const (0x00000000)
+    32    %238 = @load_input (%237 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %157 = fmul %152, %232
+    32    %158 = fmul %153, %234
+    32    %159 = fmul %154, %236
+    32    %160 = fmul %155, %238
+    32    %114 = deref_var &o (shader_out vec4)
+    32x4  %200 = vec4 %157, %158, %159, %160
+    32    %239 = load_const (0x00000000)
+                 @store_output (%200, %239 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                 // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 12/0 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0xd2c6cab7, 0x225da2f0, 0x5598b54a, 0xe7540d80, 0xf7526abc, 0x280cd913, 0x92ca2f9a, 0x5fdf8c30}
+name: 
+num_textures: 1
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+flrp_lowered: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:   // preds:
+    32     %1 = load_const (0x00000000)
+    32     %2 = @load_input (%1 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32     %5 = @load_input (%1 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32x2   %6 = vec2 %2, %5
+    32x4  %14 = @load_uniform (%1 (0x0)) (access=none, base=0, range=16, dest_type=uint32)  // tex
+    32    %15 = fadd %2, %14.x
+    32    %16 = fadd %5, %14.y
+    32    %69 = fsub %5, %14.y
+    32    %70 = fsub %2, %14.x
+    32x4   %7 = (float32)tex %6 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x2  %17 = vec2 %15, %16
+    32x2  %27 = vec2 %70, %69
+    32x4  %18 = (float32)tex %17 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x2  %33 = vec2 %15, %69
+    32x4  %28 = (float32)tex %27 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x2  %39 = vec2 %70, %16
+    32x4  %34 = (float32)tex %33 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x4  %40 = (float32)tex %39 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32     %8 = load_const (0x40800000 = 4.000000)
+    32     %9 = fmul %7.x, %8 (4.000000)
+    32    %10 = fmul %7.y, %8 (4.000000)
+    32    %11 = fmul %7.z, %8 (4.000000)
+    32    %12 = fmul %7.w, %8 (4.000000)
+    32    %19 = fadd %9, %18.x
+    32    %20 = fadd %10, %18.y
+    32    %21 = fadd %11, %18.z
+    32    %22 = fadd %12, %18.w
+    32    %29 = fadd %19, %28.x
+    32    %30 = fadd %20, %28.y
+    32    %31 = fadd %21, %28.z
+    32    %32 = fadd %22, %28.w
+    32    %35 = fadd %29, %34.x
+    32    %36 = fadd %30, %34.y
+    32    %37 = fadd %31, %34.z
+    32    %38 = fadd %32, %34.w
+    32    %41 = fadd %35, %40.x
+    32    %42 = fadd %36, %40.y
+    32    %43 = fadd %37, %40.z
+    32    %44 = fadd %38, %40.w
+    32    %52 = @load_input (%1 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %55 = @load_input (%1 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %58 = @load_input (%1 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %61 = @load_input (%1 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %45 = load_const (0x3e000000 = 0.125000)
+    32    %46 = fmul %41, %45 (0.125000)
+    32    %47 = fmul %42, %45 (0.125000)
+    32    %48 = fmul %43, %45 (0.125000)
+    32    %49 = fmul %44, %45 (0.125000)
+    32    %62 = fmul %46, %52
+    32    %63 = fmul %47, %55
+    32    %64 = fmul %48, %58
+    32    %65 = fmul %49, %61
+    32x4  %67 = vec4 %62, %63, %64, %65
+                @store_output (%67, %1 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 12/0 pre-opt VIR:
+BLOCK 0:
+msf t0
+mov t1, rf0
+mov t2, rf1
+mov t3, rf2
+nop t4; ldvary.rf0
+mov t5, r5
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+mov t9, r5
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+mov t13, r5
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+mov t17, r5
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+mov t21, r5
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+mov t25, r5
+fmul t26, t24, t1
+fadd t27, t26, r5
+nop t28; ldunif (0x00000000 / 0.000000)
+mov t29, t7
+mov t30, t11
+mov t31, t29
+mov t32, t30
+nop t33; ldunif (push[0])
+nop t34; ldunif (push[1])
+nop t35; ldunif (push[2])
+nop t36; ldunif (push[3])
+fadd t37, t29, t33
+fadd t38, t30, t34
+fsub t39, t30, t34
+fsub t40, t29, t33
+mov tmut, t32
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t31
+mov t41, t37
+mov t42, t38
+mov t43, t40
+mov t44, t39
+nop null; thrsw
+nop t45; ldtmu.rf0
+mov t46, t45
+nop t47; ldtmu.rf0
+mov t48, t47
+nop t49; ldtmu.rf0
+mov t50, t49
+nop t51; ldtmu.rf0
+mov t52, t51
+mov tmut, t42
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t41
+mov t53, t37
+mov t54, t39
+nop null; thrsw
+nop t55; ldtmu.rf0
+mov t56, t55
+nop t57; ldtmu.rf0
+mov t58, t57
+nop t59; ldtmu.rf0
+mov t60, t59
+nop t61; ldtmu.rf0
+mov t62, t61
+mov tmut, t44
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t43
+mov t63, t40
+mov t64, t38
+nop null; thrsw
+nop t65; ldtmu.rf0
+mov t66, t65
+nop t67; ldtmu.rf0
+mov t68, t67
+nop t69; ldtmu.rf0
+mov t70, t69
+nop t71; ldtmu.rf0
+mov t72, t71
+mov tmut, t54
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t53
+nop null; thrsw
+nop t73; ldtmu.rf0
+mov t74, t73
+nop t75; ldtmu.rf0
+mov t76, t75
+nop t77; ldtmu.rf0
+mov t78, t77
+nop t79; ldtmu.rf0
+mov t80, t79
+mov tmut, t64
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t63
+nop t81; ldunif (0x40800000 / 4.000000)
+fmul t82, t46, t81
+fmul t83, t48, t81
+fmul t84, t50, t81
+fmul t85, t52, t81
+fadd t86, t82, t56
+fadd t87, t83, t58
+fadd t88, t84, t60
+fadd t89, t85, t62
+fadd t90, t86, t66
+fadd t91, t87, t68
+fadd t92, t88, t70
+fadd t93, t89, t72
+fadd t94, t90, t74
+fadd t95, t91, t76
+fadd t96, t92, t78
+fadd t97, t93, t80
+nop null; thrsw
+nop t98; ldtmu.rf0
+mov t99, t98
+nop t100; ldtmu.rf0
+mov t101, t100
+nop t102; ldtmu.rf0
+mov t103, t102
+nop t104; ldtmu.rf0
+mov t105, t104
+fadd t106, t94, t99
+fadd t107, t95, t101
+fadd t108, t96, t103
+fadd t109, t97, t105
+mov t110, t15
+mov t111, t19
+mov t112, t23
+mov t113, t27
+nop t114; ldunif (0x3e000000 / 0.125000)
+fmul t115, t106, t114
+fmul t116, t107, t114
+fmul t117, t108, t114
+fmul t118, t109, t114
+fmul t119, t115, t110
+fmul t120, t116, t111
+fmul t121, t117, t112
+fmul t122, t118, t113
+mov t123, t119
+mov t124, t120
+mov t125, t121
+mov t126, t122
+mov t127, t123
+mov t128, t124
+mov t129, t125
+mov t130, t126
+nop null; thrsw
+vfpack tlb, t127, t128
+vfpack tlb, t129, t130
+
+MESA_SHADER_FRAGMENT prog 12/0 VIR:
+BLOCK 0:
+mov t1, rf0
+nop t4; ldvary.rf0
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+fmul t26, t24, t1
+fadd t27, t26, r5
+nop t33; ldunif (push[0])
+nop t34; ldunif (push[1])
+fadd t37, t7, t33
+fadd t38, t11, t34
+fsub t39, t11, t34
+fsub t40, t7, t33
+mov tmut, t11
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t7
+nop null; thrsw
+nop t45; ldtmu.rf0
+nop t47; ldtmu.rf0
+nop t49; ldtmu.rf0
+nop t51; ldtmu.rf0
+mov tmut, t38
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t37
+nop null; thrsw
+nop t55; ldtmu.rf0
+nop t57; ldtmu.rf0
+nop t59; ldtmu.rf0
+nop t61; ldtmu.rf0
+mov tmut, t39
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t40
+nop null; thrsw
+nop t65; ldtmu.rf0
+nop t67; ldtmu.rf0
+nop t69; ldtmu.rf0
+nop t71; ldtmu.rf0
+mov tmut, t39
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t37
+nop null; thrsw
+nop t73; ldtmu.rf0
+nop t75; ldtmu.rf0
+nop t77; ldtmu.rf0
+nop t79; ldtmu.rf0
+mov tmut, t38
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t40
+fmul t82, t45, 4.000000
+fmul t83, t47, 4.000000
+fmul t84, t49, 4.000000
+fmul t85, t51, 4.000000
+fadd t86, t82, t55
+fadd t87, t83, t57
+fadd t88, t84, t59
+fadd t89, t85, t61
+fadd t90, t86, t65
+fadd t91, t87, t67
+fadd t92, t88, t69
+fadd t93, t89, t71
+fadd t94, t90, t73
+fadd t95, t91, t75
+fadd t96, t92, t77
+fadd t97, t93, t79
+nop null; thrsw
+nop t98; ldtmu.rf0
+nop t100; ldtmu.rf0
+nop t102; ldtmu.rf0
+nop t104; ldtmu.rf0
+fadd t106, t94, t98
+fadd t107, t95, t100
+fadd t108, t96, t102
+fadd t109, t97, t104
+fmul t115, t106, 0.125000
+fmul t116, t107, 0.125000
+fmul t117, t108, 0.125000
+fmul t118, t109, 0.125000
+fmul t119, t115, t15
+fmul t120, t116, t19
+fmul t121, t117, t23
+fmul t122, t118, t27
+nop null; thrsw
+vfpack tlb, t119, t120
+vfpack tlb, t121, t122
+
+MESA_SHADER_FRAGMENT prog 12/0 QPU:
+0x3d103186bb800000 nop                           ; nop                         ; ldvary.r0
+0x5510b046bbc00000 nop                           ; fmul r1, r0, rf0            ; ldvary.r2
+0x551020c305ca9000 fadd rf3, r1, r5              ; fmul r3, r2, rf0            ; ldvary.r0
+0x5510b04405c2b000 fadd r4, r3, r5               ; fmul r1, r0, rf0            ; ldvary.r2
+0x551020c405ca9000 fadd rf4, r1, r5              ; fmul r3, r2, rf0            ; ldvary.r0
+0x5510a04505c2b000 fadd rf5, r3, r5              ; fmul r1, r0, rf0            ; ldvary.r2
+0x3d90288605f29000 fadd rf6, r1, r5              ; mov tmut, r4                ; ldunifrf.r0 (push[0])
+0x559060c805cb8003 fadd rf8, r0, rf3             ; fmul r3, r2, rf0            ; ldunifrf.r1 (push[1])
+0x3e40218b458060c0 fsub rf11, rf3, r0            ; nop                         ; wrtmuc (tex[0].p0 | 0xf)
+0x3e60284905fa10c0 fadd rf9, r1, r4              ; mov tmus, rf3               ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c00218a4580c000 fsub rf10, r4, r1             ; nop
+0x3c0021870582b000 fadd rf7, r3, r5              ; nop
+0x3c833186bb800000 nop                           ; nop                         ; ldtmu.rf12
+0x3c837186bb800000 nop                           ; nop                         ; ldtmu.rf13
+0x3e403886bbf80240 nop                           ; mov tmut, rf9               ; wrtmuc (tex[0].p0 | 0xf)
+0x57e39606bbf8036a nop                           ; fmul rf24, rf13, 0x40800000 ; ldtmu.rf14
+0x3e603186bb800000 nop                           ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x57e3d646bbf803aa nop                           ; fmul rf25, rf14, 0x40800000 ; ldtmu.rf15
+0x3c003846bbf80200 nop                           ; mov tmus, rf8
+0x57e41686bbf803ea nop                           ; fmul rf26, rf15, 0x40800000 ; ldtmu.rf16
+0x3c847186bb800000 nop                           ; nop                         ; ldtmu.rf17
+0x3e403886bbf80280 nop                           ; mov tmut, rf10              ; wrtmuc (tex[0].p0 | 0xf)
+0x3c84a19b0583e458 fadd rf27, rf17, rf24         ; nop                         ; ldtmu.rf18
+0x3e60219c0583e499 fadd rf28, rf18, rf25         ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c84f186bb800000 nop                           ; nop                         ; ldtmu.rf19
+0x3c003846bbf802c0 nop                           ; mov tmus, rf11
+0x3c85219d0583e4da fadd rf29, rf19, rf26         ; nop                         ; ldtmu.rf20
+0x3c857186bb800000 nop                           ; nop                         ; ldtmu.rf21
+0x3e403886bbf80280 nop                           ; mov tmut, rf10              ; wrtmuc (tex[0].p0 | 0xf)
+0x3c85a19e0583e55b fadd rf30, rf21, rf27         ; nop                         ; ldtmu.rf22
+0x3e60219f0583e59c fadd rf31, rf22, rf28         ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c85f186bb800000 nop                           ; nop                         ; ldtmu.rf23
+0x3c003846bbf80200 nop                           ; mov tmus, rf8
+0x57f0b046bbf8032a nop                           ; fmul r1, rf12, 0x40800000   ; ldtmu.r2
+0x3c90f18105831400 fadd r1, r1, rf16             ; nop                         ; ldtmu.r3
+0x3e4021800583e5dd fadd rf0, rf23, rf29          ; nop                         ; wrtmuc (tex[0].p0 | 0xf)
+0x3c91318105831500 fadd r1, r1, rf20             ; nop                         ; ldtmu.r4
+0x3e403886bbf80240 nop                           ; mov tmut, rf9               ; wrtmuc (tex[2].p1 | 0x5)
+0x3c90218205833780 fadd rf2, r3, rf30            ; nop                         ; ldtmu.r0
+0x3c20284305fbc2df fadd rf3, r4, rf31            ; mov tmus, rf11              ; thrsw
+0x3c20218105811000 fadd rf1, r1, r2              ; nop                         ; thrsw
+0x3c00218805830000 fadd rf8, r0, rf0             ; nop
+0x3c90b186bb800000 nop                           ; nop                         ; ldtmu.r2
+0x3c90f18105832040 fadd r1, r2, rf1              ; nop                         ; ldtmu.r3
+0x3c91318205833080 fadd r2, r3, rf2              ; nop                         ; ldtmu.r4
+0x3c903183058340c0 fadd r3, r4, rf3              ; nop                         ; ldtmu.r0
+0x55e0300405e70225 fadd r4, r0, rf8              ; fmul r0, r1, 0x3e000000
+0x55e03046bbe80025 nop                           ; fmul r1, r2, 0x3e000000
+0x55e03086bbec0025 nop                           ; fmul r2, r3, 0x3e000000
+0x54001246bbc00100 nop                           ; fmul rf9, r0, rf4
+0x54001286bbc40140 nop                           ; fmul rf10, r1, rf5
+0x55e030c6bbf00025 nop                           ; fmul r3, r4, 0x3e000000
+0x540012c6bbc80180 nop                           ; fmul rf11, r2, rf6
+0x54001306bbcc01c0 nop                           ; fmul rf12, r3, rf7
+0x3c2031873583e24a vfpack tlb, rf9, rf10         ; nop                         ; thrsw
+0x3c0031873583e2cc vfpack tlb, rf11, rf12        ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX prog 11/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (0x00000000 / 0.000000)
+0x3c402183bc805000 ldvpmv_in rf3, r5             ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c402184bc805000 ldvpmv_in rf4, r5             ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402185bc805000 ldvpmv_in rf5, r5             ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c402186bc805000 ldvpmv_in rf6, r5             ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x3d902187bc805000 ldvpmv_in rf7, r5             ; nop                         ; ldunifrf.r0 (0x00000005 / 0.000000)
+0x3d906188bc800000 ldvpmv_in rf8, r0             ; nop                         ; ldunifrf.r1 (0x00000006 / 0.000000)
+0x3d90a189bc801000 ldvpmv_in rf9, r1             ; nop                         ; ldunifrf.r2 (0x00000007 / 0.000000)
+0x3d90e18abc802000 ldvpmv_in rf10, r2            ; nop                         ; ldunifrf.r3 (0x00000008 / 0.000000)
+0x3d91218bbc803000 ldvpmv_in rf11, r3            ; nop                         ; ldunifrf.r4 (0x00000009 / 0.000000)
+0x3c00218cbc804000 ldvpmv_in rf12, r4            ; nop
+0x3c402180f88351c0 stvpmv r5, rf7                ; nop                         ; ldunif (vp_x_scale)
+0x3c00218dba82e180 recip rf13, rf6               ; nop
+0x54402000f8bb80c8 stvpmv r0, rf8                ; fmul r0, rf3, r5            ; ldunif (vp_y_scale)
+0x54002040f8e3124d stvpmv r1, rf9                ; fmul r1, r0, rf13
+0x54402000f8bba10a stvpmv r2, rf10               ; fmul r0, rf4, r5            ; ldunif (vp_z_scale)
+0x54002080f8e332cd stvpmv r3, rf11               ; fmul r2, r0, rf13
+0x544030c1f6b81140 ffloor r1, r1                 ; fmul r3, rf5, r5            ; ldunif (vp_z_offset)
+0x3d912180f8834300 stvpmv r4, rf12               ; nop                         ; ldunifrf.r4 (0x00000000 / 0.000000)
+0x3c003180f5839000 ftoiz r0, r1                  ; nop
+0x54003081f6cc2340 ffloor r1, r2                 ; fmul r2, r3, rf13
+0x3c002180f8804000 stvpmv r4, r0                 ; nop
+0x3c4031800582a000 fadd r0, r2, r5               ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c003183f5839000 ftoiz r3, r1                  ; nop
+0x3c402180f881d000 stvpmv r5, r3                 ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402180f8805000 stvpmv r5, r0                 ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c002180f8835340 stvpmv r5, rf13               ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX_BIN prog 11/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (vp_x_scale)
+0x3d903186bb800000 nop                           ; nop                         ; ldunifrf.r0 (0x00000000 / 0.000000)
+0x3d906183bc800000 ldvpmv_in rf3, r0             ; nop                         ; ldunifrf.r1 (0x00000001 / 0.000000)
+0x559081c4bcb810c0 ldvpmv_in rf4, r1             ; fmul rf7, rf3, r5           ; ldunifrf.r2 (0x00000002 / 0.000000)
+0x3d90e185bc802000 ldvpmv_in rf5, r2             ; nop                         ; ldunifrf.r3 (0x00000003 / 0.000000)
+0x3d912186bc803000 ldvpmv_in rf6, r3             ; nop                         ; ldunifrf.r4 (vp_y_scale)
+0x3c402188ba82e180 recip rf8, rf6                ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x54002000f89f00c4 stvpmv r0, rf3                ; fmul r0, rf4, r4
+0x54003106bbf801c8 nop                           ; fmul r4, rf7, rf8
+0x54002000f8e31108 stvpmv r1, rf4                ; fmul r0, r0, rf8
+0x3c003181f6804000 ffloor r1, r4                 ; nop
+0x3c002180f8832140 stvpmv r2, rf5                ; nop
+0x3c003184f5839000 ftoiz r4, r1                  ; nop
+0x3c002180f8833180 stvpmv r3, rf6                ; nop
+0x3c003182f6800000 ffloor r2, r0                 ; nop
+0x3c402180f8825000 stvpmv r5, r4                 ; nop                         ; ldunif (0x00000005 / 0.000000)
+0x3c003180f583a000 ftoiz r0, r2                  ; nop
+0x3c002180f8805000 stvpmv r5, r0                 ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+PGL PIPELINE_END 3 blur_down
+PGL PIPELINE_BEGIN 4 blur_up
+NIR after vk_pipeline_shader_stage_to_nir: MESA_SHADER_FRAGMENT prog 14 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0x08c52991, 0x344f953e, 0x6b3c9b2c, 0x41e2df32, 0x6ba0ab2c, 0xb50349af, 0x68e3a801, 0x614b27f8}
+name: 
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+origin_upper_left: true
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec2 v_uv (VARYING_SLOT_VAR0.xy, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none vec4 v_col (VARYING_SLOT_VAR1.xyzw, 0, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    decl_var  INTERP_MODE_NONE none vec2 h
+    decl_var  INTERP_MODE_NONE none vec4 s
+    decl_var  INTERP_MODE_NONE none vec4 t
+    block b0:    // preds:
+    32      %0 = deref_var &p (push_const P)
+    32      %1 = deref_struct &%0->a (push_const vec4)  // &p.a
+    32x4    %2 = @load_deref (%1) (access=none)
+    32x2    %3 = vec2 %2.x, %2.y
+    32      %4 = deref_var &h (function_temp vec2)
+                 @store_deref (%4, %3) (wrmask=xy, access=none)
+    32      %5 = deref_var &tex (uniform sampler2D)
+    32      %6 = deref_var &tex (uniform sampler2D)
+    32      %8 = deref_var &v_uv (shader_in vec2)
+    32x2    %9 = @load_deref (%8) (access=none)
+    32     %10 = deref_var &h (function_temp vec2)
+    32x2   %13 = @load_deref (%10) (access=none)
+    32     %15 = fneg %13.x
+    32     %16 = load_const (0x40000000 = 2.000000)
+    32     %17 = fmul %15, %16 (2.000000)
+    32     %18 = load_const (0x00000000 = 0.000000)
+    32x2   %19 = vec2 %17, %18 (0x0)
+    32x2   %20 = fadd %9, %19
+    32x4   %25 = (float32)tex %5 (texture_deref), %6 (sampler_deref), %20 (coord), 2D
+    32     %26 = deref_var &s (function_temp vec4)
+                 @store_deref (%26, %25) (wrmask=xyzw, access=none)
+    32     %27 = deref_var &tex (uniform sampler2D)
+    32     %28 = deref_var &tex (uniform sampler2D)
+    32     %30 = deref_var &v_uv (shader_in vec2)
+    32x2   %31 = @load_deref (%30) (access=none)
+    32     %32 = deref_var &h (function_temp vec2)
+    32x2   %35 = @load_deref (%32) (access=none)
+    32     %37 = load_const (0x40000000 = 2.000000)
+    32     %38 = fmul %35.x, %37 (2.000000)
+    32     %39 = load_const (0x00000000 = 0.000000)
+    32x2   %40 = vec2 %38, %39 (0x0)
+    32x2   %41 = fadd %31, %40
+    32x4   %46 = (float32)tex %27 (texture_deref), %28 (sampler_deref), %41 (coord), 2D
+    32     %47 = deref_var &s (function_temp vec4)
+    32x4   %48 = @load_deref (%47) (access=none)
+    32x4   %49 = fadd %48, %46
+    32     %50 = deref_var &s (function_temp vec4)
+                 @store_deref (%50, %49) (wrmask=xyzw, access=none)
+    32     %51 = deref_var &tex (uniform sampler2D)
+    32     %52 = deref_var &tex (uniform sampler2D)
+    32     %54 = deref_var &v_uv (shader_in vec2)
+    32x2   %55 = @load_deref (%54) (access=none)
+    32     %56 = deref_var &h (function_temp vec2)
+    32x2   %59 = @load_deref (%56) (access=none)
+    32     %61 = fneg %59.y
+    32     %62 = load_const (0x40000000 = 2.000000)
+    32     %63 = fmul %61, %62 (2.000000)
+    32     %64 = load_const (0x00000000 = 0.000000)
+    32x2   %65 = vec2 %64 (0x0), %63
+    32x2   %66 = fadd %55, %65
+    32x4   %71 = (float32)tex %51 (texture_deref), %52 (sampler_deref), %66 (coord), 2D
+    32     %72 = deref_var &s (function_temp vec4)
+    32x4   %73 = @load_deref (%72) (access=none)
+    32x4   %74 = fadd %73, %71
+    32     %75 = deref_var &s (function_temp vec4)
+                 @store_deref (%75, %74) (wrmask=xyzw, access=none)
+    32     %76 = deref_var &tex (uniform sampler2D)
+    32     %77 = deref_var &tex (uniform sampler2D)
+    32     %79 = deref_var &v_uv (shader_in vec2)
+    32x2   %80 = @load_deref (%79) (access=none)
+    32     %81 = deref_var &h (function_temp vec2)
+    32x2   %84 = @load_deref (%81) (access=none)
+    32     %86 = load_const (0x40000000 = 2.000000)
+    32     %87 = fmul %84.y, %86 (2.000000)
+    32     %88 = load_const (0x00000000 = 0.000000)
+    32x2   %89 = vec2 %88 (0x0), %87
+    32x2   %90 = fadd %80, %89
+    32x4   %95 = (float32)tex %76 (texture_deref), %77 (sampler_deref), %90 (coord), 2D
+    32     %96 = deref_var &s (function_temp vec4)
+    32x4   %97 = @load_deref (%96) (access=none)
+    32x4   %98 = fadd %97, %95
+    32     %99 = deref_var &s (function_temp vec4)
+                 @store_deref (%99, %98) (wrmask=xyzw, access=none)
+    32    %100 = deref_var &tex (uniform sampler2D)
+    32    %101 = deref_var &tex (uniform sampler2D)
+    32    %103 = deref_var &v_uv (shader_in vec2)
+    32x2  %104 = @load_deref (%103) (access=none)
+    32    %105 = deref_var &h (function_temp vec2)
+    32x2  %108 = @load_deref (%105) (access=none)
+    32    %110 = fneg %108.x
+    32    %111 = deref_var &h (function_temp vec2)
+    32x2  %114 = @load_deref (%111) (access=none)
+    32x2  %116 = vec2 %110, %114.y
+    32x2  %117 = fadd %104, %116
+    32x4  %122 = (float32)tex %100 (texture_deref), %101 (sampler_deref), %117 (coord), 2D
+    32    %123 = deref_var &t (function_temp vec4)
+                 @store_deref (%123, %122) (wrmask=xyzw, access=none)
+    32    %124 = deref_var &tex (uniform sampler2D)
+    32    %125 = deref_var &tex (uniform sampler2D)
+    32    %127 = deref_var &v_uv (shader_in vec2)
+    32x2  %128 = @load_deref (%127) (access=none)
+    32    %129 = deref_var &h (function_temp vec2)
+    32x2  %132 = @load_deref (%129) (access=none)
+    32    %134 = deref_var &h (function_temp vec2)
+    32x2  %137 = @load_deref (%134) (access=none)
+    32x2  %139 = vec2 %132.x, %137.y
+    32x2  %140 = fadd %128, %139
+    32x4  %145 = (float32)tex %124 (texture_deref), %125 (sampler_deref), %140 (coord), 2D
+    32    %146 = deref_var &t (function_temp vec4)
+    32x4  %147 = @load_deref (%146) (access=none)
+    32x4  %148 = fadd %147, %145
+    32    %149 = deref_var &t (function_temp vec4)
+                 @store_deref (%149, %148) (wrmask=xyzw, access=none)
+    32    %150 = deref_var &tex (uniform sampler2D)
+    32    %151 = deref_var &tex (uniform sampler2D)
+    32    %153 = deref_var &v_uv (shader_in vec2)
+    32x2  %154 = @load_deref (%153) (access=none)
+    32    %155 = deref_var &h (function_temp vec2)
+    32x2  %158 = @load_deref (%155) (access=none)
+    32    %160 = fneg %158.x
+    32    %161 = deref_var &h (function_temp vec2)
+    32x2  %164 = @load_deref (%161) (access=none)
+    32    %166 = fneg %164.y
+    32x2  %167 = vec2 %160, %166
+    32x2  %168 = fadd %154, %167
+    32x4  %173 = (float32)tex %150 (texture_deref), %151 (sampler_deref), %168 (coord), 2D
+    32    %174 = deref_var &t (function_temp vec4)
+    32x4  %175 = @load_deref (%174) (access=none)
+    32x4  %176 = fadd %175, %173
+    32    %177 = deref_var &t (function_temp vec4)
+                 @store_deref (%177, %176) (wrmask=xyzw, access=none)
+    32    %178 = deref_var &tex (uniform sampler2D)
+    32    %179 = deref_var &tex (uniform sampler2D)
+    32    %181 = deref_var &v_uv (shader_in vec2)
+    32x2  %182 = @load_deref (%181) (access=none)
+    32    %183 = deref_var &h (function_temp vec2)
+    32x2  %186 = @load_deref (%183) (access=none)
+    32    %188 = deref_var &h (function_temp vec2)
+    32x2  %191 = @load_deref (%188) (access=none)
+    32    %193 = fneg %191.y
+    32x2  %194 = vec2 %186.x, %193
+    32x2  %195 = fadd %182, %194
+    32x4  %200 = (float32)tex %178 (texture_deref), %179 (sampler_deref), %195 (coord), 2D
+    32    %201 = deref_var &t (function_temp vec4)
+    32x4  %202 = @load_deref (%201) (access=none)
+    32x4  %203 = fadd %202, %200
+    32    %204 = deref_var &t (function_temp vec4)
+                 @store_deref (%204, %203) (wrmask=xyzw, access=none)
+    32    %205 = deref_var &s (function_temp vec4)
+    32x4  %206 = @load_deref (%205) (access=none)
+    32    %207 = deref_var &t (function_temp vec4)
+    32x4  %208 = @load_deref (%207) (access=none)
+    32    %209 = load_const (0x40000000 = 2.000000)
+    32x4  %210 = fmul %208, %209 (2.000000).xxxx
+    32x4  %211 = fadd %206, %210
+    32    %212 = load_const (0x3daaaaab = 0.083333)
+    32x4  %213 = fmul %211, %212 (0.083333).xxxx
+    32    %214 = deref_var &v_col (shader_in vec4)
+    32x4  %215 = @load_deref (%214) (access=none)
+    32x4  %216 = fmul %213, %215
+    32    %217 = deref_var &o (shader_out vec4)
+                 @store_deref (%217, %216) (wrmask=xyzw, access=none)
+                 // succs: b1
+    block b1:
+}
+
+Just before v3d_compile: MESA_SHADER_FRAGMENT prog 14 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0x08c52991, 0x344f953e, 0x6b3c9b2c, 0x41e2df32, 0x6ba0ab2c, 0xb50349af, 0x68e3a801, 0x614b27f8}
+name: 
+num_textures: 1
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:    // preds:
+    32    %406 = load_const (0x00000000)
+    32x4  %421 = @load_uniform (%406 (0x0)) (access=none, base=0, range=16, dest_type=uint32)  // tex
+    32    %407 = deref_var &v_uv (shader_in float)
+    32    %422 = load_const (0x00000000)
+    32    %423 = @load_input (%422 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32    %409 = deref_var &v_uv#0 (shader_in float)
+    32    %424 = load_const (0x00000000)
+    32    %425 = @load_input (%424 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32     %15 = fneg %421.x
+    32     %16 = load_const (0x40000000 = 2.000000)
+    32    %401 = fmul %421.x, %16 (2.000000)
+    32    %402 = fneg %401
+    32    %220 = fadd %423, %402
+    32x2  %222 = vec2 %220, %425
+    32x4   %25 = (float32)tex %222 (coord), 0 (texture), 2 (sampler), 2D
+    32    %223 = fadd %423, %401
+    32x2  %225 = vec2 %223, %425
+    32x4   %46 = (float32)tex %225 (coord), 0 (texture), 2 (sampler), 2D
+    32    %226 = fadd %25.x, %46.x
+    32    %227 = fadd %25.y, %46.y
+    32    %228 = fadd %25.z, %46.z
+    32    %229 = fadd %25.w, %46.w
+    32     %61 = fneg %421.y
+    32    %398 = fmul %421.y, %16 (2.000000)
+    32    %399 = fneg %398
+    32    %232 = fadd %425, %399
+    32x2  %233 = vec2 %423, %232
+    32x4   %71 = (float32)tex %233 (coord), 0 (texture), 2 (sampler), 2D
+    32    %234 = fadd %226, %71.x
+    32    %235 = fadd %227, %71.y
+    32    %236 = fadd %228, %71.z
+    32    %237 = fadd %229, %71.w
+    32    %240 = fadd %425, %398
+    32x2  %241 = vec2 %423, %240
+    32x4   %95 = (float32)tex %241 (coord), 0 (texture), 2 (sampler), 2D
+    32    %242 = fadd %234, %95.x
+    32    %243 = fadd %235, %95.y
+    32    %244 = fadd %236, %95.z
+    32    %245 = fadd %237, %95.w
+    32    %247 = fadd %423, %15
+    32    %248 = fadd %425, %421.y
+    32x2  %249 = vec2 %247, %248
+    32x4  %122 = (float32)tex %249 (coord), 0 (texture), 2 (sampler), 2D
+    32    %250 = fadd %423, %421.x
+    32x2  %252 = vec2 %250, %248
+    32x4  %145 = (float32)tex %252 (coord), 0 (texture), 2 (sampler), 2D
+    32    %253 = fadd %122.x, %145.x
+    32    %254 = fadd %122.y, %145.y
+    32    %255 = fadd %122.z, %145.z
+    32    %256 = fadd %122.w, %145.w
+    32    %259 = fadd %425, %61
+    32x2  %260 = vec2 %247, %259
+    32x4  %173 = (float32)tex %260 (coord), 0 (texture), 2 (sampler), 2D
+    32    %261 = fadd %253, %173.x
+    32    %262 = fadd %254, %173.y
+    32    %263 = fadd %255, %173.z
+    32    %264 = fadd %256, %173.w
+    32x2  %268 = vec2 %250, %259
+    32x4  %200 = (float32)tex %268 (coord), 0 (texture), 2 (sampler), 2D
+    32    %269 = fadd %261, %200.x
+    32    %270 = fadd %262, %200.y
+    32    %271 = fadd %263, %200.z
+    32    %272 = fadd %264, %200.w
+    32    %274 = fmul %269, %16 (2.000000)
+    32    %275 = fmul %270, %16 (2.000000)
+    32    %276 = fmul %271, %16 (2.000000)
+    32    %277 = fmul %272, %16 (2.000000)
+    32    %279 = fadd %242, %274
+    32    %280 = fadd %243, %275
+    32    %281 = fadd %244, %276
+    32    %282 = fadd %245, %277
+    32    %212 = load_const (0x3daaaaab = 0.083333)
+    32    %284 = fmul %279, %212 (0.083333)
+    32    %285 = fmul %280, %212 (0.083333)
+    32    %286 = fmul %281, %212 (0.083333)
+    32    %287 = fmul %282, %212 (0.083333)
+    32    %412 = deref_var &v_col (shader_in float)
+    32    %426 = load_const (0x00000000)
+    32    %427 = @load_input (%426 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %414 = deref_var &v_col#1 (shader_in float)
+    32    %428 = load_const (0x00000000)
+    32    %429 = @load_input (%428 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %416 = deref_var &v_col#2 (shader_in float)
+    32    %430 = load_const (0x00000000)
+    32    %431 = @load_input (%430 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %418 = deref_var &v_col#3 (shader_in float)
+    32    %432 = load_const (0x00000000)
+    32    %433 = @load_input (%432 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %289 = fmul %284, %427
+    32    %290 = fmul %285, %429
+    32    %291 = fmul %286, %431
+    32    %292 = fmul %287, %433
+    32    %219 = deref_var &o (shader_out vec4)
+    32x4  %396 = vec4 %289, %290, %291, %292
+    32    %434 = load_const (0x00000000)
+                 @store_output (%396, %434 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                 // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 14/0 NIR:
+shader: MESA_SHADER_FRAGMENT
+source_blake3: {0x08c52991, 0x344f953e, 0x6b3c9b2c, 0x41e2df32, 0x6ba0ab2c, 0xb50349af, 0x68e3a801, 0x614b27f8}
+name: 
+num_textures: 1
+inputs_read: 32-33
+outputs_written: 4
+api_subgroup_size: 16
+max_subgroup_size: 16
+min_subgroup_size: 16
+bit_sizes_float: 0x20
+bit_sizes_int: 0x20
+separate_shader: true
+known_interpolation_qualifiers: true
+flrp_lowered: true
+needs_coarse_quad_helper_invocations: true
+origin_upper_left: true
+inputs: 2
+outputs: 1
+uniforms: 16
+decl_var uniform INTERP_MODE_NONE restrict sampler2D tex (~0, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv (VARYING_SLOT_VAR0.x, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_uv#0 (VARYING_SLOT_VAR0.y, 0, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col (VARYING_SLOT_VAR1.x, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#1 (VARYING_SLOT_VAR1.y, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#2 (VARYING_SLOT_VAR1.z, 1, 0)
+decl_var shader_in INTERP_MODE_NONE none float v_col#3 (VARYING_SLOT_VAR1.w, 1, 0)
+decl_var shader_out INTERP_MODE_NONE none vec4 o (FRAG_RESULT_DATA0.xyzw, 0, 0)
+decl_var push_const INTERP_MODE_NONE none P p
+decl_function main () (entrypoint)
+
+impl main {
+    block b0:   // preds:
+    32     %0 = load_const (0x00000000)
+    32     %4 = @load_input (%0 (0x0)) (base=0, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32     %7 = @load_input (%0 (0x0)) (base=0, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // v_uv
+    32     %9 = load_const (0x40000000 = 2.000000)
+    32x4   %1 = @load_uniform (%0 (0x0)) (access=none, base=0, range=16, dest_type=uint32)  // tex
+    32    %10 = fmul %1.x, %9 (2.000000)
+    32    %43 = fadd %4, %1.x
+    32    %96 = fsub %4, %1.x
+    32    %40 = fadd %7, %1.y
+    32    %23 = fmul %1.y, %9 (2.000000)
+    32    %95 = fsub %7, %1.y
+    32    %15 = fadd %4, %10
+    32    %98 = fsub %4, %10
+    32x2  %41 = vec2 %96, %40
+    32x2  %44 = vec2 %43, %40
+    32    %97 = fsub %7, %23
+    32x2  %51 = vec2 %96, %95
+    32x2  %16 = vec2 %15, %7
+    32x2  %13 = vec2 %98, %7
+    32x4  %42 = (float32)tex %41 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x4  %45 = (float32)tex %44 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32    %32 = fadd %7, %23
+    32x2  %57 = vec2 %43, %95
+    32x2  %26 = vec2 %4, %97
+    32x4  %52 = (float32)tex %51 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x2  %33 = vec2 %4, %32
+    32x4  %17 = (float32)tex %16 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x4  %14 = (float32)tex %13 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x4  %58 = (float32)tex %57 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x4  %27 = (float32)tex %26 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32x4  %34 = (float32)tex %33 (coord), 0 (texture), 2 (sampler), skip_helpers, 2D
+    32    %46 = fadd %42.x, %45.x
+    32    %47 = fadd %42.y, %45.y
+    32    %48 = fadd %42.z, %45.z
+    32    %49 = fadd %42.w, %45.w
+    32    %53 = fadd %46, %52.x
+    32    %54 = fadd %47, %52.y
+    32    %55 = fadd %48, %52.z
+    32    %56 = fadd %49, %52.w
+    32    %59 = fadd %53, %58.x
+    32    %60 = fadd %54, %58.y
+    32    %61 = fadd %55, %58.z
+    32    %62 = fadd %56, %58.w
+    32    %18 = fadd %14.x, %17.x
+    32    %19 = fadd %14.y, %17.y
+    32    %20 = fadd %14.z, %17.z
+    32    %21 = fadd %14.w, %17.w
+    32    %28 = fadd %18, %27.x
+    32    %29 = fadd %19, %27.y
+    32    %30 = fadd %20, %27.z
+    32    %31 = fadd %21, %27.w
+    32    %63 = fmul %59, %9 (2.000000)
+    32    %64 = fmul %60, %9 (2.000000)
+    32    %65 = fmul %61, %9 (2.000000)
+    32    %66 = fmul %62, %9 (2.000000)
+    32    %35 = fadd %28, %34.x
+    32    %36 = fadd %29, %34.y
+    32    %37 = fadd %30, %34.z
+    32    %38 = fadd %31, %34.w
+    32    %67 = fadd %35, %63
+    32    %68 = fadd %36, %64
+    32    %69 = fadd %37, %65
+    32    %70 = fadd %38, %66
+    32    %78 = @load_input (%0 (0x0)) (base=1, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %81 = @load_input (%0 (0x0)) (base=1, range=1, component=1, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %84 = @load_input (%0 (0x0)) (base=1, range=1, component=2, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %87 = @load_input (%0 (0x0)) (base=1, range=1, component=3, dest_type=float32, io location=VARYING_SLOT_VAR1 slots=1)  // v_col
+    32    %71 = load_const (0x3daaaaab = 0.083333)
+    32    %72 = fmul %67, %71 (0.083333)
+    32    %73 = fmul %68, %71 (0.083333)
+    32    %74 = fmul %69, %71 (0.083333)
+    32    %75 = fmul %70, %71 (0.083333)
+    32    %88 = fmul %72, %78
+    32    %89 = fmul %73, %81
+    32    %90 = fmul %74, %84
+    32    %91 = fmul %75, %87
+    32x4  %93 = vec4 %88, %89, %90, %91
+                @store_output (%93, %0 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // o
+                // succs: b1
+    block b1:
+}
+
+MESA_SHADER_FRAGMENT prog 14/0 pre-opt VIR:
+BLOCK 0:
+msf t0
+mov t1, rf0
+mov t2, rf1
+mov t3, rf2
+nop t4; ldvary.rf0
+mov t5, r5
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+mov t9, r5
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+mov t13, r5
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+mov t17, r5
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+mov t21, r5
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+mov t25, r5
+fmul t26, t24, t1
+fadd t27, t26, r5
+nop t28; ldunif (0x00000000 / 0.000000)
+mov t29, t7
+mov t30, t11
+nop t31; ldunif (0x40000000 / 2.000000)
+nop t32; ldunif (push[0])
+nop t33; ldunif (push[1])
+nop t34; ldunif (push[2])
+nop t35; ldunif (push[3])
+fmul t36, t32, t31
+fadd t37, t29, t32
+fsub t38, t29, t32
+fadd t39, t30, t33
+fmul t40, t33, t31
+fsub t41, t30, t33
+fadd t42, t29, t36
+fsub t43, t29, t36
+mov t44, t38
+mov t45, t39
+mov t46, t37
+mov t47, t39
+fsub t48, t30, t40
+mov t49, t38
+mov t50, t41
+mov t51, t42
+mov t52, t30
+mov t53, t43
+mov t54, t30
+mov tmut, t45
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t44
+nop null; thrsw
+nop t55; ldtmu.rf0
+mov t56, t55
+nop t57; ldtmu.rf0
+mov t58, t57
+nop t59; ldtmu.rf0
+mov t60, t59
+nop t61; ldtmu.rf0
+mov t62, t61
+mov tmut, t47
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t46
+fadd t63, t30, t40
+mov t64, t37
+mov t65, t41
+mov t66, t29
+mov t67, t48
+nop null; thrsw
+nop t68; ldtmu.rf0
+mov t69, t68
+nop t70; ldtmu.rf0
+mov t71, t70
+nop t72; ldtmu.rf0
+mov t73, t72
+nop t74; ldtmu.rf0
+mov t75, t74
+mov tmut, t50
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t49
+mov t76, t29
+mov t77, t63
+nop null; thrsw
+nop t78; ldtmu.rf0
+mov t79, t78
+nop t80; ldtmu.rf0
+mov t81, t80
+nop t82; ldtmu.rf0
+mov t83, t82
+nop t84; ldtmu.rf0
+mov t85, t84
+mov tmut, t52
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t51
+nop null; thrsw
+nop t86; ldtmu.rf0
+mov t87, t86
+nop t88; ldtmu.rf0
+mov t89, t88
+nop t90; ldtmu.rf0
+mov t91, t90
+nop t92; ldtmu.rf0
+mov t93, t92
+mov tmut, t54
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t53
+nop null; thrsw
+nop t94; ldtmu.rf0
+mov t95, t94
+nop t96; ldtmu.rf0
+mov t97, t96
+nop t98; ldtmu.rf0
+mov t99, t98
+nop t100; ldtmu.rf0
+mov t101, t100
+mov tmut, t65
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t64
+nop null; thrsw
+nop t102; ldtmu.rf0
+mov t103, t102
+nop t104; ldtmu.rf0
+mov t105, t104
+nop t106; ldtmu.rf0
+mov t107, t106
+nop t108; ldtmu.rf0
+mov t109, t108
+mov tmut, t67
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t66
+nop null; thrsw
+nop t110; ldtmu.rf0
+mov t111, t110
+nop t112; ldtmu.rf0
+mov t113, t112
+nop t114; ldtmu.rf0
+mov t115, t114
+nop t116; ldtmu.rf0
+mov t117, t116
+mov tmut, t77
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t76
+fadd t118, t56, t69
+fadd t119, t58, t71
+fadd t120, t60, t73
+fadd t121, t62, t75
+fadd t122, t118, t79
+fadd t123, t119, t81
+fadd t124, t120, t83
+fadd t125, t121, t85
+fadd t126, t122, t103
+fadd t127, t123, t105
+fadd t128, t124, t107
+fadd t129, t125, t109
+fadd t130, t95, t87
+fadd t131, t97, t89
+fadd t132, t99, t91
+fadd t133, t101, t93
+fadd t134, t130, t111
+fadd t135, t131, t113
+fadd t136, t132, t115
+fadd t137, t133, t117
+fmul t138, t126, t31
+fmul t139, t127, t31
+fmul t140, t128, t31
+fmul t141, t129, t31
+nop null; thrsw
+nop t142; ldtmu.rf0
+mov t143, t142
+nop t144; ldtmu.rf0
+mov t145, t144
+nop t146; ldtmu.rf0
+mov t147, t146
+nop t148; ldtmu.rf0
+mov t149, t148
+fadd t150, t134, t143
+fadd t151, t135, t145
+fadd t152, t136, t147
+fadd t153, t137, t149
+fadd t154, t150, t138
+fadd t155, t151, t139
+fadd t156, t152, t140
+fadd t157, t153, t141
+mov t158, t15
+mov t159, t19
+mov t160, t23
+mov t161, t27
+nop t162; ldunif (0x3daaaaab / 0.083333)
+fmul t163, t154, t162
+fmul t164, t155, t162
+fmul t165, t156, t162
+fmul t166, t157, t162
+fmul t167, t163, t158
+fmul t168, t164, t159
+fmul t169, t165, t160
+fmul t170, t166, t161
+mov t171, t167
+mov t172, t168
+mov t173, t169
+mov t174, t170
+mov t175, t171
+mov t176, t172
+mov t177, t173
+mov t178, t174
+nop null; thrsw
+vfpack tlb, t175, t176
+vfpack tlb, t177, t178
+
+MESA_SHADER_FRAGMENT prog 14/0 VIR:
+BLOCK 0:
+mov t1, rf0
+nop t4; ldvary.rf0
+fmul t6, t4, t1
+fadd t7, t6, r5
+nop t8; ldvary.rf0
+fmul t10, t8, t1
+fadd t11, t10, r5
+nop t12; ldvary.rf0
+fmul t14, t12, t1
+fadd t15, t14, r5
+nop t16; ldvary.rf0
+fmul t18, t16, t1
+fadd t19, t18, r5
+nop t20; ldvary.rf0
+fmul t22, t20, t1
+fadd t23, t22, r5
+nop t24; ldvary.rf0
+fmul t26, t24, t1
+fadd t27, t26, r5
+nop t32; ldunif (push[0])
+nop t33; ldunif (push[1])
+fmul t36, t32, 2.000000
+fadd t37, t7, t32
+fsub t38, t7, t32
+fadd t39, t11, t33
+fmul t40, t33, 2.000000
+fsub t41, t11, t33
+fadd t42, t7, t36
+fsub t43, t7, t36
+fsub t48, t11, t40
+mov tmut, t39
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t38
+nop null; thrsw
+nop t55; ldtmu.rf0
+nop t57; ldtmu.rf0
+nop t59; ldtmu.rf0
+nop t61; ldtmu.rf0
+mov tmut, t39
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t37
+fadd t63, t11, t40
+nop null; thrsw
+nop t68; ldtmu.rf0
+nop t70; ldtmu.rf0
+nop t72; ldtmu.rf0
+nop t74; ldtmu.rf0
+mov tmut, t41
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t38
+nop null; thrsw
+nop t78; ldtmu.rf0
+nop t80; ldtmu.rf0
+nop t82; ldtmu.rf0
+nop t84; ldtmu.rf0
+mov tmut, t11
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t42
+nop null; thrsw
+nop t86; ldtmu.rf0
+nop t88; ldtmu.rf0
+nop t90; ldtmu.rf0
+nop t92; ldtmu.rf0
+mov tmut, t11
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t43
+nop null; thrsw
+nop t94; ldtmu.rf0
+nop t96; ldtmu.rf0
+nop t98; ldtmu.rf0
+nop t100; ldtmu.rf0
+mov tmut, t41
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t37
+nop null; thrsw
+nop t102; ldtmu.rf0
+nop t104; ldtmu.rf0
+nop t106; ldtmu.rf0
+nop t108; ldtmu.rf0
+mov tmut, t48
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t7
+nop null; thrsw
+nop t110; ldtmu.rf0
+nop t112; ldtmu.rf0
+nop t114; ldtmu.rf0
+nop t116; ldtmu.rf0
+mov tmut, t63
+nop null; wrtmuc (tex[0].p0 | 0xf)
+nop null; wrtmuc (tex[2].p1 | 0x5)
+mov tmus, t7
+fadd t118, t55, t68
+fadd t119, t57, t70
+fadd t120, t59, t72
+fadd t121, t61, t74
+fadd t122, t118, t78
+fadd t123, t119, t80
+fadd t124, t120, t82
+fadd t125, t121, t84
+fadd t126, t122, t102
+fadd t127, t123, t104
+fadd t128, t124, t106
+fadd t129, t125, t108
+fadd t130, t94, t86
+fadd t131, t96, t88
+fadd t132, t98, t90
+fadd t133, t100, t92
+fadd t134, t130, t110
+fadd t135, t131, t112
+fadd t136, t132, t114
+fadd t137, t133, t116
+fmul t138, t126, 2.000000
+fmul t139, t127, 2.000000
+fmul t140, t128, 2.000000
+fmul t141, t129, 2.000000
+nop null; thrsw
+nop t142; ldtmu.rf0
+nop t144; ldtmu.rf0
+nop t146; ldtmu.rf0
+nop t148; ldtmu.rf0
+fadd t150, t134, t142
+fadd t151, t135, t144
+fadd t152, t136, t146
+fadd t153, t137, t148
+fadd t154, t150, t138
+fadd t155, t151, t139
+fadd t156, t152, t140
+fadd t157, t153, t141
+nop t162; ldunif (0x3daaaaab / 0.083333)
+fmul t163, t154, t162
+fmul t164, t155, t162
+fmul t165, t156, t162
+fmul t166, t157, t162
+fmul t167, t163, t15
+fmul t168, t164, t19
+fmul t169, t165, t23
+fmul t170, t166, t27
+nop null; thrsw
+vfpack tlb, t167, t168
+vfpack tlb, t169, t170
+
+MESA_SHADER_FRAGMENT prog 14/0 QPU:
+0x3d103186bb800000 nop                           ; nop                         ; ldvary.r0
+0x5510b046bbc00000 nop                           ; fmul r1, r0, rf0            ; ldvary.r2
+0x551120c305ca9000 fadd rf3, r1, r5              ; fmul r3, r2, rf0            ; ldvary.r4
+0x5510600405d2b000 fadd rf4, r3, r5              ; fmul r0, r4, rf0            ; ldvary.r1
+0x5510e08505c68000 fadd rf5, r0, r5              ; fmul r2, r1, rf0            ; ldvary.r3
+0x5510210605cea000 fadd rf6, r2, r5              ; fmul r4, r3, rf0            ; ldvary.r0
+0x5590a04705c2c000 fadd rf7, r4, r5              ; fmul r1, r0, rf0            ; ldunifrf.r2 (push[0])
+0x3d90e18a458160c0 fsub rf10, rf3, r2            ; nop                         ; ldunifrf.r3 (push[1])
+0x3e40218b05833100 fadd rf11, r3, rf4            ; nop                         ; wrtmuc (tex[0].p0 | 0xf)
+0x55e0210905eb20e9 fadd rf9, r2, rf3             ; fmul r4, r2, 0x40000000
+0x3e403886bbf802c0 nop                           ; mov tmut, rf11              ; wrtmuc (tex[2].p1 | 0x5)
+0x55e0030805ee9029 fadd rf8, r1, r5              ; fmul rf12, r3, 0x40000000
+0x3c20284d45fde10a fsub rf13, rf4, r3            ; mov tmus, rf10              ; thrsw
+0x3c00218e058340c0 fadd rf14, r4, rf3            ; nop
+0x3c00218f458260c0 fsub rf15, rf3, r4            ; nop
+0x3c8461904583e10c fsub rf16, rf4, rf12          ; nop                         ; ldtmu.rf17
+0x3c84a1950583e10c fadd rf21, rf4, rf12          ; nop                         ; ldtmu.rf18
+0x3e403886bbf802c0 nop                           ; mov tmut, rf11              ; wrtmuc (tex[0].p0 | 0xf)
+0x3c84f186bb800000 nop                           ; nop                         ; ldtmu.rf19
+0x3e603186bb800000 nop                           ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c853186bb800000 nop                           ; nop                         ; ldtmu.rf20
+0x3c003846bbf80240 nop                           ; mov tmus, rf9
+0x3c85b186bb800000 nop                           ; nop                         ; ldtmu.rf22
+0x3c85f186bb800000 nop                           ; nop                         ; ldtmu.rf23
+0x3e403886bbf80340 nop                           ; mov tmut, rf13              ; wrtmuc (tex[0].p0 | 0xf)
+0x3c863186bb800000 nop                           ; nop                         ; ldtmu.rf24
+0x3e603186bb800000 nop                           ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c867186bb800000 nop                           ; nop                         ; ldtmu.rf25
+0x3c003846bbf80280 nop                           ; mov tmus, rf10
+0x3c86b186bb800000 nop                           ; nop                         ; ldtmu.rf26
+0x3c86f186bb800000 nop                           ; nop                         ; ldtmu.rf27
+0x3e403886bbf80100 nop                           ; mov tmut, rf4               ; wrtmuc (tex[0].p0 | 0xf)
+0x3c873186bb800000 nop                           ; nop                         ; ldtmu.rf28
+0x3e603186bb800000 nop                           ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c877186bb800000 nop                           ; nop                         ; ldtmu.rf29
+0x3c003846bbf80380 nop                           ; mov tmus, rf14
+0x3c87b186bb800000 nop                           ; nop                         ; ldtmu.rf30
+0x3e403886bbf80100 nop                           ; mov tmut, rf4               ; wrtmuc (tex[0].p0 | 0xf)
+0x3c87f186bb800000 nop                           ; nop                         ; ldtmu.rf31
+0x3c803186bb800000 nop                           ; nop                         ; ldtmu.rf0
+0x3e603186bb800000 nop                           ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c807186bb800000 nop                           ; nop                         ; ldtmu.rf1
+0x3c003846bbf803c0 nop                           ; mov tmus, rf15
+0x3e403886bbf80340 nop                           ; mov tmut, rf13              ; wrtmuc (tex[0].p0 | 0xf)
+0x3c80b186bb800000 nop                           ; nop                         ; ldtmu.rf2
+0x3c813186bb800000 nop                           ; nop                         ; ldtmu.rf4
+0x3c82b186bb800000 nop                           ; nop                         ; ldtmu.rf10
+0x3e603186bb800000 nop                           ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c82f186bb800000 nop                           ; nop                         ; ldtmu.rf11
+0x3c003846bbf80240 nop                           ; mov tmus, rf9
+0x3c833186bb800000 nop                           ; nop                         ; ldtmu.rf12
+0x3c837186bb800000 nop                           ; nop                         ; ldtmu.rf13
+0x3e403886bbf80400 nop                           ; mov tmut, rf16              ; wrtmuc (tex[0].p0 | 0xf)
+0x3c83a1900583e497 fadd rf16, rf18, rf23         ; nop                         ; ldtmu.rf14
+0x3e6021920583e519 fadd rf18, rf20, rf25         ; nop                         ; thrsw; wrtmuc (tex[2].p1 | 0x5)
+0x3c83e1990583e09e fadd rf25, rf2, rf30          ; nop                         ; ldtmu.rf15
+0x3c003846bbf800c0 nop                           ; mov tmus, rf3
+0x3c9031840583e456 fadd r4, rf17, rf22           ; nop                         ; ldtmu.r0
+0x3c9061910583e4d8 fadd rf17, rf19, rf24         ; nop                         ; ldtmu.r1
+0x3e403886bbf80540 nop                           ; mov tmut, rf21              ; wrtmuc (tex[0].p0 | 0xf)
+0x3c90b18405834680 fadd r4, r4, rf26             ; nop                         ; ldtmu.r2
+0x3e4021930583e41b fadd rf19, rf16, rf27         ; nop                         ; wrtmuc (tex[2].p1 | 0x5)
+0x3c90e1940583e45c fadd rf20, rf17, rf28         ; nop                         ; ldtmu.r3
+0x3c0021950583e49d fadd rf21, rf18, rf29         ; nop
+0x3c00219a0583e11f fadd rf26, rf4, rf31          ; nop
+0x3c00384405fbc0cc fadd r4, r4, rf12             ; mov tmus, rf3
+0x3c00219b0583e280 fadd rf27, rf10, rf0          ; nop
+0x3c00219c0583e2c1 fadd rf28, rf11, rf1          ; nop
+0x55e0005d05f30669 fadd rf29, r0, rf25           ; fmul rf1, r4, 0x40000000
+0x3c20219e05831680 fadd rf30, r1, rf26           ; nop                         ; thrsw
+0x3c20219f058326c0 fadd rf31, r2, rf27           ; nop                         ; thrsw
+0x3c00218005833700 fadd rf0, r3, rf28            ; nop
+0x3cd021960583e353 fadd rf22, rf13, rf19         ; nop                         ; ldtmu.r0; ldunif (0x3daaaaab / 0.083333)
+0x3c90718405830740 fadd r4, r0, rf29             ; nop                         ; ldtmu.r1
+0x3c90b18005831780 fadd r0, r1, rf30             ; nop                         ; ldtmu.r2
+0x3c90f181058327c0 fadd r1, r2, rf31             ; nop                         ; ldtmu.r3
+0x3c00318205833000 fadd r2, r3, rf0              ; nop
+0x3c0021970583e50e fadd rf23, rf20, rf14         ; nop
+0x55e01086bbf805a9 nop                           ; fmul rf2, rf22, 0x40000000
+0x3c00318305834040 fadd r3, r4, rf1              ; nop
+0x3c0021980583e54f fadd rf24, rf21, rf15         ; nop
+0x55e010c6bbf805e9 nop                           ; fmul rf3, rf23, 0x40000000
+0x3c00318405830080 fadd r4, r0, rf2              ; nop
+0x55e01106bbf80629 nop                           ; fmul rf4, rf24, 0x40000000
+0x3c003180058310c0 fadd r0, r1, rf3              ; nop
+0x5400308105af2100 fadd r1, r2, rf4              ; fmul r2, r3, r5
+0x540030c6bbb00000 nop                           ; fmul r3, r4, r5
+0x54003106bba00000 nop                           ; fmul r4, r0, r5
+0x54001146bbc80140 nop                           ; fmul rf5, r2, rf5
+0x54001186bbcc0180 nop                           ; fmul rf6, r3, rf6
+0x5400300735a7e146 vfpack tlb, rf5, rf6          ; fmul r0, r1, r5
+0x540011c6bbd001c0 nop                           ; fmul rf7, r4, rf7
+0x54001206bbc00200 nop                           ; fmul rf8, r0, rf8
+0x3c2031873583e1c8 vfpack tlb, rf7, rf8          ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX prog 13/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (0x00000000 / 0.000000)
+0x3c402183bc805000 ldvpmv_in rf3, r5             ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c402184bc805000 ldvpmv_in rf4, r5             ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402185bc805000 ldvpmv_in rf5, r5             ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c402186bc805000 ldvpmv_in rf6, r5             ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x3d902187bc805000 ldvpmv_in rf7, r5             ; nop                         ; ldunifrf.r0 (0x00000005 / 0.000000)
+0x3d906188bc800000 ldvpmv_in rf8, r0             ; nop                         ; ldunifrf.r1 (0x00000006 / 0.000000)
+0x3d90a189bc801000 ldvpmv_in rf9, r1             ; nop                         ; ldunifrf.r2 (0x00000007 / 0.000000)
+0x3d90e18abc802000 ldvpmv_in rf10, r2            ; nop                         ; ldunifrf.r3 (0x00000008 / 0.000000)
+0x3d91218bbc803000 ldvpmv_in rf11, r3            ; nop                         ; ldunifrf.r4 (0x00000009 / 0.000000)
+0x3c00218cbc804000 ldvpmv_in rf12, r4            ; nop
+0x3c402180f88351c0 stvpmv r5, rf7                ; nop                         ; ldunif (vp_x_scale)
+0x3c00218dba82e180 recip rf13, rf6               ; nop
+0x54402000f8bb80c8 stvpmv r0, rf8                ; fmul r0, rf3, r5            ; ldunif (vp_y_scale)
+0x54002040f8e3124d stvpmv r1, rf9                ; fmul r1, r0, rf13
+0x54402000f8bba10a stvpmv r2, rf10               ; fmul r0, rf4, r5            ; ldunif (vp_z_scale)
+0x54002080f8e332cd stvpmv r3, rf11               ; fmul r2, r0, rf13
+0x544030c1f6b81140 ffloor r1, r1                 ; fmul r3, rf5, r5            ; ldunif (vp_z_offset)
+0x3d912180f8834300 stvpmv r4, rf12               ; nop                         ; ldunifrf.r4 (0x00000000 / 0.000000)
+0x3c003180f5839000 ftoiz r0, r1                  ; nop
+0x54003081f6cc2340 ffloor r1, r2                 ; fmul r2, r3, rf13
+0x3c002180f8804000 stvpmv r4, r0                 ; nop
+0x3c4031800582a000 fadd r0, r2, r5               ; nop                         ; ldunif (0x00000001 / 0.000000)
+0x3c003183f5839000 ftoiz r3, r1                  ; nop
+0x3c402180f881d000 stvpmv r5, r3                 ; nop                         ; ldunif (0x00000002 / 0.000000)
+0x3c402180f8805000 stvpmv r5, r0                 ; nop                         ; ldunif (0x00000003 / 0.000000)
+0x3c002180f8835340 stvpmv r5, rf13               ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+MESA_SHADER_VERTEX_BIN prog 13/0 QPU:
+0x3c403186bb800000 nop                           ; nop                         ; ldunif (vp_x_scale)
+0x3d903186bb800000 nop                           ; nop                         ; ldunifrf.r0 (0x00000000 / 0.000000)
+0x3d906183bc800000 ldvpmv_in rf3, r0             ; nop                         ; ldunifrf.r1 (0x00000001 / 0.000000)
+0x559081c4bcb810c0 ldvpmv_in rf4, r1             ; fmul rf7, rf3, r5           ; ldunifrf.r2 (0x00000002 / 0.000000)
+0x3d90e185bc802000 ldvpmv_in rf5, r2             ; nop                         ; ldunifrf.r3 (0x00000003 / 0.000000)
+0x3d912186bc803000 ldvpmv_in rf6, r3             ; nop                         ; ldunifrf.r4 (vp_y_scale)
+0x3c402188ba82e180 recip rf8, rf6                ; nop                         ; ldunif (0x00000004 / 0.000000)
+0x54002000f89f00c4 stvpmv r0, rf3                ; fmul r0, rf4, r4
+0x54003106bbf801c8 nop                           ; fmul r4, rf7, rf8
+0x54002000f8e31108 stvpmv r1, rf4                ; fmul r0, r0, rf8
+0x3c003181f6804000 ffloor r1, r4                 ; nop
+0x3c002180f8832140 stvpmv r2, rf5                ; nop
+0x3c003184f5839000 ftoiz r4, r1                  ; nop
+0x3c002180f8833180 stvpmv r3, rf6                ; nop
+0x3c003182f6800000 ffloor r2, r0                 ; nop
+0x3c402180f8825000 stvpmv r5, r4                 ; nop                         ; ldunif (0x00000005 / 0.000000)
+0x3c003180f583a000 ftoiz r0, r2                  ; nop
+0x3c002180f8805000 stvpmv r5, r0                 ; nop
+0x3c003186bb816000 vpmwt -                       ; nop
+0x3c203186bb800000 nop                           ; nop                         ; thrsw
+0x3c003186bb800000 nop                           ; nop
+0x3c003186bb800000 nop                           ; nop
+
+PGL PIPELINE_END 4 blur_up

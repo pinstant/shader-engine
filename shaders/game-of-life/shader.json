@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.game-of-life",
+  "title": "GameOfLife",
+  "version": 2,
+  "description": "Conway's Game of Life [url]https://iquilezles.org/articles/gameoflife[/url]. Buffer A contains the world and it reads/writes to itself to perform the simulation. I implemented 3 variants",
+  "source": {
+    "author": "iq",
+    "url": "https://www.shadertoy.com/view/XstGRf",
+    "retrieved": "2026-12-09",
+    "shadertoy_id": "XstGRf",
+    "fork_of": null,
+    "ai_disclosure": 0,
+    "author_name": "Inigo Quilez"
+  },
+  "license": {
+    "spdx": "MIT",
+    "class": "A",
+    "status": "confirmed",
+    "page_label": "MIT",
+    "source_header": "The MIT License / Copyright © 2016 Inigo Quilez",
+    "attribution": "\"GameOfLife\" by iq (Inigo Quilez), https://www.shadertoy.com/view/XstGRf",
+    "text": "LICENSE.txt"
+  },
+  "render": {
+    "width": 480,
+    "height": 270,
+    "upscale": "nearest"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 20,
+    "activity": 0.004,
+    "reseed_s": 900,
+    "nan": true,
+    "slow_ms": 0,
+    "seed_frames": 2
+  },
+  "passes": [
+    {
+      "name": "Buffer A",
+      "type": "buffer",
+      "file": "src/buffer-a.glsl",
+      "slot": "A",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer A",
+          "filter": "nearest",
+          "wrap": "clamp",
+          "vflip": true
+        }
+      ]
+    },
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buffer A",
+          "filter": "linear",
+          "wrap": "clamp",
+          "vflip": true
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "shader",
+    "simulation"
+  ]
+}

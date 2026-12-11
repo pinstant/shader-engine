@@ -1,0 +1,19 @@
+Iridescent Liquid Chrome
+By Pavlo Zhukov (zhukovfx.com)
+
+The source carries no licence statement. Shaders published on Shadertoy without one are under
+the site's default licence (https://www.shadertoy.com/terms):
+
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+Legal code (the licence itself): https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+Summary:                         https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+You may copy and adapt this work for non-commercial purposes only, you must credit the author
+and link to the licence, and anything you make from it must carry the same licence.
+This package may not be sold.
+
+NOT READY FOR RELEASE: the page URL and the retrieval date of this copy are not recorded
+(see ATTRIBUTION.md).
+
+The licence is included by its URI, as the licence allows. The full legal code was not on the
+build machine when this package was made; add it here if a copy without network access is wanted.

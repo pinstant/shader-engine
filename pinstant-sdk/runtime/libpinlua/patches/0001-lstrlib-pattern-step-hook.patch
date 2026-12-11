@@ -1,0 +1,22 @@
+--- a/lstrlib.c	2026-12-09 19:57:56.380992100 +0000
++++ b/lstrlib.c	2026-12-09 19:57:56.413508500 +0000
+@@ -379,6 +379,11 @@
+ #endif
+ 
+ 
++/* pinstant: called once per pattern-matching step (default: nothing) */
++#if !defined(luai_patternstep)
++#define luai_patternstep(L)	((void)(L))
++#endif
++
+ #define L_ESC		'%'
+ #define SPECIALS	"^$*+?.([%-"
+ 
+@@ -568,6 +573,7 @@
+ 
+ 
+ static const char *match (MatchState *ms, const char *s, const char *p) {
++  luai_patternstep(ms->L);  /* pinstant: step budget, see patches/ */
+   if (l_unlikely(ms->matchdepth-- == 0))
+     luaL_error(ms->L, "pattern too complex");
+   init: /* using goto to optimize tail recursion */

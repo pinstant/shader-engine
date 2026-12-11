@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.glowing-lines",
+  "title": "Glowing lines",
+  "version": 2,
+  "description": "Testing particles in shadertoy with simple lines that accumulate color to a buffer.\nMouse click clears the accumulation.",
+  "source": {
+    "author": "Zanhu",
+    "url": "https://www.shadertoy.com/view/MlByzw",
+    "retrieved": "2026-12-09",
+    "shadertoy_id": "MlByzw",
+    "fork_of": null,
+    "ai_disclosure": 0,
+    "author_name": "Daniel Forsberg"
+  },
+  "license": {
+    "spdx": "MIT",
+    "class": "A",
+    "status": "confirmed",
+    "page_label": "MIT",
+    "source_header": "The MIT License / Copyright © 2017 Daniel Forsberg (full MIT text on every pass)",
+    "attribution": "\"Glowing lines\" by Zanhu (Daniel Forsberg), https://www.shadertoy.com/view/MlByzw",
+    "text": "LICENSE.txt"
+  },
+  "render": {
+    "width": 512,
+    "height": 288,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Buf A",
+      "type": "buffer",
+      "file": "src/buf-a.glsl",
+      "slot": "A",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buf A",
+          "filter": "nearest",
+          "wrap": "clamp",
+          "vflip": true
+        },
+        {
+          "channel": 1,
+          "asset": "noise-rgba-256",
+          "substitutes": "/media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png",
+          "filter": "mipmap",
+          "wrap": "repeat",
+          "vflip": true
+        }
+      ]
+    },
+    {
+      "name": "Buf B",
+      "type": "buffer",
+      "file": "src/buf-b.glsl",
+      "slot": "B",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buf A",
+          "filter": "linear",
+          "wrap": "clamp",
+          "vflip": true
+        },
+        {
+          "channel": 1,
+          "pass": "Buf B",
+          "filter": "linear",
+          "wrap": "clamp",
+          "vflip": true
+        }
+      ]
+    },
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Buf B",
+          "filter": "linear",
+          "wrap": "clamp",
+          "vflip": true
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "shader",
+    "abstract"
+  ]
+}

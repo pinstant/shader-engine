@@ -1,0 +1,78 @@
+{
+  "sdk_min": "1.0.0-rc17",
+  "manifest": {
+    "id": "org.pinstant.engine.shader",
+    "title": "Shader Engine",
+    "version": 1,
+    "version_name": "0.1.0",
+    "creator": {
+      "id": "pinstant",
+      "name": "Pinstant"
+    },
+    "type": "engine",
+    "category": "Engines",
+    "provides": [
+      {
+        "format": "shadertoy",
+        "name": "Shader screensavers",
+        "kind": "runtime",
+        "extensions": [
+          ".pshd"
+        ],
+        "format_api": 1
+      }
+    ],
+    "description": "Runs shader screensavers: Shadertoy-style GLSL shaders packaged as data (image, buffer A-D, common, cubemap and volume passes). Each shader is its own small package; this engine draws it. Experimental build; not a store release.",
+    "license": "MIT",
+    "suspend": "none",
+    "age_rating": {
+      "system": "PEGI",
+      "value": 3
+    },
+    "tags": [
+      "shader",
+      "screensaver"
+    ],
+    "media": {
+      "icon": "media/icon.png",
+      "hero": "media/hero.png",
+      "logo": "media/logo.png",
+      "card": "media/card.png",
+      "cover": "media/cover.png"
+    }
+  },
+  "build": {
+    "sources": [
+      "src/main_pinstant.c",
+      "src/se_core.c",
+      "src/ss.c"
+    ],
+    "include": [
+      "src"
+    ],
+    "defines": [
+      "SS_NO_GL"
+    ],
+    "cflags": [
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wno-missing-field-initializers"
+    ],
+    "libs": [
+      "pinvulkan"
+    ],
+    "stack_size": 1048576,
+    "data": [
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "licenses": [
+      "LICENSE",
+      "licenses/PlusJakartaSans-OFL.txt",
+      "NOTICE"
+    ]
+  }
+}

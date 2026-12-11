@@ -1,0 +1,43 @@
+Multiscale MIP Fluid
+Created by Cornus Ammonis (cornusammonis), 2019
+https://www.shadertoy.com/view/tsKXR3
+
+Source header: "Created by Cornus Ammonis (2019) / Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License."
+
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported
+Legal code (the licence itself): https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode
+Summary:                         https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+You may copy and adapt this work for non-commercial purposes only, you must credit the author
+and link to the licence, and anything you make from it must carry the same licence.
+This package may not be sold.
+
+The licence is included by its URI, as the licence allows. The full legal code was not on the
+build machine when this package was made; add it here if a copy without network access is wanted.
+
+Third-party parts inside common.glsl, with their own notices kept in the source:
+- GGX from Noby's Goo shader (https://www.shadertoy.com/view/lllBDM), MIT
+- integer hash, Copyright © 2017 Inigo Quilez, MIT (full text in common.glsl)
+- "Shane's bumpmapping section": no licence stated
+
+The MIT text those parts are under:
+
+The MIT License
+
+Copyright © 2017 Inigo Quilez   (common.glsl: integer hash)
+Noby   (common.glsl: GGX, from https://www.shadertoy.com/view/lllBDM)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

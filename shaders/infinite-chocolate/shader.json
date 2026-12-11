@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.infinite-chocolate",
+  "title": "Falling Into Infinite Chocolate",
+  "version": 2,
+  "description": "Something delicious, just in time for Easter.",
+  "source": {
+    "author": "rejp",
+    "url": "https://www.shadertoy.com/view/scj3zd",
+    "retrieved": "2026-12-09",
+    "shadertoy_id": "scj3zd",
+    "fork_of": null,
+    "ai_disclosure": 2,
+    "author_name": "rejp"
+  },
+  "license": {
+    "spdx": "CC0-1.0",
+    "class": "A",
+    "status": "confirmed",
+    "page_label": "CC0-1.0",
+    "source_header": "CC0 - Happy Easter",
+    "attribution": "\"Falling Into Infinite Chocolate\" by rejp, https://www.shadertoy.com/view/scj3zd",
+    "text": "LICENSE.txt"
+  },
+  "render": {
+    "width": 320,
+    "height": 180,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": []
+    }
+  ],
+  "tags": [
+    "shader",
+    "abstract"
+  ]
+}

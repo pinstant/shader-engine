@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.procedural-ocean",
+  "title": "Very fast procedural ocean",
+  "version": 2,
+  "description": "It's fast because it doesn't use noise but rather sin waves",
+  "source": {
+    "author": "afl_ext",
+    "url": "https://www.shadertoy.com/view/MdXyzX",
+    "retrieved": "2026-12-09",
+    "shadertoy_id": "MdXyzX",
+    "fork_of": null,
+    "ai_disclosure": 0,
+    "author_name": "afl_ext"
+  },
+  "license": {
+    "spdx": "MIT",
+    "class": "A",
+    "status": "confirmed",
+    "page_label": "MIT",
+    "source_header": "afl_ext 2017-2024 / MIT License",
+    "attribution": "\"Very fast procedural ocean\" by afl_ext, https://www.shadertoy.com/view/MdXyzX",
+    "text": "LICENSE.txt"
+  },
+  "render": {
+    "width": 192,
+    "height": 108,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": []
+    }
+  ],
+  "tags": [
+    "shader",
+    "nature"
+  ]
+}

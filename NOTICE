@@ -1,0 +1,30 @@
+Pinstant Shader Engine
+Copyright (c) 2026 The Pinstant SDK authors. MIT licence (LICENSE).
+
+assets/*.pstx
+    Made from scratch by tools/make_assets.py (seeded random numbers and maths). MIT, as the engine.
+    No Shadertoy stock texture, cubemap, volume, sound or video is included or derived from.
+
+assets/font-atlas.pstx
+    Rendered from Plus Jakarta Sans Bold, Copyright 2020 The Plus Jakarta Sans Project Authors,
+    SIL Open Font License 1.1 (licenses/PlusJakartaSans-OFL.txt).
+
+src/ss.c, src/ss.h
+    Copied from the Pinstant SDK (apps/screensavers/common). MIT.
+
+Shader packages (shaders/<name>/) are separate works with their own authors and licences:
+see each LICENSE.txt and ATTRIBUTION.md. They are not part of the engine package.
+
+tools/fonts/PlusJakartaSans-Bold.ttf
+    Plus Jakarta Sans Bold, Copyright 2020 The Plus Jakarta Sans Project Authors, SIL Open Font
+    License 1.1 (tools/fonts/OFL.txt). Used by tools/make_assets.py and tools/make_art.py.
+
+media/*.png (the engine's store pictures)
+    A mosaic of frames rendered by this engine from: "Falling Into Infinite Chocolate" by rejp
+    (CC0 1.0), "Very fast procedural ocean" by afl_ext (MIT), "Deformation Feedback" by Inigo
+    Quilez (MIT), "Glowing lines" by Zanhu (MIT), and this project's own Cube Trails and Volume
+    Smoke (MIT). Their licence texts are in shaders/<name>/LICENSE.txt. No non-commercial work
+    is shown.
+
+pinstant-sdk/
+    The Pinstant SDK this project builds with (MIT; its own LICENSE and THIRD_PARTY.md).

@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.starfield",
+  "title": "Cheap 2d Starfield",
+  "version": 2,
+  "description": "like [url=X33SDB]Expensive 2d starfield[/url] by multiphonic, but without any buffer state",
+  "source": {
+    "author": "spalmer",
+    "url": "https://www.shadertoy.com/view/4XdXWS",
+    "retrieved": "2026-12-09",
+    "shadertoy_id": "4XdXWS",
+    "fork_of": null,
+    "ai_disclosure": 0,
+    "author_name": "spalmer"
+  },
+  "license": {
+    "spdx": "CC0-1.0",
+    "class": "A",
+    "status": "confirmed",
+    "page_label": "CC0-1.0",
+    "source_header": "CC0 1.0 Universal (CC0 1.0) / To the extent possible under law, the author has waived all copyright and related or neighboring rights to this work.",
+    "attribution": "\"Cheap 2d Starfield\" by spalmer, https://www.shadertoy.com/view/4XdXWS",
+    "text": "LICENSE.txt"
+  },
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": []
+    }
+  ],
+  "tags": [
+    "shader",
+    "retro",
+    "space"
+  ]
+}

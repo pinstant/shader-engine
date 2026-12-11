@@ -1,0 +1,29 @@
+// Pinstant SDK freestanding C++ subset (no exceptions/RTTI). SPDX-License-Identifier: MIT
+#ifndef PIN_CXX_NEW
+#define PIN_CXX_NEW
+#include <stddef.h>
+namespace std {
+enum class align_val_t : size_t {};
+struct nothrow_t { explicit nothrow_t() = default; };
+extern const nothrow_t nothrow;
+}
+void *operator new(size_t n);
+void *operator new[](size_t n);
+void *operator new(size_t n, const std::nothrow_t &) noexcept;
+void *operator new[](size_t n, const std::nothrow_t &) noexcept;
+void *operator new(size_t n, std::align_val_t a);
+void *operator new[](size_t n, std::align_val_t a);
+void operator delete(void *p) noexcept;
+void operator delete[](void *p) noexcept;
+void operator delete(void *p, size_t n) noexcept;
+void operator delete[](void *p, size_t n) noexcept;
+void operator delete(void *p, std::align_val_t a) noexcept;
+void operator delete[](void *p, std::align_val_t a) noexcept;
+void operator delete(void *p, size_t n, std::align_val_t a) noexcept;
+void operator delete[](void *p, size_t n, std::align_val_t a) noexcept;
+inline void *operator new(size_t, void *p) noexcept { return p; }
+inline void *operator new[](size_t, void *p) noexcept { return p; }
+inline void operator delete(void *, void *) noexcept {}
+inline void operator delete[](void *, void *) noexcept {}
+namespace std { template <class T> constexpr T *launder(T *p) noexcept { return __builtin_launder(p); } }
+#endif

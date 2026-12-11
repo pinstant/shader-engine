@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.flowmap-cyclone",
+  "title": "Flowmap Topical Cyclone",
+  "version": 1,
+  "description": "This generates a flow map approximating a tropic cyclone. The one I used as reverence had a diameter of around 300km.",
+  "source": {
+    "author": "gehtsiegarnixan",
+    "url": "https://www.shadertoy.com/view/fdKcWd",
+    "retrieved": "2026-12-09",
+    "shadertoy_id": "fdKcWd",
+    "fork_of": "NdyyWy",
+    "ai_disclosure": 0,
+    "author_name": "Gehtsiegarnixan"
+  },
+  "license": {
+    "spdx": "MIT",
+    "class": "X",
+    "status": "needs-author-confirmation",
+    "page_label": "MIT",
+    "source_header": "The MIT License / Copyright © 2022 Gehtsiegarnixan (full MIT text in the source)",
+    "attribution": "\"Flowmap Topical Cyclone\" by gehtsiegarnixan, https://www.shadertoy.com/view/fdKcWd",
+    "text": "LICENSE.txt",
+    "notes": "The arrow-drawing helpers (arrowTileCenterCoord, arrow) are credited in the source to Reima, shadertoy ls2GWG. Checked 2026-12-09: that shader (\"2D Vector Field Quiver Plot\", by Matthias Reitinger, based on a shader by Morgan McGuire) has page label CC-BY-NC-SA-4.0 and no licence text in its source. So part of this MIT-labelled shader comes from a non-commercial share-alike work, and the MIT statement cannot be relied on for that part until Reima (and McGuire) agree. Not released; it also draws a debug arrow plot over the picture, with no switch to turn it off."
+  },
+  "render": {
+    "width": 640,
+    "height": 360,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": []
+    }
+  ],
+  "tags": [
+    "shader",
+    "abstract"
+  ],
+  "availability": "engine-test"
+}

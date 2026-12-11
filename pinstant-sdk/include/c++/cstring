@@ -1,0 +1,5 @@
+// Pinstant SDK freestanding C++ subset (no exceptions/RTTI). SPDX-License-Identifier: MIT
+#ifndef PIN_CXX_CSTRING
+#define PIN_CXX_CSTRING
+#include <string.h>
+#endif

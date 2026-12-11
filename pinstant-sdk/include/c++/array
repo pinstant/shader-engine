@@ -1,0 +1,47 @@
+// Pinstant SDK freestanding C++ subset (no exceptions/RTTI). SPDX-License-Identifier: MIT
+#ifndef PIN_CXX_ARRAY
+#define PIN_CXX_ARRAY
+#include <stddef.h>
+#include <utility>
+namespace std {
+template <class T, size_t N> struct array {
+    typedef T value_type; typedef size_t size_type; typedef T &reference; typedef const T &const_reference;
+    typedef T *iterator; typedef const T *const_iterator; typedef T *pointer; typedef const T *const_pointer;
+    T elems_[N ? N : 1];
+    constexpr T &operator[](size_t i) { return elems_[i]; }
+    constexpr const T &operator[](size_t i) const { return elems_[i]; }
+    constexpr T &at(size_t i) { if (i >= N) __builtin_trap(); return elems_[i]; }   // no exceptions: traps
+    constexpr const T &at(size_t i) const { if (i >= N) __builtin_trap(); return elems_[i]; }
+    constexpr T &front() { return elems_[0]; }
+    constexpr const T &front() const { return elems_[0]; }
+    constexpr T &back() { return elems_[N - 1]; }
+    constexpr const T &back() const { return elems_[N - 1]; }
+    constexpr T *data() noexcept { return elems_; }
+    constexpr const T *data() const noexcept { return elems_; }
+    constexpr iterator begin() noexcept { return elems_; }
+    constexpr const_iterator begin() const noexcept { return elems_; }
+    constexpr iterator end() noexcept { return elems_ + N; }
+    constexpr const_iterator end() const noexcept { return elems_ + N; }
+    constexpr const_iterator cbegin() const noexcept { return elems_; }
+    constexpr const_iterator cend() const noexcept { return elems_ + N; }
+    constexpr bool empty() const noexcept { return N == 0; }
+    constexpr size_t size() const noexcept { return N; }
+    constexpr size_t max_size() const noexcept { return N; }
+    constexpr void fill(const T &v) { for (size_t i = 0; i < N; i++) elems_[i] = v; }
+    constexpr void swap(array &o) { for (size_t i = 0; i < N; i++) std::swap(elems_[i], o.elems_[i]); }
+};
+template <class T, class... U> array(T, U...) -> array<T, 1 + sizeof...(U)>;
+template <class T, size_t N> constexpr bool operator==(const array<T, N> &a, const array<T, N> &b) { for (size_t i = 0; i < N; i++) if (!(a[i] == b[i])) return false; return true; }
+template <class T, size_t N> constexpr bool operator!=(const array<T, N> &a, const array<T, N> &b) { return !(a == b); }
+template <size_t I, class T, size_t N> constexpr T &get(array<T, N> &a) noexcept { static_assert(I < N, "index"); return a[I]; }
+template <size_t I, class T, size_t N> constexpr const T &get(const array<T, N> &a) noexcept { static_assert(I < N, "index"); return a[I]; }
+template <class C> constexpr auto begin(C &c) -> decltype(c.begin()) { return c.begin(); }
+template <class C> constexpr auto begin(const C &c) -> decltype(c.begin()) { return c.begin(); }
+template <class C> constexpr auto end(C &c) -> decltype(c.end()) { return c.end(); }
+template <class C> constexpr auto end(const C &c) -> decltype(c.end()) { return c.end(); }
+template <class T, size_t N> constexpr T *begin(T (&a)[N]) noexcept { return a; }
+template <class T, size_t N> constexpr T *end(T (&a)[N]) noexcept { return a + N; }
+template <class C> constexpr auto size(const C &c) -> decltype(c.size()) { return c.size(); }
+template <class T, size_t N> constexpr size_t size(const T (&)[N]) noexcept { return N; }
+}
+#endif

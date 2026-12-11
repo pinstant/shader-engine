@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "org.pinstant.shader.volume-smoke",
+  "title": "Volume Smoke",
+  "version": 2,
+  "description": "Coloured smoke stirred inside a small 3D texture and seen from an orbiting camera. Written for the shader engine as its volume-pass example.",
+  "source": {
+    "author": "The Pinstant SDK authors"
+  },
+  "license": {
+    "spdx": "MIT",
+    "class": "own",
+    "status": "confirmed",
+    "page_label": "",
+    "source_header": "SPDX-License-Identifier: MIT / Copyright (c) 2026 The Pinstant SDK authors",
+    "attribution": "\"Volume Smoke\" by The Pinstant SDK authors",
+    "text": "LICENSE.txt",
+    "notes": "Original work written for this project; the engine's volume-pass example and test. Entry point mainVolume(out vec4, in vec3 fragCoord) as on shadertoy.com (checked against view/f3GXzy on 2026-12-09)."
+  },
+  "render": {
+    "width": 320,
+    "height": 180,
+    "upscale": "linear"
+  },
+  "time": {
+    "wrap_s": 3600,
+    "max_delta_s": 0.0667
+  },
+  "mouse": {
+    "mode": "none"
+  },
+  "watchdog": {
+    "frozen_s": 0,
+    "reseed_s": 0,
+    "nan": true,
+    "slow_ms": 0
+  },
+  "passes": [
+    {
+      "name": "Volume A",
+      "type": "volume",
+      "file": "src/volume.glsl",
+      "size": [
+        48,
+        48,
+        48
+      ],
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Volume A",
+          "filter": "linear",
+          "wrap": "repeat"
+        }
+      ]
+    },
+    {
+      "name": "Image",
+      "type": "image",
+      "file": "src/image.glsl",
+      "inputs": [
+        {
+          "channel": 0,
+          "pass": "Volume A",
+          "filter": "linear",
+          "wrap": "clamp"
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "shader",
+    "abstract",
+    "simulation"
+  ]
+}

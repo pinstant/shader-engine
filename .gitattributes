@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Shader sources and their licence files are kept byte for byte.
+shaders/*/src/** -text
+shaders/*/shadertoy-*.json -text
+*.png binary
+*.pstx binary
+*.zst binary
